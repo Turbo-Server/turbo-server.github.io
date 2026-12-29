@@ -1,4 +1,4 @@
-/* Site: page layout and the styles of each section (#Start, #Description, #Install, #Downloads, #Get-started, #Docs, footer). */
+/* Site: page layout and the styles of each section (#Start, #Description, #Downloads, #Install, #Get-started, #Docs, footer). */
 
 /* ---------- Shared article layout ---------- */
 
@@ -7,9 +7,8 @@ main > article:not(#Start) {
 }
 /* The section after the hero leaves room for the screenshot that hangs over it. */
 main > #Start + article { padding-top: calc(var(--section-gap) + var(--hero-overhang)); }
-/* Bands: every other section of steps (#Install, #Get-started) lies on a full-width band, so the page reads as
-   a sequence of blocks: page, band, page, band, page. Their cards (--surface) stand out more on it. */
-main > article#Install, main > article#Get-started {
+/* Bands: every other section lies on a full-width band, so the page reads as a sequence of blocks. */
+main > article#Downloads, main > article#Get-started {
 	margin-top: var(--section-gap);
 	padding-bottom: var(--section-gap);
 	background: var(--bg-band);
@@ -20,45 +19,101 @@ main > article > * {
 	margin-inline: auto;
 }
 /* Vertical rhythm: every block is spaced from the one before it. */
-:where(main > article, details.accordion, blockquote, #Install li, section:not(.gallery) > *) > * + * { margin-top: 1rem; }
-:where(main > article) > details.accordion + details.accordion { margin-top: 1rem; }
-.pre-title + .code, .pre-title + pre { margin-top: 0 !important; }
-#Install li > span, #docs-list li > span { display: block; }
+:where(main > article, details, .os-panel, .try, .steps > li, #docs-list li) > * + * { margin-top: 0.875rem; }
 
-/* Section titles: centered, over a short rounded bar in the accent gradient (the same one as the main
-   call to action and the step numbers). */
+/* Section titles: centered, over a short bar in the accent. */
 article > h3 {
 	text-align: center;
-	font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+	font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.25rem);
 	letter-spacing: -0.02em;
-	margin-bottom: 2.25rem;
+	margin-bottom: 2rem;
 }
 article > h3::after {
 	content: '';
 	display: block;
-	width: 3rem;
+	width: 3.75rem;
 	height: 0.25rem;
-	margin: 0.875rem auto 0;
+	margin: 0.75rem auto 0;
 	border-radius: 999px;
 	background: var(--accent-gradient);
-	box-shadow: 0 2px 6px color-mix(in srgb, var(--orange) 35%, transparent);
 }
 main > article > h3 + * { margin-top: 0; }
+.part { font-size: 1.25rem; }
+* + .part { margin-top: 2.5rem; }
 
-/* Image + text rows (the image goes first, or last with .media-right). */
-section:not(.gallery) {
+/* ---------- Steps (ol.steps): the installation and the first steps ----------
+   The number sits in the margin, and each step opens with what it does (h4); a long one has parts (h5). */
+
+.steps { counter-reset: step; }
+.steps > li {
+	counter-increment: step;
+	position: relative;
+	padding: 0 0 2.25rem 3.25rem;
+}
+.steps > li::before {
+	content: counter(step);
+	position: absolute;
+	left: 0;
+	top: -0.1875rem;
+	width: 2.125rem;
+	height: 2.125rem;
 	display: grid;
-	grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-	gap: 1.75rem;
-	align-items: center;
+	place-items: center;
+	border-radius: 50%;
+	background: var(--accent-gradient);
+	color: var(--on-accent);
+	font-weight: 700;
+	line-height: 1;
+	box-shadow: var(--accent-glow);
 }
-section.media-right { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
-section:not(.gallery) > * { margin-top: 0 !important; }
-/* A row with no image (text alone) takes the whole width. */
-section:not(.gallery) > :only-child { grid-column: 1 / -1; }
+.steps > li:not(:last-child)::after {
+	content: '';
+	position: absolute;
+	left: calc(1.0625rem - 1px);
+	top: 2.375rem;
+	bottom: 0.625rem;
+	width: 2px;
+	border-radius: 2px;
+	background: var(--border);
+}
+.steps > li:last-child { padding-bottom: 0; }
+.steps > li > h4 { font-size: 1.125rem; line-height: 1.75rem; }
+.steps > li > h5 { margin-top: 1.75rem; font-size: 1rem; }
 @media (max-width: 640px) {
-	section:not(.gallery), section.media-right { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+	/* On phones the number goes beside the title and the content takes the whole width. */
+	.steps > li { padding-left: 0; }
+	.steps > li > h4 { padding-left: 2.875rem; }
+	.steps > li::after { display: none; }
 }
+
+/* ---------- Operating system (.os-switch and .os-panel) ----------
+   With JS only the panels of the chosen system are in view (site.js keeps the choice in html[data-os]). Without it
+   there is no switch, and every panel is, under its own title. */
+
+.os-switch {
+	display: flex;
+	width: fit-content;
+	padding: 0.25rem;
+	border-radius: 999px;
+	border: 1px solid var(--border);
+	background: var(--surface);
+}
+.os-switch button {
+	padding: 0.375rem 1.25rem;
+	border-radius: 999px;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--text-muted);
+	transition: background-color var(--dur), color var(--dur);
+}
+.os-switch button:hover { color: var(--text); }
+html[data-os='linux'] .os-switch [data-os='linux'], html[data-os='windows'] .os-switch [data-os='windows'] {
+	background: var(--primary);
+	color: var(--on-primary);
+}
+html:not(.js) .os-switch, .js .os-title { display: none; }
+.os-title { font-size: 1.5rem; }
+html[data-os='linux'] .os-panel[data-os='windows'], html[data-os='windows'] .os-panel[data-os='linux'] { display: none; }
 
 /* ---------- #Start (hero) ---------- */
 
@@ -155,8 +210,8 @@ section:not(.gallery) > :only-child { grid-column: 1 / -1; }
 #Start ul a.cta:hover::after, #Start ul a.cta:focus-visible::after { transform: translateY(0.2rem) rotate(45deg); }
 @media (max-width: 640px) {
 	#Start ul { width: 100%; }
-	#Start ul li { flex: 1 1 40%; }
-	#Start ul li.wide { flex-basis: 100%; }
+	#Start ul li { flex: 1 1 auto; }
+	#Start ul a span { white-space: nowrap; }
 	#Start ul a { width: 100%; padding-inline: 1rem; }
 }
 /* Key facts under the buttons: a quiet row of short items, each with an amber check. */
@@ -212,22 +267,22 @@ section:not(.gallery) > :only-child { grid-column: 1 / -1; }
 
 /* ---------- #Description ---------- */
 
-/* A lead line, the features as a grid of cards, three screenshots, and a closing line. */
+/* A lead line, the features as a grid of cards, and three screenshots of the panel. */
 #Description { max-width: calc(var(--wide) + 2 * var(--gutter)); margin-inline: auto; }
 #Description > * { max-width: none; }
-#Description > .lead, #Description > p:last-child {
-	max-width: var(--content);
+#Description > .lead {
+	max-width: 40rem;
 	margin-inline: auto;
+	font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.25rem);
 	text-align: center;
 	text-wrap: balance;
 }
-#Description > .lead { font-size: clamp(1.0625rem, 1rem + 0.5vw, 1.25rem); }
-#Description > p:last-child { margin-top: 2rem; color: var(--text-muted); }
+#Description > .hint { margin-top: 1.5rem; text-align: center; }
 
-/* Feature cards (.features): each one has an icon badge in the accent gradient, like the step numbers, with
-   its icon cut out of a file of data/img/ (a mask, so the ink is a token and not a color of the file). */
+/* Feature cards: each one has a badge in the accent gradient, like the step numbers, with its icon cut out of a
+   file of data/img/ (a mask, so the ink is a token and not a color of the file). */
+#Description > .features { margin-top: 2.25rem; }
 .features {
-	margin-top: 2.25rem;
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1rem;
@@ -255,7 +310,7 @@ section:not(.gallery) > :only-child { grid-column: 1 / -1; }
 	grid-row: 1 / span 2;
 	border-radius: var(--radius);
 	background: var(--accent-gradient);
-	box-shadow: 0 2px 6px color-mix(in srgb, var(--orange) 35%, transparent);
+	box-shadow: var(--accent-glow);
 }
 .features > li::after {
 	position: absolute;
@@ -283,11 +338,17 @@ section:not(.gallery) > :only-child { grid-column: 1 / -1; }
 .features > .f-lock::after { -webkit-mask-image: url(img/ic-lock.svg); mask-image: url(img/ic-lock.svg); }
 .features > .f-shield::after { -webkit-mask-image: url(img/ic-shield.svg); mask-image: url(img/ic-shield.svg); }
 
+/* Screenshots: a click opens them, and the caption goes to their section of the docs. */
+#Description > .gallery { margin-top: 1.5rem; }
 .gallery {
-	margin-top: 1rem;
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
 	gap: 1rem;
+}
+.gallery figcaption {
+	margin-top: 0.5rem;
+	font-size: 0.9375rem;
+	text-align: center;
 }
 @media (max-width: 960px) {
 	.features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -302,178 +363,139 @@ section:not(.gallery) > :only-child { grid-column: 1 / -1; }
 	.gallery > :first-child { grid-column: 1 / -1; }
 }
 
-/* ---------- #Install (numbered steps) ---------- */
+/* ---------- #Downloads (a row for each binary) ---------- */
 
-#Install details > ol { counter-reset: step; }
-#Install details > ol > li {
-	counter-increment: step;
-	position: relative;
-	padding: 0 0 2rem 3.25rem;
-}
-#Install details > ol > li::before {
-	content: counter(step);
-	position: absolute;
-	left: 0;
-	top: -0.125rem;
-	width: 2.25rem;
-	height: 2.25rem;
-	display: grid;
-	place-items: center;
-	border-radius: 50%;
-	background: var(--accent-gradient);
-	color: var(--on-accent);
-	font-weight: 700;
-	box-shadow: 0 2px 6px color-mix(in srgb, var(--orange) 35%, transparent);
-}
-#Install details > ol > li::after {
-	content: '';
-	position: absolute;
-	left: calc(1.125rem - 1px);
-	top: 2.5rem;
-	bottom: 0.375rem;
-	width: 2px;
-	border-radius: 2px;
-	background: var(--border);
-}
-#Install details > ol > li:last-child { padding-bottom: 0; }
-#Install details > ol > li:last-child::after { display: none; }
-@media (max-width: 640px) {
-	#Install details > ol > li { padding-left: 0; padding-top: 2.75rem; }
-	#Install details > ol > li::after { display: none; }
-}
-
-/* ---------- #Downloads (a table built from a header list .dl-head and a body list .dl-body) ---------- */
-
-#Downloads .dl {
-	display: grid;
-	grid-template-columns: 7.5rem 11rem minmax(0, 1fr);
+.dl {
 	border: 1px solid var(--border);
-}
-#Downloads .dl > li { padding: 1rem 1.25rem; }
-#Downloads .dl-head {
-	margin-top: 1.5rem;
-	border-bottom: 0;
-	border-radius: var(--radius-l) var(--radius-l) 0 0;
-	background: var(--surface-2);
-	color: var(--text-muted);
-	font-size: 0.8125rem;
-	font-weight: 700;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-}
-#Downloads .dl-head > li { padding-block: 0.75rem; }
-#Downloads .dl-body {
-	margin-top: 0;
-	border-radius: 0 0 var(--radius-l) var(--radius-l);
+	border-radius: var(--radius-l);
 	background: var(--surface);
 	box-shadow: var(--shadow-1);
-	color: var(--text-muted);
-	font-size: 0.9375rem;
 }
-#Downloads .dl-body > li { border-top: 1px solid var(--border); }
-#Downloads .dl-body > li b { color: var(--text); font-size: 1.0625rem; }
-.dl-file { min-width: 0; }
-.dl-file > a {
-	display: inline-flex;
+#Downloads > .dl { margin-top: 1.5rem; }
+.dl > li {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto auto;
 	align-items: center;
-	gap: 0.5rem;
-	max-width: 100%;
-	padding: 0.5rem 1rem 0.5rem 0.75rem;
+	gap: 0.5rem 1.25rem;
+	padding: 1rem 1.25rem;
+}
+.dl > li + li { border-top: 1px solid var(--border); }
+.dl-os b { display: block; line-height: 1.3; }
+.dl-os span, .dl-size, .dl-sum { font-size: 0.875rem; color: var(--text-muted); }
+.dl-size { order: -1; grid-column: 2; grid-row: 1; white-space: nowrap; }
+.dl-os { grid-column: 1; grid-row: 1; }
+.dl-file {
+	grid-column: 3;
+	padding: 0.5rem 1rem;
 	border-radius: 999px;
-	/* Like the main call to action, in blue: on hover the gradient slides toward its deeper end. */
-	background: var(--primary-gradient);
-	background-size: 200% 200%;
-	background-position: 0% 0%;
+	background: var(--primary);
 	color: var(--on-primary);
 	font-family: var(--font-mono);
 	font-size: 0.875rem;
-	font-weight: 700;
 	text-decoration: none;
 	overflow-wrap: anywhere;
-	box-shadow: 0 2px 6px color-mix(in srgb, var(--primary) 30%, transparent);
-	transition: box-shadow var(--dur), background-position 0.45s var(--ease);
+	box-shadow: var(--shadow-1);
+	transition: background-color var(--dur);
 }
-.dl-file > a::before {
-	content: '↓';
-	flex: none;
-	display: grid;
-	place-items: center;
-	width: 1.375rem;
-	height: 1.375rem;
-	border-radius: 50%;
-	background: color-mix(in srgb, currentColor 18%, transparent);
-	font-size: 0.875rem;
-	line-height: 1;
+.dl-file::before {
+	content: '\2193';
+	margin-right: 0.5rem;
+	font-weight: 700;
 }
-.dl-file > a:hover, .dl-file > a:focus-visible {
-	background-position: 100% 100%;
-	color: var(--on-primary);
-	box-shadow: 0 0.375rem 1.25rem color-mix(in srgb, var(--primary) 40%, transparent), 0 0 0 4px color-mix(in srgb, var(--primary) 18%, transparent);
-}
-.dl-file ul {
-	margin-top: 0.75rem;
-	display: grid;
-	gap: 0.25rem;
-	font-size: 0.875rem;
-}
-.dl-file ul b { font-size: inherit !important; }
-.checksum { font-family: var(--font-mono); font-size: 0.8125rem; font-style: normal; overflow-wrap: anywhere; }
+.dl-file:hover { background: var(--primary-hover); color: var(--on-primary); }
+.dl-sum { grid-column: 1 / -1; display: flex; gap: 0.625rem; align-items: baseline; }
+.dl-sum code { padding: 0; background: none; font-size: 0.8125rem; user-select: all; }
 @media (max-width: 640px) {
-	#Downloads .dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-	#Downloads .dl > .dl-file { grid-column: 1 / -1; }
-	#Downloads .dl-head > .dl-file { display: none; }
-	#Downloads .dl-body > .dl-file { border-top: 0; padding-top: 0; }
+	.dl > li { grid-template-columns: minmax(0, 1fr) auto; }
+	.dl-file { grid-column: 1 / -1; text-align: center; }
+}
+
+/* ---------- #Install ---------- */
+
+#Install > .os-switch { margin-inline: auto; }
+#Install > .os-panel { margin-top: 2rem; }
+#Install > .accordion { margin-top: 3rem; }
+/* The short way, for whoever only wants to see it work */
+.try {
+	padding: 1.25rem;
+	border: 1px solid var(--info-border);
+	border-radius: var(--radius-l);
+	background: var(--info-bg);
+	box-shadow: var(--shadow-1);
 }
 
 /* ---------- #Get-started ---------- */
 
-#Get-started .accordion > h4 { font-size: 1.125rem; }
+.credentials { display: flex; flex-wrap: wrap; gap: 0.25rem 2rem; }
+.credentials > div { display: flex; gap: 0.625rem; }
+.credentials dt { color: var(--text-muted); }
+
+/* A screenshot beside the text it goes with; a click opens it. */
+.thumb {
+	float: right;
+	width: 17rem;
+	margin: 0.25rem 0 1rem 1.75rem;
+}
+@media (max-width: 640px) {
+	.thumb { display: block; float: none; width: auto; max-width: 20rem; margin: 0.875rem 0 1rem; }
+}
 
 /* ---------- #Docs (index #toc generated by site.js + content #docs-list) ---------- */
 
-#Docs ol { counter-reset: item; }
-#Docs li { counter-increment: item; }
-#Docs > ol { margin-top: 0; }
+#Docs > .lead { text-align: center; text-wrap: balance; color: var(--text-muted); }
 
+/* The index: a search field (site.js) over the list. Only the group being read shows its options. */
+#toc-box {
+	margin-top: 2rem;
+	font-size: 0.9375rem;
+	line-height: 1.4;
+}
+.toc-search {
+	display: block;
+	width: 100%;
+	padding: 0.5rem 0.875rem;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-s);
+	background: var(--surface);
+	color: var(--text);
+	font: inherit;
+}
+.toc-search::placeholder { color: var(--text-muted); opacity: 1; }
+.toc-tools {
+	display: flex;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin-block: 0.5rem;
+	font-size: 0.8125rem;
+	color: var(--text-muted);
+}
+.toc-tools button { margin-left: auto; text-decoration: underline; text-underline-offset: 0.2em; }
+.toc-tools button:hover { color: var(--primary); }
 #toc {
 	position: relative;
-	padding: 1.25rem 1.25rem 1.25rem 1.25rem;
-	border: 1px solid var(--border);
-	border-radius: var(--radius-l);
-	background: var(--surface);
-	font-size: 0.9375rem;
-	line-height: 1.45;
+	padding-left: 0.875rem;
+	box-shadow: inset 1px 0 0 var(--border);
 }
-#toc ol { padding-left: 1.125rem; }
-#toc li { margin-top: 0.375rem; }
-#toc > li + li { margin-top: 0.75rem; }
+#toc ol { padding-left: 0.875rem; }
+#toc li { margin-top: 0.4375rem; }
+#toc > li:first-child { margin-top: 0; }
+.js #toc:not(.is-filtered) > li:not(.is-open) > ol, #toc li[hidden] { display: none; }
 #toc a {
 	color: var(--text-muted);
 	text-decoration: none;
+	transition: color var(--dur);
 }
-#toc a::before {
-	content: counters(item, '.') '.';
-	margin-right: 0.5rem;
-	color: var(--text-muted);
-	opacity: 0.7;
-	font-variant-numeric: tabular-nums;
-}
-#toc > li > a { color: var(--text); font-weight: 700; }
 #toc a:hover { color: var(--primary); }
 /* Where the reader is (site.js): the current entry in the link color, its parents in full text color,
    and a marker that slides along the left edge of the index to the current entry. */
-#toc a { transition: color var(--dur); }
-#toc a.is-current { color: var(--text); }
-#toc a.is-active { color: var(--primary); }
-#toc a.is-active::before { color: inherit; opacity: 1; }
+#toc a.is-current { color: var(--text); font-weight: 700; }
+#toc a.is-active { color: var(--primary); font-weight: 700; }
 #toc > .toc-marker {
-	counter-increment: none;
 	position: absolute;
 	top: 0;
-	left: 0.5rem;
-	width: 3px;
+	left: 0;
+	width: 2px;
 	margin: 0;
-	border-radius: 3px;
 	background: var(--primary);
 	opacity: 0;
 	pointer-events: none;
@@ -481,67 +503,86 @@ section:not(.gallery) > :only-child { grid-column: 1 / -1; }
 }
 #toc > .toc-marker.is-visible { opacity: 1; }
 
-#docs-list { margin-top: 2.5rem !important; }
-@media (max-width: 1100px) {
-	/* Below the two-column layout the index scrolls in its own box, so it doesn't push the docs far down. */
-	#toc { max-height: 24rem; overflow-y: auto; overscroll-behavior: contain; }
+#docs-list { margin-top: 2.5rem; }
+#docs-list li { display: flow-root; }
+/* Each group of options is a card. */
+#docs-list > li {
+	padding: clamp(1.125rem, 3vw, 2rem);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-l);
+	background: var(--surface);
+	box-shadow: var(--shadow-1);
 }
-#docs-list > li + li {
-	margin-top: 3rem;
-	padding-top: 3rem;
-	border-top: 1px solid var(--border);
+#docs-list > li + li { margin-top: 1.5rem; }
+/* Its title has the accent at the side */
+#docs-list > li > h4 { padding-left: 0.875rem; box-shadow: inset 0.25rem 0 0 var(--orange); }
+#docs-list h4 { font-size: 1.5rem; letter-spacing: -0.01em; }
+#docs-list h5 { font-size: 1.1875rem; }
+#docs-list h6 { font-size: 1rem; }
+/* The name that the interface shows, beside its translation */
+#docs-list :is(h4, h5, h6) > i, #toc a > i { font-weight: 400; font-style: normal; color: var(--text-muted); }
+#docs-list li > :is(h4, h5, h6) + * { margin-top: 0.5rem; }
+@media (min-width: 641px) {
+	#docs-list li > .thumb { margin-top: 0.25rem; }
+	#docs-list li > .thumb + * { margin-top: 0.5rem; }
 }
-#docs-list li::before {
-	content: counters(item, '.') '.';
-	display: inline-block;
-	margin-right: 0.5rem;
-	font-weight: 700;
-	color: var(--primary);
-	font-variant-numeric: tabular-nums;
-}
-#docs-list h4, #docs-list h5, #docs-list h6 { display: inline-block; }
-#docs-list > li::before, #docs-list h4 { font-size: 1.5rem; letter-spacing: -0.01em; }
-#docs-list > li > ol > li::before, #docs-list h5 { font-size: 1.1875rem; }
-#docs-list h6 { font-size: 1.0625rem; }
-#docs-list h6[data-no-toc] {
-	font-family: var(--font-mono);
-	font-size: 0.9375rem;
-	color: var(--accent-text);
-}
-#docs-list li > * + * { margin-top: 0.5rem; }
-#docs-list li > h4 + section { margin-top: 1.25rem; }
-/* In the docs the text can be long: no image + text columns (they leave a large empty space beside the image);
-   the image goes first and the text follows below it. */
-#docs-list section { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
-#docs-list section > div:has(img) { order: -1; max-width: 36rem; }
-#docs-list ol { margin-top: 1.25rem; }
-#docs-list ol > li + li { margin-top: 1.5rem; }
+#docs-list ol { margin-top: 2rem; }
+#docs-list ol > li + li { margin-top: 2rem; }
 #docs-list ol ol {
-	padding-left: 1rem;
+	margin-top: 1.25rem;
+	padding-left: 1.125rem;
 	border-left: 2px solid var(--border);
 }
-#docs-list blockquote { overflow-x: auto; }
+#docs-list ol ol > li + li { margin-top: 1.25rem; }
+/* The values that an option takes */
+.values {
+	padding: 0.5rem 0.875rem;
+	border: 1px solid var(--info-border);
+	border-radius: var(--radius-s);
+	background: var(--info-bg);
+	font-size: 0.9375rem;
+}
+/* A link to the heading itself, in view on hover (site.js) */
+.anchor {
+	margin-left: 0.5rem;
+	color: var(--text-muted);
+	font-weight: 400;
+	text-decoration: none;
+	opacity: 0;
+	transition: opacity var(--dur);
+}
+:is(h4, h5, h6):hover > .anchor, .anchor:focus-visible { opacity: 1; }
+/* The words searched for, in the entry opened from the index (site.js) */
+::highlight(search) { background: color-mix(in srgb, var(--yellow) 60%, transparent); color: inherit; }
 
-@media (min-width: 1101px) {
-	#Docs {
+@media (max-width: 1000px) {
+	/* Below the two-column layout the index scrolls in its own box, so it doesn't push the docs far down. */
+	#toc { max-height: 18rem; overflow-y: auto; overscroll-behavior: contain; }
+}
+/* Without JS there is no index, and the docs are a single column. */
+html:not(.js) #toc-box { display: none; }
+@media (min-width: 1001px) {
+	.js #Docs {
 		display: grid;
-		grid-template-columns: 17rem minmax(0, 1fr);
+		grid-template-columns: 16rem minmax(0, 52rem);
+		justify-content: center;
 		column-gap: 3rem;
 		align-items: start;
-		max-width: calc(var(--wide) + 2 * var(--gutter));
-		margin-inline: auto;
 	}
-	#Docs > * { max-width: none; margin-inline: 0; }
-	#Docs > h3 { grid-column: 1 / -1; }
+	.js #Docs > * { max-width: none; margin-inline: 0; }
+	.js #Docs > h3, .js #Docs > .lead { grid-column: 1 / -1; }
+	.js #Docs > .lead { width: 100%; max-width: var(--content); margin-inline: auto; }
 	/* The index stays in view while scrolling through the docs. */
-	#toc {
+	#toc-box {
 		position: sticky;
 		top: calc(var(--header-h) + 1.5rem);
+		margin-top: 3rem;
+		display: flex;
+		flex-direction: column;
 		max-height: calc(100vh - var(--header-h) - 3rem);
-		overflow-y: auto;
-		overscroll-behavior: contain;
 	}
-	#docs-list { margin-top: 0 !important; max-width: var(--content); }
+	#toc { min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+	#docs-list { margin-top: 3rem; }
 }
 
 /* ---------- Footer ---------- */
@@ -583,6 +624,7 @@ footer hr { margin-top: 1.25rem; background: rgba(255, 255, 255, 0.12); }
 footer a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--on-dark) 35%, transparent); }
 footer a:hover { color: #fff; text-decoration-color: var(--yellow); }
 footer code { background: rgba(0, 0, 0, 0.25); }
+footer .c-aqua { color: var(--aqua); }
 footer .arrow-links > p { margin: 0 0 1.25rem; }
 footer .arrow-links img { height: 1.5rem; width: auto; opacity: 0.7; }
 footer .arrow-links ul { display: grid; gap: 0.25rem; }
@@ -616,4 +658,15 @@ footer .copyright a:hover { color: var(--yellow); }
 @media (max-width: 760px) {
 	footer { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 3rem; }
 	footer .arrow-links { padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+}
+
+/* ---------- Print: only the text (site.js opens the folds) ---------- */
+
+@media print {
+	.site-header, .traffic, .hero-shot, #Start ul, #toc-box, .os-switch, .copy, .anchor { display: none !important; }
+	#Docs, .js #Docs { display: block; }
+	pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+	pre.file { max-height: none; }
+	h3, h4, h5, h6 { break-after: avoid; }
+	pre, tr, blockquote { break-inside: avoid; }
 }
