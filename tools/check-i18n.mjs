@@ -1,34 +1,37 @@
 #!/usr/bin/env node
-// Checks that the English (index.html) and Spanish (es/index.html) pages share the same markup skeleton:
-// the same elements, in the same order, with the same id and class attributes. Text and the other attributes
-// (alt, href, content...) may differ. Run it after editing either page:  node tools/check-i18n.mjs
+// Checks the pages. Run it after editing any of them:  node tools/check-i18n.mjs
+//  - The English and the Spanish version of each page share the same markup skeleton: the same elements, in the same
+//    order, with the same id and class attributes. Text and the other attributes (alt, href, content...) may differ.
+//  - No id is repeated, and every address inside the site leads to a page, a section or a file that exists.
+//  - Each page links to the others in its own language, except in the links that change it (hreflang).
 
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const pages = ['index.html', 'es/index.html'];
+const site = 'https://turbo.okzgn.com';
+const pairs = [['index.html', 'es/index.html'], ['docs/index.html', 'es/docs/index.html']];
 const INLINE = new Set(['a', 'b', 'i', 'em', 'strong', 'br', 'sub', 'sup', 'code', 'small', 'span', 'hr']);
+const TAG = /<\/?([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g;
+const problems = [];
+
+function read(file){ return readFileSync(join(root, file), 'utf8'); }
 
 function skeleton(file){
-    const html = readFileSync(join(root, file), 'utf8')
+    const lines = read(file)
         .replace(/<!--[\s\S]*?-->/g, '')
-        .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
-    const lines = html.split('\n');
+        .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, '')
+        .split('\n');
     const tags = [];
-    const tagRe = /<\/?([a-zA-Z][a-zA-Z0-9]*)([^>]*)>/g;
     lines.forEach((line, i) => {
-        let match;
-        while((match = tagRe.exec(line))){
-            const [, name, attrs] = match;
+        for(const [tag, name, attrs] of line.matchAll(TAG)){
             // Inline formatting follows each language's wording, so only the structure is compared.
             if(INLINE.has(name.toLowerCase()) && !/\s(id|class)="/.test(attrs)){ continue; }
             const id = /\sid="([^"]*)"/.exec(attrs);
             const cls = /\sclass="([^"]*)"/.exec(attrs);
-            const closing = match[0][1] === '/';
             tags.push({
-                key: (closing ? '/' : '') + name.toLowerCase() + (id ? '#' + id[1] : '') + (cls ? '.' + cls[1].trim().split(/\s+/).join('.') : ''),
+                key: (tag[1] === '/' ? '/' : '') + name.toLowerCase() + (id ? '#' + id[1] : '') + (cls ? '.' + cls[1].trim().split(/\s+/).join('.') : ''),
                 line: i + 1
             });
         }
@@ -36,14 +39,63 @@ function skeleton(file){
     return tags;
 }
 
-const [a, b] = pages.map(skeleton);
-const length = Math.max(a.length, b.length);
-for(let i = 0; i < length; i++){
-    if(!a[i] || !b[i] || a[i].key !== b[i].key){
-        console.error('Markup differs at tag #' + (i + 1) + ':');
-        console.error('  ' + pages[0] + ':' + (a[i] ? a[i].line + '  ' + a[i].key : 'end of file'));
-        console.error('  ' + pages[1] + ':' + (b[i] ? b[i].line + '  ' + b[i].key : 'end of file'));
-        process.exit(1);
+for(const pair of pairs){
+    const [a, b] = pair.map(skeleton);
+    for(let i = 0; i < Math.max(a.length, b.length); i++){
+        if(a[i] && b[i] && a[i].key === b[i].key){ continue; }
+        const [x, y] = [a, b].map((tags, n) => '\n    ' + pair[n] + ':' + (tags[i] ? tags[i].line + '  ' + tags[i].key : 'end of file'));
+        problems.push('Markup differs at tag #' + (i + 1) + ':' + x + y);
+        break;
+    }
+    console.log(pair.join(' and ') + ': ' + a.length + ' and ' + b.length + ' tags.');
+}
+
+// The files as they are written: a server tells upper from lower case, even if this disk doesn't.
+const files = new Set();
+(function list(folder){
+    for(const entry of readdirSync(join(root, folder), { withFileTypes: true })){
+        if(entry.name === '.git' || entry.name === 'node_modules'){ continue; }
+        entry.isDirectory() ? list(folder + entry.name + '/') : files.add(folder + entry.name);
+    }
+})('');
+
+const pages = pairs.flat();
+const ids = Object.fromEntries(pages.map(page => [page, [...read(page).matchAll(/\sid="([^"]+)"/g)].map(match => match[1])]));
+const language = page => page.startsWith('es/') ? 'es' : 'en';
+
+// Where an address leads, or nothing if it is in another site.
+function target(address, from){
+    const url = new URL(address, site + '/' + from);
+    if(url.origin !== site){ return; }
+    const path = decodeURIComponent(url.pathname).slice(1);
+    return { file: path === '' || path.endsWith('/') ? path + 'index.html' : path, id: decodeURIComponent(url.hash.slice(1)) };
+}
+
+for(const page of pages){
+    const repeated = ids[page].filter((id, i, all) => all.indexOf(id) !== i);
+    if(repeated.length){ problems.push(page + ': repeated ids: ' + repeated.join(', ')); }
+    for(const [, name, attrs] of read(page).matchAll(TAG)){
+        const addresses = [...attrs.matchAll(/\s(?:href|src)="([^"]+)"/g)].map(match => match[1])
+            .concat([...attrs.matchAll(/\ssrcset="([^"]+)"/g)].flatMap(match => match[1].split(',').map(part => part.trim().split(/\s+/)[0])))
+            .concat([...attrs.matchAll(/\scontent="(https:[^"]+)"/g)].map(match => match[1]));
+        for(const address of addresses){
+            const to = target(address, page);
+            if(!to){ continue; }
+            if(!files.has(to.file)){ problems.push(page + ': ' + address + ' leads to a file that does not exist'); }
+            else if(to.id && ids[to.file] && !ids[to.file].includes(to.id)){ problems.push(page + ': ' + address + ' leads to a section that does not exist'); }
+            else if(name === 'a' && ids[to.file] && !/\shreflang="/.test(attrs) && language(to.file) !== language(page)){ problems.push(page + ': ' + address + ' is in the other language'); }
+        }
     }
 }
-console.log('OK: both pages share the same markup skeleton (' + a.length + ' tags).');
+for(const css of [...files].filter(file => /^data\/[^/]+\.css$/.test(file))){
+    for(const [, address] of read(css).matchAll(/url\(["']?([^"')]+)["']?\)/g)){
+        const to = target(address, css);
+        if(to && !files.has(to.file)){ problems.push(css + ': ' + address + ' leads to a file that does not exist'); }
+    }
+}
+
+if(problems.length){
+    console.error(problems.join('\n'));
+    process.exit(1);
+}
+console.log('OK: each page has the same markup in both languages, and every link inside the site leads somewhere.');

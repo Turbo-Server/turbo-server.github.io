@@ -9,6 +9,8 @@ A cross-platform, high-performance HTTP web server with a real-time, visual mana
 
 **Website aliases:** [https://turbo.okzgn.com](https://turbo.okzgn.com), [https://turbo-server.github.io](https://turbo-server.github.io)
 
+**Documentation:** [English](https://turbo.okzgn.com/docs/), [Spanish](https://turbo.okzgn.com/es/docs/)
+
 **GitHub (open-source, releases):** [https://github.com/okzgn/turbo-go](https://github.com/okzgn/turbo-go)
 
 ---

@@ -1,11 +1,12 @@
-/* Base: design tokens, reset, typography, and the shared components (header and menu, buttons, warnings, steps,
-   code, folds, tables, image viewer, background traffic). The section styles are in site.css. */
+/* Base: what every page shares. The design tokens, the reset, the typography and the components: header and menu, hero,
+   buttons, section titles, cards, warnings, lists, code, folds, tables, screenshots with their viewer, and footer.
+   Each page adds its own styles: site.css, the home page; docs.css, the documentation. */
 
 /* ---------- Tokens ----------
    The palette has two hues, both from Turbo's own interface (GUI), over a gray scale:
    - Blue: the brand backdrop (navy/blue, hero and footer only), and the interactive color (--primary: links,
      buttons, the current place). --aqua is its light tint, for dark backgrounds.
-   - Amber (yellow to orange): the accent, for what guides the eye: the main call to action, the badges (features,
+   - Amber (yellow to orange): the accent, for what guides the eye: the main call to action, the badges (cards,
      step numbers), the warnings, and what the reader changes in a command. It never colors the text of the page;
      on dark backgrounds, --yellow does.
    Literal values, names and paths in the text are <code>, without color.
@@ -93,7 +94,7 @@
 }
 
 /* Dark backgrounds (hero, footer, code) use the brand colors themselves, whatever the color scheme. */
-#Start, footer, pre { --focus: var(--yellow); }
+.hero, footer, pre { --focus: var(--yellow); }
 
 /* ---------- Fonts (WOFF2; Karla is the GUI's typeface) ---------- */
 
@@ -132,8 +133,9 @@ html {
 	scrollbar-color: color-mix(in srgb, var(--text) 35%, var(--bg)) transparent;
 	scrollbar-width: thin;
 }
+/* Within the page. Whoever arrives with a link to a section goes straight to it (site.js adds the class afterwards). */
 @media (prefers-reduced-motion: no-preference) {
-	html { scroll-behavior: smooth; }
+	.is-loaded { scroll-behavior: smooth; }
 }
 body {
 	min-height: 100vh;
@@ -170,7 +172,7 @@ a {
 	transition: color var(--dur), text-decoration-color var(--dur);
 }
 a:hover { color: var(--primary-hover); }
-#Start a, footer a { color: inherit; }
+.hero a, footer a { color: inherit; }
 
 /* ---------- Header and menu ---------- */
 
@@ -212,6 +214,8 @@ a:hover { color: var(--primary-hover); }
 	box-shadow: 0 1px 0 var(--border);
 }
 .site-header:not(.is-scrolled) { --focus: var(--yellow); }
+/* Without JS it can't change with what is behind it, so it stays over the hero instead of following the scroll. */
+html:not(.js) .site-header { position: absolute; }
 
 .brand a, .brand {
 	display: flex;
@@ -249,7 +253,7 @@ a:hover { color: var(--primary-hover); }
 	transition: opacity var(--dur), background-color var(--dur), color var(--dur);
 }
 #site-nav a:hover, #site-nav a:active { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
-#site-nav a.is-active {
+#site-nav a[aria-current] {
 	opacity: 1;
 	background: color-mix(in srgb, currentColor 14%, transparent);
 }
@@ -341,7 +345,6 @@ a:hover { color: var(--primary-hover); }
 		border-top: 1px solid var(--border);
 	}
 	html:not(.js) .site-header {
-		position: absolute;
 		height: auto;
 		flex-wrap: wrap;
 		padding-block: 0.75rem;
@@ -349,9 +352,36 @@ a:hover { color: var(--primary-hover); }
 	html:not(.js) #site-nav { width: 100%; overflow-x: auto; }
 }
 
+/* ---------- Hero ----------
+   The top of every page, over the brand backdrop. */
+
+.hero {
+	position: relative;
+	isolation: isolate;
+	padding: calc(var(--header-h) + clamp(3rem, 10vh, 7rem)) var(--gutter) 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+	color: var(--on-dark);
+	background:
+		radial-gradient(60rem 30rem at 50% -10%, color-mix(in srgb, var(--aqua) 25%, transparent), transparent 70%),
+		linear-gradient(to bottom, var(--blue), var(--navy));
+}
+.hero p {
+	font-size: clamp(1rem, 0.95rem + 0.3vw, 1.1875rem);
+	color: color-mix(in srgb, var(--on-dark) 80%, transparent);
+}
+.hero ul {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.75rem;
+}
+
 /* ---------- Buttons ---------- */
 
-#Start ul a {
+.button, .hero ul a {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -365,7 +395,107 @@ a:hover { color: var(--primary-hover); }
 	text-decoration: none;
 	transition: transform 0.15s var(--ease), box-shadow var(--dur), background-color var(--dur), color var(--dur), background-position 0.45s var(--ease);
 }
-#Start ul a:active { transform: scale(0.97); }
+.button:active, .hero ul a:active { transform: scale(0.97); }
+.button {
+	background: var(--primary);
+	color: var(--on-primary);
+	box-shadow: var(--shadow-1);
+}
+.button:hover { background: var(--primary-hover); color: var(--on-primary); }
+/* Over the hero they are glass. */
+.hero ul a {
+	color: #fff;
+	background: rgba(255, 255, 255, 0.1);
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+}
+.hero ul a:hover { color: #fff; background: rgba(255, 255, 255, 0.18); }
+
+/* ---------- Section titles: over a short bar in the accent ---------- */
+
+article > h3::after, #docs-body h2::after {
+	content: '';
+	display: block;
+	width: 3.75rem;
+	height: 0.25rem;
+	margin-top: 0.75rem;
+	border-radius: 999px;
+	background: var(--accent-gradient);
+}
+
+/* ---------- Cards ----------
+   Each one has a badge in the accent gradient, like the step numbers, with the icon of its class cut out of it (a mask,
+   so the ink is a token and not a color of the file). */
+
+.cards {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 1rem;
+}
+.cards > li {
+	--badge-size: 2.75rem;
+	--pad: 1.25rem;
+	position: relative;
+	display: grid;
+	grid-template-columns: var(--badge-size) minmax(0, 1fr);
+	column-gap: 1rem;
+	align-content: start;
+	padding: var(--pad);
+	border: 1px solid var(--border);
+	border-radius: var(--radius-l);
+	background: var(--surface);
+	box-shadow: var(--shadow-1);
+}
+.cards > li::before, .cards > li::after {
+	content: '';
+	width: var(--badge-size);
+	height: var(--badge-size);
+}
+.cards > li::before {
+	grid-row: 1 / span 2;
+	border-radius: var(--radius);
+	background: var(--accent-gradient);
+	box-shadow: var(--accent-glow);
+}
+.cards > li::after {
+	position: absolute;
+	top: var(--pad);
+	left: var(--pad);
+	background: var(--on-accent);
+	-webkit-mask: var(--icon) center / 1.375rem no-repeat;
+	mask: var(--icon) center / 1.375rem no-repeat;
+}
+.cards :is(h3, h4) { padding-top: 0.125rem; font-size: 1.0625rem; }
+.cards :is(p, ul) {
+	grid-column: 2;
+	margin-top: 0.25rem;
+	font-size: 0.9375rem;
+	line-height: 1.55;
+	color: var(--text-muted);
+}
+@media (max-width: 960px) {
+	.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	/* With an odd number of cards in two columns, the last one takes the whole row instead of leaving a gap. */
+	.cards > li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+	.cards { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+	.cards > li { --badge-size: 2.5rem; --pad: 1rem; column-gap: 0.875rem; }
+}
+.ic-certificate { --icon: url(img/ic-certificate.svg); }
+.ic-code { --icon: url(img/ic-code.svg); }
+.ic-compress { --icon: url(img/ic-compress.svg); }
+.ic-domains { --icon: url(img/ic-domains.svg); }
+.ic-headers { --icon: url(img/ic-headers.svg); }
+.ic-help { --icon: url(img/ic-help.svg); }
+.ic-limits { --icon: url(img/ic-limits.svg); }
+.ic-lock { --icon: url(img/ic-lock.svg); }
+.ic-panel { --icon: url(img/ic-panel.svg); }
+.ic-reference { --icon: url(img/ic-reference.svg); }
+.ic-rewrites { --icon: url(img/ic-rewrites.svg); }
+.ic-shield { --icon: url(img/ic-shield.svg); }
+.ic-tasks { --icon: url(img/ic-tasks.svg); }
 
 /* ---------- Warnings (blockquote) ----------
    Only for what can lose data, lock someone out or expose something; everything else is plain text or a .hint. */
@@ -433,41 +563,9 @@ blockquote a { color: inherit; }
 	background: var(--orange);
 }
 
-/* ---------- Addresses to open (.url-bars): each one drawn as a browser's address bar ---------- */
-
-.url-bars { display: grid; gap: 0.5rem; }
-.url-bar {
-	display: flex;
-	align-items: center;
-	min-width: 0;
-	padding: 0.5rem 0.875rem;
-	border-radius: 999px;
-	background: var(--surface);
-	border: 1px solid var(--border);
-	font-family: var(--font-mono);
-	font-size: 0.9375rem;
-}
-.url-bar::before {
-	content: '';
-	flex: none;
-	width: 1rem;
-	height: 1rem;
-	margin-right: 0.625rem;
-	background: var(--text-muted);
-	-webkit-mask: url("img/globe.svg") center / contain no-repeat;
-	mask: url("img/globe.svg") center / contain no-repeat;
-}
-.url-scheme { color: var(--text-muted); }
-.url-tag {
-	margin-left: auto;
-	padding-left: 0.75rem;
-	color: var(--text-muted);
-	font-family: var(--font-body);
-	font-size: 0.8125rem;
-}
-
 /* ---------- Code (the .code wrapper and the copy button are added by site.js) ----------
-   pre.sh: commands to run; pre.file: the content of a file. <b> marks what the reader may have to change. */
+   pre.sh: commands to run; pre.file: the content of a file; pre.tree: folders, which nobody copies. <b> marks what the
+   reader may have to change. */
 
 pre, pre *, code { font-family: var(--font-mono); }
 pre {
@@ -593,10 +691,6 @@ details.more > summary + * { margin-top: 0.375rem; }
 details.more[open] > :last-child { margin-bottom: 0.5rem; }
 .label { display: block; }
 details.accordion > details.more + details.more { margin-top: 0.125rem; }
-/* A list of folds, one after another */
-.folds > details.more { border-bottom: 1px solid var(--border); padding-block: 0.375rem; }
-.folds > details.more > summary { font-size: 1rem; color: var(--text); }
-.folds > details.more > summary:hover { color: var(--primary); }
 
 /* ---------- Reference tables (.ref) ---------- */
 
@@ -627,6 +721,15 @@ details.accordion > details.more + details.more { margin-top: 0.125rem; }
    Hover (or keyboard focus) on a screenshot: it stays in place; a ring in the link color outlines it,
    the picture brightens a touch, and a zoom badge fades in at its corner. */
 
+/* .thumb: beside the text it goes with; .shot: on its own. */
+.thumb {
+	float: right;
+	width: 17rem;
+	margin: 0.25rem 0 1rem 1.75rem;
+}
+@media (max-width: 640px) {
+	.thumb { display: block; float: none; width: auto; max-width: 20rem; margin: 0.875rem 0 1rem; }
+}
 .thumb > img, .shot > img {
 	border-radius: var(--radius);
 	border: 1px solid var(--border);
@@ -695,50 +798,79 @@ a[href$='.webp']:hover::after, a[href$='.webp']:focus-visible::after { opacity: 
 	from { opacity: 0; transform: scale(0.97); }
 }
 
-/* ---------- Background traffic (lines of HTTP code generated by site.js inside .traffic) ----------
-   Requests fall toward the server in aqua; responses (.up) rise back in amber. Each line fades from its
-   head (the end that leads the movement) to its tail. They run only at the sides: nothing moves behind the text. */
+/* ---------- Footer ---------- */
 
-.traffic {
-	position: absolute;
-	inset: 0;
-	max-width: none;
-	z-index: -1;
-	overflow: hidden;
-	pointer-events: none;
-	-webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent);
-	mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 70%, transparent);
+footer {
+	margin-top: clamp(4rem, 10vw, 7rem);
+	padding: 4rem var(--gutter) 2.5rem;
+	background: linear-gradient(to bottom, var(--navy), color-mix(in srgb, var(--navy) 70%, #000));
+	color: color-mix(in srgb, var(--on-dark) 85%, transparent);
+	display: grid;
+	grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+	gap: 3rem;
+	font-size: 0.9375rem;
 }
-.traffic i {
-	position: absolute;
-	top: 0;
-	left: var(--x);
-	font: 400 0.8125rem/1 var(--font-mono);
-	font-style: normal;
-	letter-spacing: 0.1em;
-	white-space: pre;
-	writing-mode: vertical-rl;
-	text-orientation: upright;
-	color: var(--aqua);
-	opacity: var(--o);
-	-webkit-mask-image: linear-gradient(to bottom, transparent, #000 85%);
-	mask-image: linear-gradient(to bottom, transparent, #000 85%);
-	transform: translateY(-100%);
-	animation: traffic-flow var(--d) linear var(--delay) infinite;
-	will-change: transform;
+@media (min-width: 961px) {
+	footer { padding-inline: max(var(--gutter), (100% - var(--wide)) / 2); }
 }
-.traffic i.up {
+/* In the footer the brand is one white mark, see-through so it sits back on the navy: the logo is turned into a
+   white silhouette and the opacity is set on the whole brand, so the logo and the name share it exactly. */
+footer .brand { font-size: 1.5rem; color: #fff; opacity: 0.7; }
+footer .brand img { filter: brightness(0) invert(1); }
+footer h2 {
+	margin-top: 1.5rem;
+	font-size: 0.8125rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
 	color: var(--yellow);
-	-webkit-mask-image: linear-gradient(to top, transparent, #000 85%);
-	mask-image: linear-gradient(to top, transparent, #000 85%);
-	animation-direction: reverse;
 }
-@keyframes traffic-flow {
-	to { transform: translateY(110vh); }
+footer :is(h3, h4) {
+	margin-top: 1.25rem;
+	font-size: 0.8125rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: #fff;
 }
-/* Without room at the sides there is no traffic. */
-@media (max-width: 960px) {
-	.traffic { display: none; }
+footer p, footer .list { margin-top: 0.625rem; }
+footer .list .list { margin-top: 0.5rem; }
+footer hr { margin-top: 1.25rem; background: rgba(255, 255, 255, 0.12); }
+footer a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--on-dark) 35%, transparent); }
+footer a:hover { color: #fff; text-decoration-color: var(--yellow); }
+footer code { background: rgba(0, 0, 0, 0.25); }
+footer .c-aqua { color: var(--aqua); }
+footer .arrow-links > p { margin: 0 0 1.25rem; }
+footer .arrow-links img { height: 1.5rem; width: auto; opacity: 0.7; }
+footer .arrow-links ul { display: grid; gap: 0.25rem; }
+footer .arrow-links a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	padding: 0.25rem 0;
+	font-weight: 700;
+	text-decoration: none;
+}
+footer .arrow-links a::after {
+	content: '';
+	width: 0.4rem;
+	height: 0.4rem;
+	border-right: 2px solid var(--orange);
+	border-bottom: 2px solid var(--orange);
+	transform: rotate(-45deg);
+	transition: transform var(--dur) var(--ease);
+}
+footer .arrow-links a:hover { color: var(--yellow); }
+footer .arrow-links a:hover::after { transform: translateX(0.25rem) rotate(-45deg); }
+footer .copyright {
+	margin-top: 2.5rem;
+	padding-top: 1.25rem;
+	border-top: 1px solid rgba(255, 255, 255, 0.12);
+	color: color-mix(in srgb, var(--on-dark) 65%, transparent);
+}
+footer .copyright a { text-decoration: none; }
+footer .copyright a:hover { color: var(--yellow); }
+@media (max-width: 760px) {
+	footer { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 3rem; }
+	footer .arrow-links { padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
 }
 
 /* ---------- Reduced motion ---------- */
@@ -750,17 +882,20 @@ a[href$='.webp']:hover::after, a[href$='.webp']:focus-visible::after { opacity: 
 		animation-iteration-count: 1 !important;
 	}
 	/* The menu icon keeps its morph: it changes shape in place, nothing travels across the screen. */
-	#site-nav, summary::before, summary > span::before, #toc > .toc-marker {
+	#site-nav, summary::before, summary > span::before {
 		transition-duration: 0.01ms !important;
 	}
-	#Start ul a:active { transform: none; }
-	#Start ul a.cta:hover::after, #Start ul a.cta:focus-visible::after { transform: rotate(45deg); }
+	.button:active, .hero ul a:active { transform: none; }
 	footer .arrow-links a:hover::after { transform: rotate(-45deg); }
 	a[href$='.webp']::after { transform: none; }
-	/* The traffic is part of the identity: it stays, but slow and faint. */
-	.traffic i {
-		animation-duration: calc(var(--d) * 6) !important;
-		animation-iteration-count: infinite !important;
-		opacity: calc(var(--o) * 0.5);
-	}
+}
+
+/* ---------- Print: only the text (site.js opens the folds) ---------- */
+
+@media print {
+	.site-header, .copy { display: none !important; }
+	pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+	pre.file { max-height: none; }
+	h2, h3, h4, h5, h6 { break-after: avoid; }
+	pre, tr, blockquote { break-inside: avoid; }
 }
