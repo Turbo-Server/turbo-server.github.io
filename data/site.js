@@ -27,6 +27,9 @@ document.documentElement.dataset.os = (function(){
 })();
 
 document.addEventListener('DOMContentLoaded', function(){
+    // Firefox also gets here on the home page that an old link is leaving (see above), which has no <body> yet.
+    if(!document.body){ return; }
+
     var root = document.documentElement,
         es = root.lang == 'es',
         hasObserver = 'IntersectionObserver' in window;
