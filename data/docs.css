@@ -152,7 +152,7 @@ html:not(.js) #toc-box { display: none; }
 		padding: 1rem var(--gutter) 1.25rem;
 		border-bottom: 1px solid var(--border);
 		background: var(--surface);
-		box-shadow: 0 1.5rem 3rem rgba(8, 12, 18, 0.2);
+		box-shadow: var(--shadow-3);
 	}
 	#toc-box:not(.is-open) > #toc-panel { display: none; }
 	/* Room for a finger */
@@ -191,7 +191,7 @@ html:not(.js) #toc-box { display: none; }
 #docs-body .group { margin-top: 1.5rem; }
 .group > h3 {
 	padding-left: 0.625rem;
-	border-left: 0.25rem solid var(--orange);
+	border-left: 0.25rem solid var(--amber);
 	font-size: 1.5rem;
 	letter-spacing: -0.01em;
 }

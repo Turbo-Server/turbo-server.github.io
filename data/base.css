@@ -4,63 +4,69 @@
    Each page adds its own styles: site.css, the home page; docs.css, the documentation. */
 
 /* ---------- Tokens ----------
-   The palette has two hues, both from Turbo's own interface (GUI), over a gray scale:
-   - Blue: the brand backdrop (navy/blue, hero and footer only), and the interactive color (--primary: links,
-     buttons, the current place). --aqua is its light tint, for dark backgrounds.
-   - Amber (yellow to orange): the accent, for what guides the eye: the main call to action, the badges (cards,
-     step numbers), the warnings, and what the reader changes in a command. It never colors the text of the page;
-     on dark backgrounds, --yellow does.
+   One blue and one amber, those of the logo and its backdrop, over grays that lean to the same blue. Every blue and gray
+   has the same hue (250 in OKLCH), and so do the ambers (about 80): a new tone changes its lightness, not its hue.
+   - Blue: --blue and --navy are the backdrop (hero and footer). --primary is for what is read: links and the current
+     place. --fill is for what is filled: buttons and what is selected. --sky is the light tint, for dark backgrounds.
+   - Amber: the accent, only for what guides the eye: the main call to action, the bar of a title, the badges (cards and
+     step numbers), the warnings, and what the reader changes in a command. It never colors the text of the page; on
+     dark backgrounds, --amber-light does.
    Literal values, names and paths in the text are <code>, without color.
-   Every other color (hovers, tints, warning, code chrome) is mixed from these with color-mix(). */
+   Boxes are flat: a tint and its border. Hovers and tints are mixed from these colors with color-mix(). */
 
 :root {
 	color-scheme: light;
 
 	/* Brand */
+	--blue: #2c5b87;
 	--navy: #214263;
-	--blue: #2f6283;
-	--aqua: #b3dcff;
-	--yellow: #ffdd66;
-	--orange: #ff9d2d;
-	--accent-gradient: linear-gradient(135deg, var(--yellow), var(--orange));
-	--accent-glow: 0 2px 6px color-mix(in srgb, var(--orange) 35%, transparent);
-	--on-dark: #f0f0f0;
-	--on-accent: #1d1d1d;
+	--sky: #b9d9fa;
+	--amber: #ffb630;
+	--amber-light: #ffd15e;
+	--accent-gradient: linear-gradient(135deg, var(--amber-light), var(--amber) 70%);
+	--on-accent: #182839;
+	--on-dark: #eef3f8;
 
 	/* Neutrals and roles (light) */
-	--bg: #edf1f6;
-	--surface: #fbfcfe;
-	--border: #d2dbe6;
-	--text: #1f2a37;
-	--text-muted: #526173;
-	--primary: #00509e;
-	--primary-hover: color-mix(in srgb, var(--primary) 78%, #000);
-	--on-primary: var(--surface);
-	--warn-bg: color-mix(in srgb, var(--orange) 12%, var(--surface));
-	--warn-border: color-mix(in srgb, var(--orange) 45%, var(--surface));
-	/* The informative tint (the quick test, the values of an option): the blue counterpart of the warning one. */
-	--info-bg: linear-gradient(135deg, color-mix(in srgb, var(--aqua) 14%, var(--surface)), color-mix(in srgb, var(--primary) 6%, var(--surface)));
-	--info-border: color-mix(in srgb, var(--primary) 22%, var(--border));
-	--focus: var(--primary);
+	--bg: #f1f5f9;
 	/* Bands: the sections that alternate with the page background, to set the rhythm of the page. */
-	--bg-band: color-mix(in srgb, var(--primary) 4%, var(--bg));
-	/* Screenshots are light pictures: on dark pages they are dimmed until they are hovered or opened. */
-	--shot-brightness: 1;
-	--shot-brightness-hover: 1.04;
+	--bg-band: #e7eef5;
+	--surface: #fff;
+	--border: #d4dde7;
+	--text: #1c2a3a;
+	--text-muted: #506173;
+	--primary: #0c5590;
+	--primary-hover: #0b3c67;
+	--fill: var(--primary);
+	--fill-hover: var(--primary-hover);
+	--on-fill: #fff;
+	--focus: var(--primary);
+	/* A warning, and its blue counterpart: the quick test, and the values of an option */
+	--warn-bg: #fff7e8;
+	--warn-border: #f0d5a5;
+	--info-bg: #e9f2fb;
+	--info-border: #c3d7eb;
 	/* The words found by the search */
-	--mark: color-mix(in srgb, var(--yellow) 60%, transparent);
+	--mark: color-mix(in srgb, var(--amber-light) 60%, transparent);
+	/* What covers the page behind an open box */
+	--shade: #07111c;
 
-	/* Code */
-	--code-bg: #151d28;
-	--code-text: #ececec;
+	/* Code: dark in both themes */
+	--code-bg: #15263a;
+	--code-border: transparent;
+	--code-text: #e8eef5;
 	--code-muted: color-mix(in srgb, var(--code-text) 72%, var(--code-bg));
 
-	/* Shape, depth, type and layout */
+	/* Shape, depth, type and layout.
+	   Radii: what goes within a line, code and small boxes, cards of a row, and cards. What is pressed is a pill (999px).
+	   Shadows: what lies on the page, what is raised from it, and what floats over it. */
+	--radius-xs: 0.3rem;
 	--radius-s: 0.5rem;
 	--radius: 0.875rem;
 	--radius-l: 1.25rem;
-	--shadow-1: 0 1px 2px rgba(33, 66, 99, 0.06), 0 1px 3px rgba(33, 66, 99, 0.08);
+	--shadow-1: 0 1px 2px rgba(33, 66, 99, 0.05), 0 1px 3px rgba(33, 66, 99, 0.06);
 	--shadow-2: 0 2px 4px rgba(33, 66, 99, 0.05), 0 8px 24px rgba(33, 66, 99, 0.1);
+	--shadow-3: 0 1.5rem 3.5rem rgba(20, 44, 70, 0.32);
 	--font-body: 'Karla', 'Segoe UI', Helvetica, Arial, sans-serif;
 	--font-mono: 'Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, 'Courier New', monospace;
 	--content: 48rem;
@@ -77,33 +83,41 @@
 }
 
 /* The dark theme: chosen in the header or, without a choice, the one of a dark system (site.js, before the first paint).
+   Its page is a deep tone of the navy, and the backdrop goes a step darker to meet it.
    On paper, and without JS, the page is light. */
 @media screen {
 	:root[data-theme='dark'] {
 		color-scheme: dark;
-		--bg: #0e141c;
-		--surface: #151d28;
-		--border: #2a3748;
-		--text: #e6ebf2;
-		--text-muted: #9dacbf;
-		--primary: var(--aqua);
-		--primary-hover: color-mix(in srgb, var(--aqua) 55%, #fff);
-		--on-primary: var(--bg);
-		--focus: var(--yellow);
-		--bg-band: color-mix(in srgb, #000 30%, var(--bg));
-		--shot-brightness: 0.86;
-		--shot-brightness-hover: 1;
-		--mark: color-mix(in srgb, var(--yellow) 28%, transparent);
-		--code-bg: #0a1017;
-		--shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
+		--blue: #2a5072;
+		--navy: #193550;
+		--bg: #0d1722;
+		--bg-band: #09121c;
+		--surface: #15212f;
+		--border: #293849;
+		--text: #e4eaf1;
+		--text-muted: #9badc0;
+		--primary: #9ccaf2;
+		--primary-hover: #c4e2fe;
+		--fill: #3770a3;
+		--fill-hover: #427aae;
+		--focus: var(--amber-light);
+		--warn-bg: var(--surface);
+		--warn-border: #6b5330;
+		--info-bg: #192b3d;
+		--info-border: #30475f;
+		--mark: color-mix(in srgb, var(--amber-light) 28%, transparent);
+		--code-bg: #070e16;
+		--code-border: #212f3f;
+		--shadow-1: 0 1px 2px rgba(0, 0, 0, 0.25);
 		--shadow-2: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.35);
+		--shadow-3: 0 1.5rem 3.5rem rgba(0, 0, 0, 0.45);
 	}
 }
 /* Every color changes at once with the theme: nothing fades. */
 .is-switching, .is-switching *, .is-switching ::before, .is-switching ::after { transition: none !important; }
 
-/* Dark backgrounds (hero, footer, code) use the brand colors themselves, whatever the theme. */
-.hero, footer, pre { --focus: var(--yellow); }
+/* On dark backgrounds, whatever the theme, the focus is amber. */
+.hero, footer, pre { --focus: var(--amber-light); }
 
 /* ---------- Fonts (WOFF2; Karla is the GUI's typeface) ---------- */
 
@@ -167,20 +181,22 @@ hr {
 	background: var(--border);
 	margin: 0.75rem 0;
 }
-::selection { background: color-mix(in srgb, var(--orange) 35%, transparent); }
+::selection { background: color-mix(in srgb, var(--amber) 35%, transparent); }
 :focus { outline: none; }
 :focus-visible {
 	outline: 2px solid var(--focus);
 	outline-offset: 2px;
-	border-radius: 0.25rem;
+	border-radius: var(--radius-xs);
 }
+/* The underline is softer than the text, so that a paragraph with many links stays calm; it is whole on hover. */
 a {
 	color: var(--primary);
+	text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
 	text-decoration-thickness: 1px;
 	text-underline-offset: 0.2em;
 	transition: color var(--dur), text-decoration-color var(--dur);
 }
-a:hover { color: var(--primary-hover); }
+a:hover { color: var(--primary-hover); text-decoration-color: currentColor; }
 .hero a, footer a { color: inherit; }
 
 /* ---------- Header and menu ----------
@@ -196,6 +212,8 @@ a:hover { color: var(--primary-hover); }
 	align-items: center;
 	gap: 0.25rem;
 	color: #fff;
+	/* What tints and outlines its fields and buttons: white over the hero, the blue of the links elsewhere. */
+	--tint: currentColor;
 	transition: color var(--dur);
 }
 /* On wide screens the brand and the menu line up with the edges of the wide content (docs, footer). */
@@ -216,14 +234,14 @@ a:hover { color: var(--primary-hover); }
 	box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
 	transition: background-color var(--dur), box-shadow var(--dur);
 }
-.site-header.is-scrolled { color: var(--text); }
+.site-header.is-scrolled { color: var(--text); --tint: var(--primary); }
 .site-header.is-scrolled::before {
-	-webkit-backdrop-filter: saturate(1.5) blur(14px);
-	backdrop-filter: saturate(1.5) blur(14px);
-	background: color-mix(in srgb, var(--surface) 82%, transparent);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+	background: color-mix(in srgb, var(--surface) 86%, transparent);
 	box-shadow: 0 1px 0 var(--border);
 }
-.site-header:not(.is-scrolled) { --focus: var(--yellow); }
+.site-header:not(.is-scrolled) { --focus: var(--amber-light); }
 /* Without JS it can't change with what is behind it, so it stays over the hero instead of following the scroll. */
 html:not(.js) .site-header { position: absolute; }
 
@@ -243,6 +261,8 @@ html:not(.js) .site-header { position: absolute; }
 	filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.15));
 }
 .site-header .brand a:hover { color: inherit; }
+/* The color comes from the header, which already fades it: a second fade in each link would leave them behind. */
+.site-header a { transition: opacity var(--dur), background-color var(--dur); }
 
 #site-nav {
 	display: flex;
@@ -263,7 +283,7 @@ html:not(.js) .site-header { position: absolute; }
 	font-size: 0.9375rem;
 	white-space: nowrap;
 	opacity: 0.88;
-	transition: opacity var(--dur), background-color var(--dur), color var(--dur);
+	transition: opacity var(--dur), background-color var(--dur);
 }
 #site-nav a { display: block; padding: 0.4rem 0.8rem; }
 .site-header .tool {
@@ -277,15 +297,15 @@ html:not(.js) .site-header { position: absolute; }
 }
 #site-nav a:hover, #site-nav a:active, .site-header .tool:is(:active, [aria-expanded='true']) {
 	opacity: 1;
-	background: color-mix(in srgb, currentColor 10%, transparent);
+	background: color-mix(in srgb, var(--tint) 8%, transparent);
 }
 /* Only devices with a real pointer get the hover tint of a button (on touch it would stay stuck after a tap). */
 @media (hover: hover) {
-	.site-header .tool:hover, .menu-toggle:hover { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
+	.site-header .tool:hover, .menu-toggle:hover { opacity: 1; background: color-mix(in srgb, var(--tint) 8%, transparent); }
 }
 #site-nav a[aria-current] {
 	opacity: 1;
-	background: color-mix(in srgb, currentColor 14%, transparent);
+	background: color-mix(in srgb, var(--tint) 12%, transparent);
 }
 /* The icons are drawn with a line; what is filled is .ink. */
 .site-header svg, .search svg {
@@ -308,7 +328,7 @@ html:not(.js) .site-header { position: absolute; }
 		height: auto;
 		margin-left: 0.25rem;
 		padding: 0.4rem 0.8rem;
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 35%, transparent);
 	}
 }
 @media (min-width: 1121px) {
@@ -316,8 +336,8 @@ html:not(.js) .site-header { position: absolute; }
 		justify-content: flex-start;
 		width: 13rem;
 		padding-inline: 0.875rem 0.5rem;
-		background: color-mix(in srgb, currentColor 8%, transparent);
-		box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
+		background: color-mix(in srgb, var(--tint) 6%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tint) 30%, transparent);
 		font-weight: 400;
 	}
 	.search-button span { display: inline; }
@@ -326,7 +346,7 @@ html:not(.js) .site-header { position: absolute; }
 kbd {
 	padding: 0.125rem 0.4375rem;
 	border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
-	border-radius: 0.3125rem;
+	border-radius: var(--radius-xs);
 	font-family: var(--font-mono);
 	font-size: 0.6875rem;
 	line-height: 1.4;
@@ -338,7 +358,7 @@ kbd {
 /* Theme: a button that opens its three options; in the drawer they are in view, without the button. */
 .theme { position: relative; }
 .theme .switch { box-shadow: var(--shadow-2); --focus: var(--primary); }
-.theme [aria-pressed='true'] { background: var(--primary); color: var(--on-primary); }
+.theme [aria-pressed='true'] { background: var(--fill); color: var(--on-fill); }
 .theme .switch button { display: flex; align-items: center; gap: 0.5rem; padding-inline: 0.875rem; }
 @media (min-width: 921px) {
 	.theme .switch { position: absolute; top: calc(100% + 0.625rem); right: 0; width: max-content; }
@@ -390,7 +410,8 @@ html:not(.js) :is(.theme, .search-button) { display: none; }
 		padding: calc(var(--header-h) + 1rem) 1.25rem 2rem;
 		background: var(--surface);
 		color: var(--text);
-		box-shadow: -1rem 0 3rem rgba(0, 0, 0, 0.2);
+		--tint: var(--primary);
+		box-shadow: -1rem 0 3rem color-mix(in srgb, var(--shade) 20%, transparent);
 		overflow-y: auto;
 		transform: translateX(100%);
 		visibility: hidden;
@@ -401,15 +422,15 @@ html:not(.js) :is(.theme, .search-button) { display: none; }
 		visibility: visible;
 		transition: transform 0.3s var(--ease);
 	}
-	.js.menu-open .site-header { color: var(--text); }
-	.js.menu-open .site-header::before { background: color-mix(in srgb, var(--surface) 82%, transparent); }
+	.js.menu-open .site-header { color: var(--text); --tint: var(--primary); }
+	.js.menu-open .site-header::before { background: color-mix(in srgb, var(--surface) 86%, transparent); }
 	.js.menu-open body { overflow: hidden; }
 	.js.menu-open body::after {
 		content: '';
 		position: fixed;
 		inset: 0;
 		z-index: 9;
-		background: rgba(8, 12, 18, 0.45);
+		background: color-mix(in srgb, var(--shade) 45%, transparent);
 		-webkit-backdrop-filter: blur(2px);
 		backdrop-filter: blur(2px);
 	}
@@ -453,7 +474,7 @@ html:not(.js) :is(.theme, .search-button) { display: none; }
 	text-align: center;
 	color: var(--on-dark);
 	background:
-		radial-gradient(60rem 30rem at 50% -10%, color-mix(in srgb, var(--aqua) 25%, transparent), transparent 70%),
+		radial-gradient(60rem 30rem at 50% -10%, color-mix(in srgb, var(--sky) 15%, transparent), transparent 70%),
 		linear-gradient(to bottom, var(--blue), var(--navy));
 }
 .hero p {
@@ -485,11 +506,11 @@ html:not(.js) :is(.theme, .search-button) { display: none; }
 }
 .button:active, .hero ul a:active { transform: scale(0.97); }
 .button {
-	background: var(--primary);
-	color: var(--on-primary);
+	background: var(--fill);
+	color: var(--on-fill);
 	box-shadow: var(--shadow-1);
 }
-.button:hover { background: var(--primary-hover); color: var(--on-primary); }
+.button:hover { background: var(--fill-hover); color: var(--on-fill); }
 /* Over the hero they are glass. */
 .hero ul a {
 	color: #fff;
@@ -529,12 +550,12 @@ article > h3::after, #docs-body h2::after {
 	height: 0.25rem;
 	margin-top: 0.75rem;
 	border-radius: 999px;
-	background: var(--accent-gradient);
+	background: var(--amber);
 }
 
 /* ---------- Cards ----------
-   Each one has a badge in the accent gradient, like the step numbers, with the icon of its class cut out of it (a mask,
-   so the ink is a token and not a color of the file). */
+   Each one has a badge in the accent, like the step numbers, with the icon of its class drawn on it (a mask, so the ink
+   is a token and not a color of the file). */
 
 .cards {
 	display: grid;
@@ -564,7 +585,6 @@ article > h3::after, #docs-body h2::after {
 	grid-row: 1 / span 2;
 	border-radius: var(--radius);
 	background: var(--accent-gradient);
-	box-shadow: var(--accent-glow);
 }
 .cards > li::after {
 	position: absolute;
@@ -613,7 +633,7 @@ blockquote {
 	padding: 1rem 1.25rem 1rem 3.25rem;
 	border-radius: var(--radius);
 	border: 1px solid var(--warn-border);
-	background: linear-gradient(135deg, color-mix(in srgb, var(--yellow) 14%, var(--surface)), var(--warn-bg));
+	background: var(--warn-bg);
 }
 blockquote::before {
 	content: '!';
@@ -625,12 +645,11 @@ blockquote::before {
 	display: grid;
 	place-items: center;
 	border-radius: 50%;
-	background: var(--accent-gradient);
+	background: var(--amber);
 	color: var(--on-accent);
 	font-size: 0.875rem;
 	font-weight: 700;
 	line-height: 1;
-	box-shadow: var(--accent-glow);
 }
 @media (max-width: 640px) {
 	/* On narrow screens the badge sits beside the first line and the content keeps the whole width. */
@@ -668,7 +687,7 @@ blockquote a { color: inherit; }
 	width: 0.375rem;
 	height: 0.375rem;
 	border-radius: 50%;
-	background: var(--orange);
+	background: color-mix(in srgb, currentColor 40%, transparent);
 }
 
 /* ---------- Code (the .code wrapper and the copy button are added by site.js) ----------
@@ -681,6 +700,7 @@ pre {
 	padding: 0.875rem 1.125rem;
 	border-radius: var(--radius-s);
 	background: var(--code-bg);
+	box-shadow: inset 0 0 0 1px var(--code-border);
 	color: var(--code-text);
 	font-size: 0.875rem;
 	line-height: 1.7;
@@ -688,17 +708,18 @@ pre {
 	scrollbar-color: color-mix(in srgb, var(--code-text) 25%, var(--code-bg)) transparent;
 	scrollbar-width: thin;
 }
-pre b { color: var(--yellow); font-weight: 400; }
+pre b { color: var(--amber-light); font-weight: 400; }
 pre.file { max-height: 22rem; }
-pre ::selection, pre::selection { background: color-mix(in srgb, var(--yellow) 30%, transparent); }
+pre ::selection, pre::selection { background: color-mix(in srgb, var(--amber-light) 30%, transparent); }
 /* The button has a column of its own, so that it never covers the end of a long command. */
 .code {
 	position: relative;
 	padding-right: 5rem;
 	border-radius: var(--radius-s);
 	background: var(--code-bg);
+	box-shadow: inset 0 0 0 1px var(--code-border);
 }
-.code > pre { padding-right: 0; }
+.code > pre { padding-right: 0; background: none; box-shadow: none; }
 @media (max-width: 640px) {
 	/* On phones it goes above: the command needs the whole width. */
 	.code { padding: 1.75rem 0 0; }
@@ -715,14 +736,14 @@ pre ::selection, pre::selection { background: color-mix(in srgb, var(--yellow) 3
 	font-size: 0.8125rem;
 	font-weight: 700;
 	transition: background-color var(--dur), color var(--dur);
-	--focus: var(--yellow);
+	--focus: var(--amber-light);
 }
 .copy:hover { background: color-mix(in srgb, var(--code-text) 22%, var(--code-bg)); color: var(--code-text); }
-.copy.is-copied { color: var(--on-accent); background: var(--yellow); }
+.copy.is-copied { color: var(--on-accent); background: var(--amber-light); }
 code {
 	font-size: 0.875em;
 	padding: 0.1em 0.35em;
-	border-radius: 0.3rem;
+	border-radius: var(--radius-xs);
 	background: color-mix(in srgb, var(--primary) 10%, transparent);
 	overflow-wrap: anywhere;
 }
@@ -735,7 +756,7 @@ code {
 summary {
 	list-style: none;
 	cursor: pointer;
-	border-radius: 0.25rem;
+	border-radius: var(--radius-xs);
 }
 summary::-webkit-details-marker { display: none; }
 /* Both kinds have the same chevron: right when closed, down when open. */
@@ -826,8 +847,8 @@ details.accordion > details.more + details.more { margin-top: 0.125rem; }
 }
 
 /* ---------- Screenshots and image viewer ----------
-   Hover (or keyboard focus) on a screenshot: it stays in place; a ring in the link color outlines it,
-   the picture brightens a touch, and a zoom badge fades in at its corner. */
+   Hover (or keyboard focus) on a screenshot: it stays in place; a ring in the link color outlines it, the tint of the
+   dark theme goes away, and a zoom badge fades in at its corner. */
 
 /* .thumb: beside the text it goes with; .shot: on its own. */
 .thumb {
@@ -843,9 +864,8 @@ details.accordion > details.more + details.more { margin-top: 0.125rem; }
 	border: 1px solid var(--border);
 	box-shadow: var(--shadow-2);
 	background: var(--surface);
-	transition: box-shadow var(--dur), border-color var(--dur), filter var(--dur);
+	transition: box-shadow var(--dur), border-color var(--dur);
 }
-.thumb > img, .shot > img, .hero-shot img { filter: brightness(var(--shot-brightness)); }
 a[href$='.webp'] {
 	position: relative;
 	display: block;
@@ -855,9 +875,23 @@ a[href$='.webp'] {
 a[href$='.webp']:hover > img, a[href$='.webp']:focus-visible > img {
 	border-color: color-mix(in srgb, var(--primary) 50%, var(--border));
 	box-shadow: var(--shadow-2), 0 0 0 4px color-mix(in srgb, var(--primary) 20%, transparent);
-	filter: brightness(var(--shot-brightness-hover));
 }
 a[href$='.webp']:focus-visible { outline: none; }
+/* Screenshots are light pictures. On dark pages a bluish gray multiplies them: the whites calm down, the colors stay. */
+@media screen {
+	:root[data-theme='dark'] a[href$='.webp'] { isolation: isolate; }
+	:root[data-theme='dark'] a[href$='.webp']::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background: #d5dde5;
+		mix-blend-mode: multiply;
+		transition: opacity var(--dur);
+		pointer-events: none;
+	}
+	:root[data-theme='dark'] a[href$='.webp']:is(:hover, :focus-visible)::before { opacity: 0; }
+}
 a[href$='.webp']::after {
 	content: '';
 	position: absolute;
@@ -867,7 +901,7 @@ a[href$='.webp']::after {
 	height: 2rem;
 	border-radius: 50%;
 	/* The icon is a file, not a data: URI: the page's CSP (img-src 'self') blocks data: images. */
-	background: rgba(8, 12, 18, 0.62) url(zoom.svg) center / 1rem no-repeat;
+	background: color-mix(in srgb, var(--shade) 62%, transparent) url(zoom.svg) center / 1rem no-repeat;
 	-webkit-backdrop-filter: blur(4px);
 	backdrop-filter: blur(4px);
 	opacity: 0;
@@ -887,7 +921,7 @@ a[href$='.webp']:hover::after, a[href$='.webp']:focus-visible::after { opacity: 
 }
 .viewer[open] { animation: viewer-in 0.25s var(--ease); }
 .viewer::backdrop {
-	background: rgba(8, 12, 18, 0.82);
+	background: color-mix(in srgb, var(--shade) 82%, transparent);
 	-webkit-backdrop-filter: blur(4px);
 	backdrop-filter: blur(4px);
 }
@@ -895,7 +929,7 @@ a[href$='.webp']:hover::after, a[href$='.webp']:focus-visible::after { opacity: 
 	max-width: 96vw;
 	max-height: calc(96vh - 3rem);
 	border-radius: var(--radius);
-	box-shadow: 0 1.5rem 4rem rgba(0, 0, 0, 0.5);
+	box-shadow: var(--shadow-3);
 }
 .viewer p {
 	margin-top: 0.75rem;
@@ -916,12 +950,12 @@ a[href$='.webp']:hover::after, a[href$='.webp']:focus-visible::after { opacity: 
 	border-radius: var(--radius-l);
 	background: var(--surface);
 	color: var(--text);
-	box-shadow: 0 1.5rem 4rem rgba(8, 12, 18, 0.35);
+	box-shadow: var(--shadow-3);
 	overflow: hidden;
 }
 .search[open] { display: flex; flex-direction: column; animation: viewer-in 0.2s var(--ease); }
 .search::backdrop {
-	background: rgba(8, 12, 18, 0.45);
+	background: color-mix(in srgb, var(--shade) 45%, transparent);
 	-webkit-backdrop-filter: blur(2px);
 	backdrop-filter: blur(2px);
 }
@@ -955,7 +989,7 @@ a[href$='.webp']:hover::after, a[href$='.webp']:focus-visible::after { opacity: 
 	color: var(--text-muted);
 	transition: background-color var(--dur), color var(--dur);
 }
-.search-field button:hover { background: color-mix(in srgb, currentColor 10%, transparent); color: var(--text); }
+.search-field button:hover { background: color-mix(in srgb, var(--primary) 10%, transparent); color: var(--text); }
 .search-status { padding: 1.25rem; color: var(--text-muted); }
 /* With results in view, their number is only for screen readers. */
 .search-status.is-quiet { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
@@ -981,7 +1015,7 @@ a[href$='.webp']:hover::after, a[href$='.webp']:focus-visible::after { opacity: 
 .search li :is(small, span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
 .search li small { font-size: 0.8125rem; }
 .search li span { font-size: 0.9375rem; }
-mark { border-radius: 0.1875rem; background: var(--mark); color: var(--text); }
+mark { border-radius: var(--radius-xs); background: var(--mark); color: var(--text); }
 .search-keys {
 	flex: none;
 	display: flex;
@@ -1029,14 +1063,7 @@ footer {
    white silhouette and the opacity is set on the whole brand, so the logo and the name share it exactly. */
 footer .brand { font-size: 1.5rem; color: #fff; opacity: 0.7; }
 footer .brand img { filter: brightness(0) invert(1); }
-footer h2 {
-	margin-top: 1.5rem;
-	font-size: 0.8125rem;
-	letter-spacing: 0.08em;
-	text-transform: uppercase;
-	color: var(--yellow);
-}
-footer :is(h3, h4) {
+footer :is(h2, h3, h4) {
 	margin-top: 1.25rem;
 	font-size: 0.8125rem;
 	letter-spacing: 0.08em;
@@ -1047,9 +1074,8 @@ footer p, footer .list { margin-top: 0.625rem; }
 footer .list .list { margin-top: 0.5rem; }
 footer hr { margin-top: 1.25rem; background: rgba(255, 255, 255, 0.12); }
 footer a { text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--on-dark) 35%, transparent); }
-footer a:hover { color: #fff; text-decoration-color: var(--yellow); }
+footer a:hover { color: #fff; text-decoration-color: var(--amber-light); }
 footer code { background: rgba(0, 0, 0, 0.25); }
-footer .c-aqua { color: var(--aqua); }
 footer .arrow-links > p { margin: 0 0 1.25rem; }
 footer .arrow-links img { height: 1.5rem; width: auto; opacity: 0.7; }
 footer .arrow-links ul { display: grid; gap: 0.25rem; }
@@ -1065,12 +1091,13 @@ footer .arrow-links a::after {
 	content: '';
 	width: 0.4rem;
 	height: 0.4rem;
-	border-right: 2px solid var(--orange);
-	border-bottom: 2px solid var(--orange);
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	opacity: 0.6;
 	transform: rotate(-45deg);
 	transition: transform var(--dur) var(--ease);
 }
-footer .arrow-links a:hover { color: var(--yellow); }
+footer .arrow-links a:hover { color: var(--amber-light); }
 footer .arrow-links a:hover::after { transform: translateX(0.25rem) rotate(-45deg); }
 footer .copyright {
 	margin-top: 2.5rem;
@@ -1079,7 +1106,7 @@ footer .copyright {
 	color: color-mix(in srgb, var(--on-dark) 65%, transparent);
 }
 footer .copyright a { text-decoration: none; }
-footer .copyright a:hover { color: var(--yellow); }
+footer .copyright a:hover { color: var(--amber-light); }
 @media (max-width: 760px) {
 	footer { grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 3rem; }
 	footer .arrow-links { padding-top: 2rem; border-top: 1px solid rgba(255, 255, 255, 0.12); }
