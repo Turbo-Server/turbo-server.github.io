@@ -539,7 +539,8 @@ html:not(.js) :is(.theme, .search-button) { display: none; }
 	color: var(--text-muted);
 	transition: background-color var(--dur), color var(--dur);
 }
-.switch button:hover { color: var(--text); }
+/* The chosen one keeps its own colors under the pointer. */
+.switch button:not([aria-pressed='true']):hover { color: var(--text); }
 
 /* ---------- Section titles: over a short bar in the accent ---------- */
 

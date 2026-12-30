@@ -264,34 +264,35 @@ document.addEventListener('DOMContentLoaded', function(){
     }
 
     // Background traffic of the hero: columns of HTTP code, requests falling toward the server and responses
-    // rising back. Only at the sides, so that nothing moves behind the text; negative delays so the traffic is
-    // already flowing. The CSS hides it on narrow screens, which have no sides.
+    // rising back, in a strip at each side of the text. The CSS says how wide the strips are (narrow screens have none),
+    // and each one takes the columns that fit in it. Negative delays, so that the traffic is already flowing.
     var traffic = document.querySelector('.traffic');
-    if(traffic && window.innerWidth > 960){
+    if(traffic){
         var requests = ['GET /', 'GET /index.html', 'POST /api/login', 'HEAD /', 'GET /app.js', 'PUT /data.json', 'OPTIONS *', 'GET /img/logo.webp', 'Host: example.com', 'Accept: */*', 'HTTP/2', 'DELETE /cache', 'GET /?q=turbo', 'Range: bytes=0-'],
-            responses = ['200 OK', '304', '201 Created', 'HTTP/2 200', 'gzip', 'text/html', '{"ok":true}', '301', 'TLS 1.3', 'ETag: "a4f2"', 'max-age=3600', '204', '206 Partial', 'Content-Length: 512'],
-            count = Math.min(22, Math.round(window.innerWidth / 80)),
-            fragment = document.createDocumentFragment();
+            responses = ['200 OK', '304', '201 Created', 'HTTP/2 200', 'gzip', 'text/html', '{"ok":true}', '301', 'TLS 1.3', 'ETag: "a4f2"', 'max-age=3600', '204', '206 Partial', 'Content-Length: 512'];
         function pick(list){ return list[Math.floor(Math.random() * list.length)]; }
-        for(var i = 0; i < count; i++){
-            var line = document.createElement('i'),
-                up = Math.random() < 0.45,
-                list = up ? responses : requests,
-                text = pick(list),
-                duration = 10 + Math.random() * 8,
-                // Half of the columns in each side fifth of the width.
-                side = (i + 0.5 + (Math.random() - 0.5) * 0.6) / count * 2,
-                x = side < 1 ? side * 20 : 80 + (side - 1) * 20;
-            // Two or three messages per column, so each one reads as a short burst of traffic.
-            for(var n = 1 + Math.round(Math.random()); n > 0; n--) text += '  ' + pick(list);
-            line.textContent = text;
-            if(up) line.className = 'up';
-            line.style.setProperty('--x', x.toFixed(2) + '%');
-            line.style.setProperty('--o', (0.2 + Math.random() * 0.22).toFixed(2));
-            line.style.setProperty('--d', duration.toFixed(2) + 's');
-            line.style.setProperty('--delay', (-Math.random() * duration).toFixed(2) + 's');
-            fragment.appendChild(line);
+        for(var side = 0; side < 2; side++){
+            var strip = traffic.appendChild(document.createElement('div')),
+                width = strip.clientWidth,
+                count = Math.min(11, Math.floor(width / 32));
+            for(var i = 0; i < count; i++){
+                var line = document.createElement('i'),
+                    up = Math.random() < 0.45,
+                    list = up ? responses : requests,
+                    text = pick(list),
+                    duration = 10 + Math.random() * 8,
+                    // Anywhere in the first half of its place, so that it is whole and apart from the next one.
+                    x = (i + Math.random() / 2) * width / count;
+                // Two or three messages per column, so each one reads as a short burst of traffic.
+                for(var n = 1 + Math.round(Math.random()); n > 0; n--) text += '  ' + pick(list);
+                line.textContent = text;
+                if(up) line.className = 'up';
+                line.style.setProperty('--x', x.toFixed(1) + 'px');
+                line.style.setProperty('--o', (0.2 + Math.random() * 0.22).toFixed(2));
+                line.style.setProperty('--d', duration.toFixed(2) + 's');
+                line.style.setProperty('--delay', (-Math.random() * duration).toFixed(2) + 's');
+                strip.appendChild(line);
+            }
         }
-        traffic.appendChild(fragment);
     }
 });
