@@ -37,7 +37,7 @@
 	<meta name="twitter:description" content="Todas las opciones del panel de Turbo, con sus valores admitidos y por defecto: sitios, certificados SSL, reescrituras, cabeceras, preprocesadores, límites, registros y códigos de estado.">
 	<meta name="twitter:image" content="https://turbo.okzgn.com/turbo.logo.large.png">
 
-	<meta name="color-scheme" content="light dark">
+	<meta name="color-scheme" content="light">
 	<link rel="preload" href="../../data/karla-regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="../../data/karla-bold.woff2" as="font" type="font/woff2" crossorigin>
 
@@ -45,6 +45,7 @@
 	<link rel="stylesheet" href="../../data/docs.css">
 	<script src="../../data/site.js"></script>
 	<script src="../../data/docs.js" defer></script>
+	<script src="../../data/search.js" defer></script>
 
 	<script type="application/ld+json">
 	{
@@ -80,9 +81,19 @@
 				<li><a href="/es/#Install">Instalación</a></li>
 				<li><a href="/es/#Get-started">Primeros pasos</a></li>
 				<li><a href="/es/docs/" aria-current="page">Documentación</a></li>
-				<li class="nav-lang"><a href="/docs/" hreflang="en" lang="en">English</a></li>
 			</ol>
+			<div class="theme">
+				<button class="tool" type="button" aria-expanded="false" aria-controls="theme-options" aria-label="Tema" title="Tema"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path class="ink" d="M8 2.25a5.75 5.75 0 0 1 0 11.5z"/></svg></button>
+				<div id="theme-options" class="switch" role="group" aria-label="Tema">
+					<button type="button" data-theme="light" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg>Claro</button>
+					<button type="button" data-theme="dark" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg>Oscuro</button>
+					<button type="button" data-theme="auto" aria-pressed="true"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14"/></svg>Auto</button>
+				</div>
+			</div>
 		</nav>
+		<button class="tool search-button" type="button" title="Buscar"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Buscar</span><kbd>Ctrl K</kbd></button>
+		<a class="tool" target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go" aria-label="Turbo en GitHub" title="Turbo en GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path class="ink" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+		<a class="tool nav-lang" href="/docs/" hreflang="en" lang="en" title="English"><span>English</span><abbr aria-hidden="true">EN</abbr></a>
 	</header>
 	<main>
 		<section class="hero">

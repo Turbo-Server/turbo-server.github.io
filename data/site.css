@@ -78,26 +78,9 @@ main > article > h3 + * { margin-top: 0; }
 }
 
 /* ---------- Operating system (.os-switch and .os-panel) ----------
-   With JS only the panels of the chosen system are in view (site.js keeps the choice in html[data-os]). Without it
-   there is no switch, and every panel is, under its own title. */
+   With JS, a switch (base.css) and only the panels of the chosen system, kept by site.js in html[data-os]. Without it there
+   is no switch, and every panel is in view, under its own title. */
 
-.os-switch {
-	display: flex;
-	width: fit-content;
-	padding: 0.25rem;
-	border-radius: 999px;
-	border: 1px solid var(--border);
-	background: var(--surface);
-}
-.os-switch button {
-	padding: 0.375rem 1.25rem;
-	border-radius: 999px;
-	font-size: 0.9375rem;
-	font-weight: 700;
-	color: var(--text-muted);
-	transition: background-color var(--dur), color var(--dur);
-}
-.os-switch button:hover { color: var(--text); }
 html[data-os='linux'] .os-switch [data-os='linux'], html[data-os='windows'] .os-switch [data-os='windows'] {
 	background: var(--primary);
 	color: var(--on-primary);

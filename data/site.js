@@ -26,6 +26,67 @@ document.documentElement.dataset.os = (function(){
     return saved == 'linux' || saved == 'windows' ? saved : /Windows/.test(navigator.userAgent) ? 'windows' : 'linux';
 })();
 
+// The theme: light, dark or "auto", the system's, chosen in the header. html[data-theme] says which of the two is seen
+// (base.css). The choice is kept for the next visit, and every open page of the site follows it.
+(function(){
+    var root = document.documentElement,
+        systemIsDark = window.matchMedia('(prefers-color-scheme: dark)'),
+        choice = 'auto';
+    function mark(){
+        document.querySelectorAll('.theme [data-theme]').forEach(function(option){
+            option.setAttribute('aria-pressed', option.dataset.theme == choice ? 'true' : 'false');
+        });
+    }
+    function show(){
+        root.classList.add('is-switching');
+        root.dataset.theme = choice != 'auto' ? choice : systemIsDark.matches ? 'dark' : 'light';
+        // The background of the browser, before the styles arrive
+        document.querySelector('meta[name="color-scheme"]').content = root.dataset.theme;
+        // The new colors are worked out here, while nothing fades.
+        if(document.body){ document.body.offsetHeight; }
+        root.classList.remove('is-switching');
+        mark();
+    }
+    function load(){
+        try { choice = localStorage.getItem('theme'); } catch(error){ /* storage blocked */ }
+        if(choice != 'light' && choice != 'dark'){ choice = 'auto'; }
+        show();
+    }
+    load();
+    systemIsDark.onchange = show;
+    // Chosen in another tab, or in the page from which the visitor comes back to this one.
+    window.addEventListener('storage', load);
+    window.addEventListener('pageshow', function(event){ if(event.persisted){ load(); } });
+
+    // The button opens the three options. They close on choosing one, with Escape, with a click outside, or on going on
+    // to something else with the keyboard.
+    document.addEventListener('DOMContentLoaded', function(){
+        var box = document.querySelector('.theme');
+        if(!box){ return; }
+        var toggle = box.querySelector('.tool');
+        function open(isOpen){
+            box.classList.toggle('is-open', isOpen);
+            toggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        }
+        toggle.addEventListener('click', function(){ open(!box.classList.contains('is-open')); });
+        box.querySelectorAll('[data-theme]').forEach(function(option){
+            option.addEventListener('click', function(){
+                choice = option.dataset.theme;
+                try { localStorage.setItem('theme', choice); } catch(error){ /* storage blocked */ }
+                show();
+                open(false);
+                toggle.focus();
+            });
+        });
+        document.addEventListener('click', function(event){ if(!box.contains(event.target)){ open(false); } });
+        box.addEventListener('focusout', function(event){ if(event.relatedTarget && !box.contains(event.relatedTarget)){ open(false); } });
+        document.addEventListener('keydown', function(event){
+            if(event.key == 'Escape' && box.classList.contains('is-open')){ open(false); toggle.focus(); }
+        });
+        mark();
+    });
+})();
+
 document.addEventListener('DOMContentLoaded', function(){
     // Firefox also gets here on the home page that an old link is leaving (see above), which has no <body> yet.
     if(!document.body){ return; }
@@ -78,7 +139,7 @@ document.addEventListener('DOMContentLoaded', function(){
             if(root.classList.contains('menu-open') && !nav.contains(event.target) && !toggle.contains(event.target)){ setMenu(false); }
         });
         if(window.matchMedia){
-            var wide = window.matchMedia('(min-width: 821px)');
+            var wide = window.matchMedia('(min-width: 921px)');
             var onWide = function(){ if(wide.matches){ setMenu(false); } };
             wide.addEventListener ? wide.addEventListener('change', onWide) : wide.addListener(onWide);
         }

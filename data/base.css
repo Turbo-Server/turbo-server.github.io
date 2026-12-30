@@ -1,5 +1,6 @@
 /* Base: what every page shares. The design tokens, the reset, the typography and the components: header and menu, hero,
-   buttons, section titles, cards, warnings, lists, code, folds, tables, screenshots with their viewer, and footer.
+   buttons, switches, section titles, cards, warnings, lists, code, folds, tables, screenshots with their viewer, the
+   search, and footer.
    Each page adds its own styles: site.css, the home page; docs.css, the documentation. */
 
 /* ---------- Tokens ----------
@@ -13,7 +14,7 @@
    Every other color (hovers, tints, warning, code chrome) is mixed from these with color-mix(). */
 
 :root {
-	color-scheme: light dark;
+	color-scheme: light;
 
 	/* Brand */
 	--navy: #214263;
@@ -46,6 +47,8 @@
 	/* Screenshots are light pictures: on dark pages they are dimmed until they are hovered or opened. */
 	--shot-brightness: 1;
 	--shot-brightness-hover: 1.04;
+	/* The words found by the search */
+	--mark: color-mix(in srgb, var(--yellow) 60%, transparent);
 
 	/* Code */
 	--code-bg: #151d28;
@@ -73,8 +76,11 @@
 	--ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-	:root {
+/* The dark theme: chosen in the header or, without a choice, the one of a dark system (site.js, before the first paint).
+   On paper, and without JS, the page is light. */
+@media screen {
+	:root[data-theme='dark'] {
+		color-scheme: dark;
 		--bg: #0e141c;
 		--surface: #151d28;
 		--border: #2a3748;
@@ -87,13 +93,16 @@
 		--bg-band: color-mix(in srgb, #000 30%, var(--bg));
 		--shot-brightness: 0.86;
 		--shot-brightness-hover: 1;
+		--mark: color-mix(in srgb, var(--yellow) 28%, transparent);
 		--code-bg: #0a1017;
 		--shadow-1: 0 1px 2px rgba(0, 0, 0, 0.3);
 		--shadow-2: 0 2px 4px rgba(0, 0, 0, 0.25), 0 8px 24px rgba(0, 0, 0, 0.35);
 	}
 }
+/* Every color changes at once with the theme: nothing fades. */
+.is-switching, .is-switching *, .is-switching ::before, .is-switching ::after { transition: none !important; }
 
-/* Dark backgrounds (hero, footer, code) use the brand colors themselves, whatever the color scheme. */
+/* Dark backgrounds (hero, footer, code) use the brand colors themselves, whatever the theme. */
 .hero, footer, pre { --focus: var(--yellow); }
 
 /* ---------- Fonts (WOFF2; Karla is the GUI's typeface) ---------- */
@@ -174,7 +183,8 @@ a {
 a:hover { color: var(--primary-hover); }
 .hero a, footer a { color: inherit; }
 
-/* ---------- Header and menu ---------- */
+/* ---------- Header and menu ----------
+   The brand, the links of the menu and the tools: theme, search, source code and language. */
 
 .site-header {
 	position: fixed;
@@ -184,12 +194,12 @@ a:hover { color: var(--primary-hover); }
 	padding-inline: var(--gutter);
 	display: flex;
 	align-items: center;
-	gap: 1rem;
+	gap: 0.25rem;
 	color: #fff;
 	transition: color var(--dur);
 }
 /* On wide screens the brand and the menu line up with the edges of the wide content (docs, footer). */
-@media (min-width: 821px) {
+@media (min-width: 921px) {
 	.site-header { padding-inline: max(var(--gutter), (100% - var(--wide)) / 2); }
 }
 /* The glass background is a pseudo-element: a backdrop-filter on the header itself would trap the fixed drawer.
@@ -234,47 +244,118 @@ html:not(.js) .site-header { position: absolute; }
 }
 .site-header .brand a:hover { color: inherit; }
 
-#site-nav { margin-left: auto; }
+#site-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin-left: auto;
+}
 #site-nav ol {
 	display: flex;
 	align-items: center;
 	gap: 0.125rem;
 }
-#site-nav a {
-	display: block;
-	padding: 0.4rem 0.8rem;
+#site-nav a, .site-header .tool {
 	border-radius: 999px;
 	color: inherit;
 	text-decoration: none;
 	font-weight: 700;
 	font-size: 0.9375rem;
 	white-space: nowrap;
-	opacity: 0.78;
+	opacity: 0.88;
 	transition: opacity var(--dur), background-color var(--dur), color var(--dur);
 }
-#site-nav a:hover, #site-nav a:active { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
+#site-nav a { display: block; padding: 0.4rem 0.8rem; }
+.site-header .tool {
+	flex: none;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	min-width: 2.5rem;
+	height: 2.5rem;
+}
+#site-nav a:hover, #site-nav a:active, .site-header .tool:is(:active, [aria-expanded='true']) {
+	opacity: 1;
+	background: color-mix(in srgb, currentColor 10%, transparent);
+}
+/* Only devices with a real pointer get the hover tint of a button (on touch it would stay stuck after a tap). */
+@media (hover: hover) {
+	.site-header .tool:hover, .menu-toggle:hover { opacity: 1; background: color-mix(in srgb, currentColor 10%, transparent); }
+}
 #site-nav a[aria-current] {
 	opacity: 1;
 	background: color-mix(in srgb, currentColor 14%, transparent);
 }
-#site-nav .nav-lang { margin-left: 0.5rem; }
-#site-nav .nav-lang a { box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent); }
+/* The icons are drawn with a line; what is filled is .ink. */
+.site-header svg, .search svg {
+	flex: none;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.6;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.site-header .ink { fill: currentColor; stroke: none; }
+
+/* The search and the language say their name where there is room for it; the first one looks like the field it opens. */
+.search-button :is(span, kbd), .nav-lang span { display: none; }
+.nav-lang abbr { text-decoration: none; }
+@media (min-width: 921px) {
+	.nav-lang span { display: inline; }
+	.nav-lang abbr { display: none; }
+	.site-header .nav-lang {
+		height: auto;
+		margin-left: 0.25rem;
+		padding: 0.4rem 0.8rem;
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 35%, transparent);
+	}
+}
+@media (min-width: 1121px) {
+	.site-header .search-button {
+		justify-content: flex-start;
+		width: 13rem;
+		padding-inline: 0.875rem 0.5rem;
+		background: color-mix(in srgb, currentColor 8%, transparent);
+		box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 30%, transparent);
+		font-weight: 400;
+	}
+	.search-button span { display: inline; }
+	.search-button svg { width: 1rem; }
+}
+kbd {
+	padding: 0.125rem 0.4375rem;
+	border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+	border-radius: 0.3125rem;
+	font-family: var(--font-mono);
+	font-size: 0.6875rem;
+	line-height: 1.4;
+}
+@media (min-width: 1121px) and (hover: hover) {
+	.search-button kbd { display: inline; margin-left: auto; border-radius: 999px; }
+}
+
+/* Theme: a button that opens its three options; in the drawer they are in view, without the button. */
+.theme { position: relative; }
+.theme .switch { box-shadow: var(--shadow-2); --focus: var(--primary); }
+.theme [aria-pressed='true'] { background: var(--primary); color: var(--on-primary); }
+.theme .switch button { display: flex; align-items: center; gap: 0.5rem; padding-inline: 0.875rem; }
+@media (min-width: 921px) {
+	.theme .switch { position: absolute; top: calc(100% + 0.625rem); right: 0; width: max-content; }
+	.theme:not(.is-open) .switch { display: none; }
+}
+html:not(.js) :is(.theme, .search-button) { display: none; }
 
 .menu-toggle {
 	display: none;
 	position: relative;
 	z-index: 2;
-	margin-left: auto;
 	width: 2.75rem;
 	height: 2.75rem;
 	border-radius: 999px;
 	place-content: center;
 	gap: 0.3rem;
 	transition: background-color var(--dur);
-}
-/* Only devices with a real pointer get the hover tint (on touch it would stay stuck after a tap). */
-@media (hover: hover) {
-	.menu-toggle:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
 }
 /* The same three rounded lines morph into the X in two beats, using the separate translate and rotate
    properties so each beat has its own timing. Opening: the outer lines meet in the middle (the middle one
@@ -294,11 +375,14 @@ html:not(.js) .site-header { position: absolute; }
 .menu-open .menu-toggle span:nth-child(2) { opacity: 0; }
 .menu-open .menu-toggle span:nth-child(3) { translate: 0 calc(-0.3rem - 3px); rotate: -45deg; }
 
-/* Below 820px the row of links no longer fits beside the brand (in either language). */
-@media (max-width: 820px) {
-	/* With JS the links fold into a drawer; without it they stay as a scrollable row under the brand. */
-	.js .menu-toggle { display: grid; }
+/* Below 920px the row of links no longer fits beside the brand and the tools (in either language). */
+@media (max-width: 920px) {
+	/* With JS the links and the theme fold into a drawer; without it the links stay as a scrollable row under the brand. */
+	.js .menu-toggle { display: grid; order: 1; }
+	.js .search-button { margin-left: auto; }
+	.site-header { gap: 0.125rem; }
 	.js #site-nav {
+		display: block;
 		position: fixed;
 		inset: 0 0 0 auto;
 		z-index: 1;
@@ -339,17 +423,21 @@ html:not(.js) .site-header { position: absolute; }
 		border-radius: var(--radius-s);
 		font-size: 1.125rem;
 	}
-	.js #site-nav .nav-lang {
-		margin: 1rem 0 0;
-		padding-top: 1rem;
+	.js .theme {
+		margin-top: 1rem;
+		padding-top: 1.25rem;
 		border-top: 1px solid var(--border);
 	}
+	.theme .tool { display: none; }
+	.theme .switch { width: 100%; box-shadow: none; }
+	.theme .switch button { flex: 1; justify-content: center; padding-inline: 0.25rem; }
 	html:not(.js) .site-header {
 		height: auto;
 		flex-wrap: wrap;
 		padding-block: 0.75rem;
 	}
-	html:not(.js) #site-nav { width: 100%; overflow-x: auto; }
+	html:not(.js) #site-nav { order: 1; width: 100%; overflow-x: auto; }
+	html:not(.js) .brand { margin-right: auto; }
 }
 
 /* ---------- Hero ----------
@@ -411,6 +499,26 @@ html:not(.js) .site-header { position: absolute; }
 	backdrop-filter: blur(6px);
 }
 .hero ul a:hover { color: #fff; background: rgba(255, 255, 255, 0.18); }
+
+/* ---------- Switch: a choice among a few, all of them in view ---------- */
+
+.switch {
+	display: flex;
+	width: fit-content;
+	padding: 0.25rem;
+	border-radius: 999px;
+	border: 1px solid var(--border);
+	background: var(--surface);
+}
+.switch button {
+	padding: 0.375rem 1.25rem;
+	border-radius: 999px;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--text-muted);
+	transition: background-color var(--dur), color var(--dur);
+}
+.switch button:hover { color: var(--text); }
 
 /* ---------- Section titles: over a short bar in the accent ---------- */
 
@@ -796,6 +904,110 @@ a[href$='.webp']:hover::after, a[href$='.webp']:focus-visible::after { opacity: 
 }
 @keyframes viewer-in {
 	from { opacity: 0; transform: scale(0.97); }
+}
+
+/* ---------- Search (the box that search.js opens over the page) ---------- */
+
+.search {
+	width: min(42rem, 100vw - 2rem);
+	max-height: min(38rem, var(--room, 100dvh) - 6rem);
+	margin: 4.5rem auto auto;
+	border: 1px solid var(--border);
+	border-radius: var(--radius-l);
+	background: var(--surface);
+	color: var(--text);
+	box-shadow: 0 1.5rem 4rem rgba(8, 12, 18, 0.35);
+	overflow: hidden;
+}
+.search[open] { display: flex; flex-direction: column; animation: viewer-in 0.2s var(--ease); }
+.search::backdrop {
+	background: rgba(8, 12, 18, 0.45);
+	-webkit-backdrop-filter: blur(2px);
+	backdrop-filter: blur(2px);
+}
+.search-field {
+	flex: none;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding-inline: 1.25rem 0.75rem;
+	border-bottom: 1px solid var(--border);
+}
+.search-field svg { color: var(--primary); }
+.search input {
+	flex: 1;
+	min-width: 0;
+	height: 3.5rem;
+	-webkit-appearance: none;
+	appearance: none;
+	background: none;
+	color: inherit;
+	font: inherit;
+}
+.search input:focus-visible { outline: none; }
+.search input::placeholder { color: var(--text-muted); opacity: 1; }
+.search input::-webkit-search-cancel-button { display: none; }
+.search-field button {
+	padding: 0.375rem 0.75rem;
+	border-radius: 999px;
+	font-size: 0.9375rem;
+	font-weight: 700;
+	color: var(--text-muted);
+	transition: background-color var(--dur), color var(--dur);
+}
+.search-field button:hover { background: color-mix(in srgb, currentColor 10%, transparent); color: var(--text); }
+.search-status { padding: 1.25rem; color: var(--text-muted); }
+/* With results in view, their number is only for screen readers. */
+.search-status.is-quiet { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
+.search ul {
+	flex: 1;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding: 0.5rem;
+	scroll-padding: 0.5rem;
+	scrollbar-width: thin;
+}
+.search ul:empty { display: none; }
+.search li > a {
+	display: block;
+	padding: 0.5rem 0.75rem 0.625rem;
+	border-radius: var(--radius);
+	color: inherit;
+	text-decoration: none;
+	line-height: 1.5;
+}
+.search [aria-selected='true'] { background: color-mix(in srgb, var(--primary) 11%, transparent); }
+.search li :is(small, b, span) { display: block; }
+.search li :is(small, span) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); }
+.search li small { font-size: 0.8125rem; }
+.search li span { font-size: 0.9375rem; }
+mark { border-radius: 0.1875rem; background: var(--mark); color: var(--text); }
+.search-keys {
+	flex: none;
+	display: flex;
+	gap: 1.25rem;
+	padding: 0.625rem 1.25rem;
+	border-top: 1px solid var(--border);
+	background: var(--bg-band);
+	font-size: 0.8125rem;
+	color: var(--text-muted);
+}
+.search-keys kbd { margin-right: 0.3125rem; }
+@media (max-width: 640px) {
+	.search { max-height: calc(var(--room, 100dvh) - 2rem); margin-top: 1rem; }
+	.search-field { padding-inline: 1rem 0.5rem; }
+}
+/* Whoever has no pointer has no keys either. */
+@media (hover: none) {
+	.search-keys { display: none; }
+}
+/* In the page, the words of the result that led to it */
+::highlight(search) { background: var(--mark); color: var(--text); }
+/* With the colors of the system, what is chosen needs a line, and what is marked, its own colors. */
+@media (forced-colors: active) {
+	.search [aria-selected='true'], .switch [aria-pressed='true'] { outline: 2px solid Highlight; outline-offset: -2px; }
+	mark { background: Mark; color: MarkText; }
+	::highlight(search) { background: Mark; color: MarkText; }
 }
 
 /* ---------- Footer ---------- */

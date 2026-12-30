@@ -37,13 +37,14 @@
 	<meta name="twitter:description" content="High-performance web server with a visual interface for real-time configuration.">
 	<meta name="twitter:image" content="https://turbo.okzgn.com/turbo.logo.large.png">
 
-	<meta name="color-scheme" content="light dark">
+	<meta name="color-scheme" content="light">
 	<link rel="preload" href="./data/karla-regular.woff2" as="font" type="font/woff2" crossorigin>
 	<link rel="preload" href="./data/karla-bold.woff2" as="font" type="font/woff2" crossorigin>
 
 	<link rel="stylesheet" href="./data/base.css">
 	<link rel="stylesheet" href="./data/site.css">
 	<script src="./data/site.js"></script>
+	<script src="./data/search.js" defer></script>
 
 	<script type="application/ld+json">
 	{
@@ -75,14 +76,24 @@
 		<h1 class="brand"><a href="/#Start"><img src="./turbo.icon.svg" alt="" width="36" height="36"><span>Turbo</span></a></h1>
 		<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><span></span><span></span><span></span></button>
 		<nav id="site-nav" aria-label="Main">
-			<ol data-index="">
+			<ol>
 				<li><a href="/#Downloads">Downloads</a></li>
 				<li><a href="/#Install">Installation</a></li>
 				<li><a href="/#Get-started">Getting started</a></li>
 				<li><a href="/docs/">Documentation</a></li>
-				<li class="nav-lang"><a href="/es/" hreflang="es" lang="es">Español</a></li>
 			</ol>
+			<div class="theme">
+				<button class="tool" type="button" aria-expanded="false" aria-controls="theme-options" aria-label="Theme" title="Theme"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><circle cx="8" cy="8" r="5.75"/><path class="ink" d="M8 2.25a5.75 5.75 0 0 1 0 11.5z"/></svg></button>
+				<div id="theme-options" class="switch" role="group" aria-label="Theme">
+					<button type="button" data-theme="light" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3 3l1.1 1.1M11.9 11.9 13 13M13 3l-1.1 1.1M4.1 11.9 3 13"/></svg>Light</button>
+					<button type="button" data-theme="dark" aria-pressed="false"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z"/></svg>Dark</button>
+					<button type="button" data-theme="auto" aria-pressed="true"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2.5 3h11a1 1 0 0 1 1 1v6.5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM5.5 14h5M8 11.5V14"/></svg>Auto</button>
+				</div>
+			</div>
 		</nav>
+		<button class="tool search-button" type="button" title="Search"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5 14 14"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+		<a class="tool" target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go" aria-label="Turbo on GitHub" title="Turbo on GitHub"><svg viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path class="ink" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg></a>
+		<a class="tool nav-lang" href="/es/" hreflang="es" lang="es" title="Español"><span>Español</span><abbr aria-hidden="true">ES</abbr></a>
 	</header>
 	<main>
 		<article id="Start" class="hero">
@@ -160,13 +171,13 @@
 		</article>
 		<article id="Install">
 			<h3>Installation</h3>
-			<div class="os-switch" role="group" aria-label="Operating system">
+			<div class="switch os-switch" role="group" aria-label="Operating system">
 				<button type="button" data-os="linux" aria-pressed="true">Linux</button>
 				<button type="button" data-os="windows" aria-pressed="false">Windows</button>
 			</div>
 			<div class="os-panel" data-os="linux">
 				<h4 class="os-title">Linux</h4>
-				<div class="try">
+				<div id="Install-try" class="try">
 					<h4>Just trying it out?</h4>
 					<p>Run it from a folder of its own, without installing anything or using <i>sudo</i>:</p>
 					<pre class="sh">mkdir turbo-test
@@ -176,7 +187,7 @@ chmod +x turbo
 TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 ./turbo</pre>
 					<p>On ARM64, use <code>-arm64</code>. Then open <code>http://localhost:8080/admin:</code> on the same machine, and go on to <a href="/#Get-started-on-interface">sign in</a>.</p>
 				</div>
-				<h4 class="part">Requirements</h4>
+				<h4 id="Install-requirements" class="part">Requirements</h4>
 				<ul class="list">
 					<li>Knowledge of servers (VPS, bare metal...), the Linux operating system and the Bash command line.</li>
 					<li>A Linux distribution with <i>systemd</i>, <i>nano</i> and <i>wget</i> (usually preinstalled).</li>
@@ -186,26 +197,26 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 ./turbo</pre>
 				</ul>
 				<h4 class="part">Steps</h4>
 				<ol class="steps">
-					<li>
+					<li id="Install-architecture">
 						<h4>Identify the architecture</h4>
 						<pre class="sh">uname -m</pre>
 						<p><code>x86_64</code> is x64 (AMD64) and <code>aarch64</code> is ARM64: the published binaries are for those two. For other architectures, and for macOS (13 or later), build Turbo from the source following the instructions in the <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go">official repository</a>.</p>
 					</li>
-					<li>
+					<li id="Install-root">
 						<h4>Check that you have <i>root</i> privileges</h4>
 						<pre class="sh">sudo -v</pre>
 					</li>
-					<li>
+					<li id="Install-ports">
 						<h4>Open ports 80 and 443</h4>
 						<p>For example, with <i>ufw</i>:</p>
 						<pre class="sh">sudo ufw allow 80,443/tcp</pre>
 						<p class="hint">If you use a VPS provider (such as AWS, Azure, Google Cloud, etc.), remember to open these ports in its cloud console too.</p>
 					</li>
-					<li>
+					<li id="Install-folder">
 						<h4>Create a folder for the server</h4>
 						<pre class="sh">sudo mkdir /home/server/</pre>
 					</li>
-					<li>
+					<li id="Install-download">
 						<h4>Download the binary</h4>
 						<p>Into a temporary folder. On ARM64, use <code>-arm64</code> here and in the next step.</p>
 						<pre class="sh">cd $(mktemp -d)
@@ -228,13 +239,13 @@ sha256sum -c --ignore-missing SHA256SUMS</pre>
 					<li id="Install-service">
 						<h4>Set it up as a service</h4>
 						<p>The service runs Turbo as an unprivileged user (<i>turbo</i>), which also runs the preprocessors and Certbot.</p>
-						<h5>Create the user and its folders</h5>
+						<h5 id="Install-user">Create the user and its folders</h5>
 						<pre class="sh">sudo useradd --system --home-dir /home/server --shell /usr/sbin/nologin turbo
 sudo mkdir -p /home/server
 sudo chown -R turbo:turbo /home/server
 sudo chmod 0750 /home/server
 sudo install -d -o root -g root -m 0755 /home/server/turbo.dev</pre>
-						<h5>Set the credentials of the panel</h5>
+						<h5 id="Install-credentials">Set the credentials of the panel</h5>
 						<pre class="sh">sudo install -d -o root -g root -m 0755 /etc/turbo
 sudo install -o root -g root -m 0600 /dev/null /etc/turbo/credentials
 sudoedit /etc/turbo/credentials</pre>
@@ -248,7 +259,7 @@ TURBO_PASSWORD=<b>password</b></pre>
 							<p><b class="label">Managing them from the panel</b>To manage them from the panel instead, remove them from the file and restart the service: the user and the password saved in <i>turbo.config</i> apply then (every <i>Save configuration</i> stores the ones in use, so they are those the variables had at the last save); if the configuration was never saved, the default ones, which sign in only from the machine itself.</p>
 							<p><b class="label">The <code>turbo.dev</code> folder</b>The <code>turbo.dev</code> folder (owned by <i>root</i>) has to exist: the service doesn't start without it, so no preprocessor can create it to change the panel (one that rewrites <code>turbo.config</code>, which the service can write, could still lead the sites directory to another folder with a <i>turbo.dev</i> of its own: see <i>Trust model</i> below).</p>
 						</details>
-						<h5>Create the service file</h5>
+						<h5 id="Install-unit">Create the service file</h5>
 						<pre class="sh">sudo nano /etc/systemd/system/turbo.service</pre>
 						<p>Paste this content and save it (<b>Ctrl + O</b>, <b>Enter</b>, <b>Ctrl + X</b>). It is the repository's reference unit, <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/deploy/turbo.service">deploy/turbo.service</a>, without its comments.</p>
 						<pre class="file">[Unit]
@@ -308,7 +319,7 @@ WantedBy=multi-user.target</pre>
 							<p><b class="label">Another sites directory</b>If you change the sites directory to a folder outside <i>/home/server</i>, also change <i>WorkingDirectory</i>, <i>BindPaths</i>, <i>ReadWritePaths</i> and <i>ReadOnlyPaths</i> (the <code>turbo.dev</code> folder of that directory, owned by <i>root</i>).</p>
 							<p><b class="label">Upgrading an earlier installation</b>If you upgrade an earlier installation, install the binary as in step 6, create <code>turbo.dev</code> and <i>/etc/turbo/credentials</i> as above if you don't have them, set <i>/home/server</i> to <code>0750</code>, replace the content of <code>turbo.service</code> with this one and run <code>sudo systemctl daemon-reload</code> and <code>sudo systemctl restart turbo</code>; then check that your preprocessors still work and, if the old binary was in the sites directory, delete it from there.</p>
 						</details>
-						<h5>Enable it</h5>
+						<h5 id="Install-enable">Enable it</h5>
 						<pre class="sh">sudo systemctl daemon-reload
 sudo systemctl enable turbo</pre>
 					</li>
@@ -329,7 +340,7 @@ sudo systemctl enable turbo</pre>
 			</div>
 			<div class="os-panel" data-os="windows">
 				<h4 class="os-title">Windows</h4>
-				<h4 class="part">Requirements</h4>
+				<h4 id="Install-windows-requirements" class="part">Requirements</h4>
 				<ul class="list">
 					<li>Windows 10 / Server 2016 or later.</li>
 					<li>A 64-bit computer or server (x64, AMD64).</li>
@@ -338,24 +349,24 @@ sudo systemctl enable turbo</pre>
 				</ul>
 				<h4 class="part">Steps</h4>
 				<ol class="steps">
-					<li>
+					<li id="Install-windows-folder">
 						<h4>Create a folder for the server</h4>
 						<pre class="sh">mkdir C:\server\</pre>
 					</li>
-					<li>
+					<li id="Install-windows-download">
 						<h4>Download the binary</h4>
 						<pre class="sh">Invoke-WebRequest https://github.com/okzgn/turbo-go/releases/download/v2.5.3/turbo-v2.5.3-windows-x64.exe -OutFile C:\server\turbo.exe</pre>
 						<p>Compare its checksum with the one in <a href="/#Downloads">Downloads</a>:</p>
 						<pre class="sh">Get-FileHash C:\server\turbo.exe</pre>
 					</li>
-					<li>
+					<li id="Install-windows-ports">
 						<h4>Open ports 80 and 443</h4>
 						<p>In a PowerShell opened as Administrator:</p>
 						<pre class="sh">New-NetFirewallRule -DisplayName "Turbo" -Direction Inbound -LocalPort 80,443 -Protocol TCP -Action Allow</pre>
 						<p class="hint">The rule is needed to receive requests from other machines, and creating it needs Administrator rights (also from the firewall dialog that Windows may show the first time Turbo runs).</p>
 						<p class="hint">If you use a VPS provider (such as AWS, Azure, Google Cloud, etc.), remember to open these ports in its cloud console too.</p>
 					</li>
-					<li>
+					<li id="Install-windows-run">
 						<h4>Run it</h4>
 						<p>No Administrator rights needed. It listens on ports 80 and 443.</p>
 						<pre class="sh">cd C:\server\
@@ -373,7 +384,7 @@ sudo systemctl enable turbo</pre>
 				<summary><span>Upgrading from an earlier version</span></summary>
 				<p>This page describes v2.5.6, not published yet. The last binaries are those of v2.5.3; a later version is built from the source, and has security fixes of Go that v2.5.3 doesn't have. Upgrade as soon as possible.</p>
 				<p>Back up the sites folder, <code>turbo.config</code> included, and read in the <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.md">changelog</a> the <i>Upgrading</i> section of every version newer than yours, from the oldest to the newest: what is configured goes on doing the same, except for what they say, the main changes being below. Then stop Turbo, replace the binary, start it and read its log. <code>dx-lua</code>, if you use it, is built and replaced apart.</p>
-				<h5>Main changes of each version</h5>
+				<h5 id="Upgrade-changes">Main changes of each version</h5>
 				<details class="more">
 					<summary><b>v2.5.6</b></summary>
 					<ul class="list">
@@ -475,10 +486,10 @@ sudo systemctl enable turbo</pre>
 		<article id="Get-started">
 			<h3>Getting started</h3>
 			<ol class="steps">
-				<li>
+				<li id="Get-started-run">
 					<h4>Run Turbo</h4>
 					<p>Is it already running, as a service or in an open terminal? Go on to the next step.</p>
-					<div class="os-switch" role="group" aria-label="Operating system">
+					<div class="switch os-switch" role="group" aria-label="Operating system">
 						<button type="button" data-os="linux" aria-pressed="true">Linux</button>
 						<button type="button" data-os="windows" aria-pressed="false">Windows</button>
 					</div>
@@ -511,7 +522,7 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 /usr/local/bin/turbo</pre>
 						<div><dt>User</dt><dd><code>Turbo</code></dd></div>
 						<div><dt>Password</dt><dd><code>Admin</code></dd></div>
 					</dl>
-					<h5>On a remote server</h5>
+					<h5 id="Get-started-remote">On a remote server</h5>
 					<p>The default password works only <a href="/docs/#default-password">from the machine itself</a>. Use an SSH tunnel to Turbo's HTTP port, and open <code>http://localhost:8080/admin:</code> on your computer:</p>
 					<pre class="sh">ssh -L 8080:localhost:80 <b>user</b>@<b>server</b></pre>
 					<p>Or set <code>TURBO_PASSWORD</code> first (<a href="/#Install-service">step 7 of the installation</a>). Once it has a password of your own, the panel also opens at the public IP or the domain of the server:</p>
@@ -520,12 +531,12 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 /usr/local/bin/turbo</pre>
 						<div class="url-bar"><span class="url-scheme">http://</span><b class="url-host">example.com</b><span class="url-path">/admin:</span><span class="url-tag">Domain</span></div>
 					</div>
 				</li>
-				<li>
+				<li id="Get-started-password">
 					<h4>Set your own password and save</h4>
 					<p>In <i>General settings</i>, use <a href="/docs/#cp-0"><i>Change user</i></a> and <a href="/docs/#cp-1"><i>Change password</i></a>, and then <a href="/docs/#cp-6"><i>Save configuration</i></a>. The user and the password (only its PBKDF2 hash, never in plain text) are saved in the configuration file. A new password has <b>12 to 64 bytes</b>, and is typed twice to confirm it.</p>
 					<blockquote><b>If you don't save the configuration</b>, the credentials go back to the previous ones when the process, the service or the server (VPS, etc.) restarts, or when Turbo is closed and run again. While the default credentials are in use, Turbo warns about it at startup.</blockquote>
 				</li>
-				<li>
+				<li id="Get-started-site">
 					<h4>Create your first site</h4>
 					<p>In <a href="/docs/#as"><i>Add site</i></a>, enter <code>localhost</code> to try it on this machine, or your domain, which has to point to the server's IP. Turbo creates its folder, with a subfolder <code>@</code> for the public files. Put your <code>index.html</code> there, or send it with <a href="/docs/#oss-4"><i>Upload files</i></a>:</p>
 					<div class="os-panel" data-os="linux">
@@ -536,7 +547,7 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 /usr/local/bin/turbo</pre>
 					</div>
 					<p>Open <code>http://localhost/</code>: there is your page. Save the configuration again to keep the settings of the site.</p>
 				</li>
-				<li>
+				<li id="Get-started-public">
 					<h4>Before you open it to the public</h4>
 					<ul class="list">
 						<li>Give the panel a host of its own, one that serves no site: <a href="/docs/#cp-4"><i>Where the panel answers</i></a>.</li>
@@ -576,15 +587,15 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 /usr/local/bin/turbo</pre>
 				</li>
 			</ul>
 			<hr>
-			<h4>Third-party components</h4>
+			<h4 id="Components">Third-party components</h4>
 			<p>The font of the panel and of this site is Karla, Copyright (c) 2011-2012, Jonathan Pinhorn, with Reserved Font Names "Karla", under the <a target="_blank" rel="noopener" href="https://openfontlicense.org/open-font-license-official-text/">SIL Open Font License, Version 1.1</a>: see <a href="./data/LICENSE.Karla.txt">LICENSE.Karla.txt</a>.</p>
 				<p>This site's code font is IBM Plex Mono, Copyright © 2017 IBM Corp. with Reserved Font Name "Plex", under the same license: see <a href="./data/LICENSE.PlexMono.txt">LICENSE.PlexMono.txt</a>.</p>
 				<p>The <code class="c-aqua">customNetHttp</code> package contains the Go standard library <code class="c-aqua">net/http</code> of Go 1.27.x (the exact version is in <code class="c-aqua">customNetHttp/UPSTREAM</code>) with Turbo's patches, described in <code class="c-aqua">customNetHttp/PATCHES.md</code>, distributed under the <a target="_blank" rel="noopener" href="https://opensource.org/license/bsd-3-clause">BSD 3-Clause License</a>. See the <code class="c-aqua">customNetHttp/LICENCE</code>, <code class="c-aqua">customNetHttp/PATENTS</code> and <code class="c-aqua">customNetHttp/NOTICE</code> files in that directory for full details and attribution.</p>
 			<hr>
-			<h4>Security</h4>
+			<h4 id="Security">Security</h4>
 			<p>Report every vulnerability privately, never in an issue: from the repository's <i>Security</i> tab (<b>Report a vulnerability</b>) or through the contact forms. See <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/SECURITY.md">SECURITY.md</a>.</p>
 			<hr>
-			<h4>GitHub</h4>
+			<h4 id="GitHub">GitHub</h4>
 			<p><a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go">https://github.com/okzgn/turbo-go</a></p>
 			<p><a href="/es/" hreflang="es" lang="es">Leer esta página en español</a></p>
 			<div class="copyright">&copy; 2026 <a target="_blank" rel="noopener" href="https://okzgn.com">OKZGN</a></div>

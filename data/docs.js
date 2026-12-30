@@ -1,4 +1,4 @@
-// The index of the documentation page: made from its headings, with a search and a mark at what is being read.
+// The index of the documentation page: made from its headings, with a mark at what is being read.
 // Loaded with defer, so the page is already there. Without JS the page is whole, only without the index.
 (function(){
     var root = document.documentElement,
@@ -21,7 +21,7 @@
             var level = heading.nodeName.slice(1) - 2,
                 item = create('li'),
                 link = create('a');
-            // The name that the interface shows (<i>, in the translated page) stays in the heading and in the search.
+            // The name that the interface shows (<i>, in the translated page) stays in the heading.
             link.textContent = Array.from(heading.childNodes).filter(function(node){ return node.nodeName != 'I' || !node.lang; })
                 .map(function(node){ return node.textContent; }).join('').trim();
             link.href = '#' + heading.id;
@@ -65,129 +65,23 @@
 
     var spy = watch();
     setIndex(false);
-    search();
+    entries.forEach(function(entry){ entry.link.addEventListener('click', function(){ setIndex(false); }); });
 
-    // Search: filters the index by the words typed, in the name or in the text of each entry (its folds included),
-    // without regard to case or accents. Opening a result opens its folds that have the words, and marks them.
-    // "/" goes to the field, Enter to the best result, Escape clears it.
-    function search(){
-        var field = create('input', 'toc-search'),
-            tools = create('div', 'toc-tools'),
-            status = create('span'),
-            unfold = create('button'),
-            folds = Array.from(docs.querySelectorAll('details')),
-            words = [],
-            found = [];
-        // One character for each one, so that the positions found are those of the text.
-        function plain(text){
-            return Array.prototype.map.call(text, function(c){ return c.normalize('NFD').charAt(0).toLowerCase().charAt(0) || c; }).join('');
-        }
-        function has(text){ return words.every(function(word){ return text.indexOf(word) >= 0; }); }
-
-        // The text of an entry: what follows its heading, up to its own options. The common tasks are links to the
-        // others, so they only count by their name.
-        function read(){
-            entries.forEach(function(entry){
-                entry.parts = [];
-                for(var part = entry.heading.nextElementSibling; part && part.nodeName != 'SECTION'; part = part.nextElementSibling){
-                    if(!part.classList.contains('cards')){ entry.parts.push(part); }
-                }
-                entry.name = plain(entry.heading.textContent);
-                entry.text = entry.name + ' ' + plain(entry.parts.map(function(part){ return part.textContent; }).join(' '));
-            });
-        }
-
-        field.type = 'search';
-        // The shortcut is only for whoever has a keyboard.
-        field.placeholder = (es ? 'Buscar en la documentación' : 'Search the documentation') + (window.matchMedia('(hover: hover)').matches ? '  ( / )' : '');
-        field.setAttribute('aria-label', es ? 'Buscar en la documentación' : 'Search the documentation');
-        field.setAttribute('aria-controls', 'toc');
-        field.autocomplete = 'off';
-        status.setAttribute('role', 'status');
-        unfold.type = 'button';
-        tools.append(status, unfold);
-        toc.before(field, tools);
-
-        function allOpen(){ return folds.every(function(fold){ return fold.open; }); }
-        function label(){
-            unfold.textContent = allOpen() ? (es ? 'Plegar todos los detalles' : 'Close all the details') : (es ? 'Abrir todos los detalles' : 'Open all the details');
-        }
-        unfold.addEventListener('click', function(){
-            var open = !allOpen();
-            folds.forEach(function(fold){ fold.open = open; });
-        });
-        folds.forEach(function(fold){ fold.addEventListener('toggle', label); });
-        label();
-
-        function highlight(entry){
-            if(!window.Highlight || !CSS.highlights){ return; }
-            CSS.highlights.delete('search');
-            if(!entry || !words.length){ return; }
-            var ranges = [];
-            entry.parts.concat(entry.heading).forEach(function(part){
-                var walker = document.createTreeWalker(part, NodeFilter.SHOW_TEXT);
-                while(walker.nextNode()){
-                    var text = plain(walker.currentNode.data);
-                    words.forEach(function(word){
-                        for(var at = text.indexOf(word); at >= 0; at = text.indexOf(word, at + word.length)){
-                            var range = new Range();
-                            range.setStart(walker.currentNode, at);
-                            range.setEnd(walker.currentNode, at + word.length);
-                            ranges.push(range);
-                        }
-                    });
-                }
-            });
-            CSS.highlights.set('search', new Highlight(...ranges));
-        }
-        function filter(){
-            words = plain(field.value).split(/\s+/).filter(Boolean);
-            var on = words.length > 0;
-            if(on && !entries[0].parts){ read(); }
-            found = on ? entries.filter(function(entry){ return has(entry.text); }) : [];
-            toc.classList.toggle('is-filtered', on);
-            entries.forEach(function(entry){
-                entry.item.hidden = on;
-                entry.item.classList.toggle('is-found', found.indexOf(entry) >= 0);
-            });
-            found.forEach(function(entry){
-                for(var item = entry.item; item && toc.contains(item); item = item.parentNode.closest('li')){ item.hidden = false; }
-            });
-            status.textContent = !on ? '' : !found.length ? (es ? 'Sin resultados' : 'No results') :
-                found.length + ' ' + (found.length == 1 ? (es ? 'resultado' : 'result') : (es ? 'resultados' : 'results'));
-            if(!on){ highlight(); }
-            spy.place();
-        }
-        function open(entry){
-            entry.parts.forEach(function(part){
-                if(part.nodeName == 'DETAILS' && words.some(function(word){ return plain(part.textContent).indexOf(word) >= 0; })){ part.open = true; }
-            });
-            highlight(entry);
-        }
-        field.addEventListener('input', filter);
-        field.addEventListener('keydown', function(event){
-            if(event.key == 'Escape' && field.value){ event.preventDefault(); field.value = ''; filter(); }
-            if(event.key == 'Enter' && found.length){
-                event.preventDefault();
-                (found.filter(function(entry){ return has(entry.name); })[0] || found[0]).link.click();
-            }
-        });
-        entries.forEach(function(entry){
-            entry.link.addEventListener('click', function(){
-                if(words.length && found.indexOf(entry) >= 0){ open(entry); }
-                setIndex(false);
-            });
-        });
-        document.addEventListener('keydown', function(event){
-            if(event.key != '/' || event.ctrlKey || event.metaKey || event.altKey || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.nodeName)){ return; }
-            event.preventDefault();
-            setIndex(true);
-            // The page only moves if the field isn't in view.
-            var place = field.getBoundingClientRect();
-            field.focus({ preventScroll: place.top >= 0 && place.bottom <= window.innerHeight });
-            field.select();
-        });
+    // Over the index, a button that opens every fold of the page, or closes them.
+    var unfold = create('button', 'toc-unfold'),
+        folds = Array.from(docs.querySelectorAll('details'));
+    function allOpen(){ return folds.every(function(fold){ return fold.open; }); }
+    function label(){
+        unfold.textContent = allOpen() ? (es ? 'Plegar todos los detalles' : 'Close all the details') : (es ? 'Abrir todos los detalles' : 'Open all the details');
     }
+    unfold.type = 'button';
+    unfold.addEventListener('click', function(){
+        var open = !allOpen();
+        folds.forEach(function(fold){ fold.open = open; });
+    });
+    folds.forEach(function(fold){ fold.addEventListener('toggle', label); });
+    label();
+    toc.before(unfold);
 
     // Marks in the index the entry being read (.is-active, aria-current) and those that contain it (.is-current), with a
     // marker that slides along the index to it.
@@ -199,7 +93,7 @@
     //    to it and once it lands, even near the end, until the reader scrolls by themselves.
     //  - Outside the docs (above the first heading, or once its end leaves the reading line) nothing is marked.
     //  - Only the group being read is open (.is-open), so that the index stays short.
-    // Returns place(), which puts the marker where it goes when the index changes, and show(), for when it opens.
+    // Returns show(), for when the index opens on narrow screens.
     function watch(){
         var byId = {},
             languages = document.querySelectorAll('a[hreflang]'),
@@ -303,6 +197,6 @@
         });
         window.addEventListener('hashchange', function(){ choose(idOf(location)); });
         if(!choose(idOf(location))){ update(); }
-        return { place: place, show: function(){ reveal('instant'); place(); } };
+        return { show: function(){ reveal('instant'); place(); } };
     }
 })();
