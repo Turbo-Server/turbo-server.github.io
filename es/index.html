@@ -53,7 +53,7 @@
 		"name": "Turbo",
 		"applicationCategory": "DeveloperApplication",
 		"operatingSystem": "Linux, Windows",
-		"softwareVersion": "2.5.3",
+		"softwareVersion": "2.5.6",
 		"url": "https://turbo.okzgn.com/es/",
 		"inLanguage": "es",
 		"image": "https://turbo.okzgn.com/turbo.icon.png",
@@ -101,7 +101,7 @@
 			<h2>Servidor web de alto rendimiento<b> con interfaz visual para configuración en tiempo real.</b></h2>
 			<p>Sitios, certificados SSL, reescrituras, cabeceras y límites de peticiones, todo desde su navegador.</p>
 			<ul>
-				<li><a href="/es/#Downloads" class="cta"><span>Descargar gratis<sub>Versión: 2.5.3</sub></span></a></li>
+				<li><a href="/es/#Downloads" class="cta"><span>Descargar gratis<sub>Versión: 2.5.6</sub></span></a></li>
 				<li><a href="/es/#Install"><span>Guía de instalación</span></a></li>
 			</ul>
 			<ul class="facts">
@@ -146,25 +146,25 @@
 		</article>
 		<article id="Downloads">
 			<h3>Descargas</h3>
-			<blockquote>La última versión publicada con ejecutables es <b>v2.5.3</b>, la de abajo. Esta página describe <b>v2.5.6</b>, aún no publicada, que se compila desde el <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go">código fuente</a> con Go 1.27.5. El <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.es.md">registro de cambios</a> dice qué ha cambiado desde v2.5.3, correcciones de seguridad de Go incluidas.</blockquote>
+			<blockquote>La última versión es <b>v2.5.6</b>, la que describe esta página. Es la primera con ejecutables desde v2.5.3, y tiene las correcciones de seguridad de Go de v2.5.4: si la suya es anterior, <a href="/es/#Upgrade">actualice</a> cuanto antes. El <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.es.md">registro de cambios</a> dice qué ha cambiado.</blockquote>
 			<ul class="dl">
 				<li>
 					<div class="dl-os"><b>Linux</b><span>64 <i>bits</i>: x64, x86-64, AMD64</span></div>
-					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.3/turbo-v2.5.3-linux-amd64">turbo-v2.5.3-linux-amd64</a>
-					<span class="dl-size">8,17 MB</span>
-					<div class="dl-sum"><span>SHA256</span><code>d6ee69d9faa90c9271a739bfcf98ab2bafc0e962c8f0fb8ac569be3b075e0b15</code></div>
+					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-linux-amd64">turbo-v2.5.6-linux-amd64</a>
+					<span class="dl-size">8,89 MB</span>
+					<div class="dl-sum"><span>SHA256</span><code>835dbd35d7a94383e0fa9b8d3bcf94cb27409d9d2a658b39f902e2d92a6ac59b</code></div>
 				</li>
 				<li>
 					<div class="dl-os"><b>Linux</b><span>64 <i>bits</i>: ARM64, AArch64</span></div>
-					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.3/turbo-v2.5.3-linux-arm64">turbo-v2.5.3-linux-arm64</a>
-					<span class="dl-size">7,63 MB</span>
-					<div class="dl-sum"><span>SHA256</span><code>9615ec2b2ee5ec30ee6c9e209f572d2992ad45d7d280bfe0788c0d210892f84b</code></div>
+					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-linux-arm64">turbo-v2.5.6-linux-arm64</a>
+					<span class="dl-size">8,25 MB</span>
+					<div class="dl-sum"><span>SHA256</span><code>754a4b6d3f837797d1e68e0a10d36cff2b2a93b3a32fd1cc8919468afc2fecff</code></div>
 				</li>
 				<li>
 					<div class="dl-os"><b>Windows</b><span>64 <i>bits</i>: x64, x86-64, AMD64</span></div>
-					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.3/turbo-v2.5.3-windows-x64.exe">turbo-v2.5.3-windows-x64.exe</a>
-					<span class="dl-size">8,43 MB</span>
-					<div class="dl-sum"><span>SHA256</span><code>5db6dda2bf080c518c909307bb2563776a2066396ee23ab5d69adc9a7d1e5ff4</code></div>
+					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-windows-x64.exe">turbo-v2.5.6-windows-x64.exe</a>
+					<span class="dl-size">9,16 MB</span>
+					<div class="dl-sum"><span>SHA256</span><code>368e1edf67a16166530ad07a61a497ae0d977c88f05f649bf7302c193e063b5f</code></div>
 				</li>
 			</ul>
 			<p class="hint">La versión gratuita se distribuye bajo la licencia <a href="/es/#License">GNU Affero General Public License (AGPL v3)</a>. Al descargarla, acepta sus términos.</p>
@@ -182,7 +182,7 @@
 					<p>Ejecútelo desde una carpeta propia, sin instalar nada ni usar <i>sudo</i>:</p>
 					<pre class="sh">mkdir turbo-test
 cd turbo-test
-wget -O turbo https://github.com/okzgn/turbo-go/releases/download/v2.5.3/turbo-v2.5.3-linux<b>-amd64</b>
+wget -O turbo https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-linux<b>-amd64</b>
 chmod +x turbo
 TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 ./turbo</pre>
 					<p>En ARM64, use <code>-arm64</code>. Después abra <code>http://localhost:8080/admin:</code> en el mismo equipo y continúe en <a href="/es/#Get-started-on-interface">iniciar sesión</a>.</p>
@@ -220,9 +220,9 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 ./turbo</pre>
 						<h4>Descargar el ejecutable</h4>
 						<p>En una carpeta temporal. En ARM64, use <code>-arm64</code> aquí y en el paso siguiente.</p>
 						<pre class="sh">cd $(mktemp -d)
-wget https://github.com/okzgn/turbo-go/releases/download/v2.5.3/turbo-v2.5.3-linux<b>-amd64</b></pre>
+wget https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-linux<b>-amd64</b></pre>
 						<p>Compruébelo con las sumas de la versión:</p>
-						<pre class="sh">wget https://github.com/okzgn/turbo-go/releases/download/v2.5.3/SHA256SUMS
+						<pre class="sh">wget https://github.com/okzgn/turbo-go/releases/download/v2.5.6/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS</pre>
 						<details class="more">
 							<summary><b>Detalles</b><small>Qué se comprueba · Firma</small></summary>
@@ -232,7 +232,7 @@ sha256sum -c --ignore-missing SHA256SUMS</pre>
 					</li>
 					<li id="Install-binary">
 						<h4>Instalarlo</h4>
-						<pre class="sh">sudo install -o root -g root -m 0755 turbo-v2.5.3-linux<b>-amd64</b> /usr/local/bin/turbo</pre>
+						<pre class="sh">sudo install -o root -g root -m 0755 turbo-v2.5.6-linux<b>-amd64</b> /usr/local/bin/turbo</pre>
 						<p>Queda como propiedad de <i>root</i> y fuera del directorio de sitios, donde los preprocesadores pueden escribir, así que no pueden sustituirlo.</p>
 						<p class="hint"><b>Para pruebas</b>, pase de aquí a <a href="/es/#Get-started">Primeros pasos</a>.</p>
 					</li>
@@ -355,7 +355,7 @@ sudo systemctl enable turbo</pre>
 					</li>
 					<li id="Install-windows-download">
 						<h4>Descargar el ejecutable</h4>
-						<pre class="sh">Invoke-WebRequest https://github.com/okzgn/turbo-go/releases/download/v2.5.3/turbo-v2.5.3-windows-x64.exe -OutFile C:\server\turbo.exe</pre>
+						<pre class="sh">Invoke-WebRequest https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-windows-x64.exe -OutFile C:\server\turbo.exe</pre>
 						<p>Compare su suma con la de <a href="/es/#Downloads">Descargas</a>:</p>
 						<pre class="sh">Get-FileHash C:\server\turbo.exe</pre>
 					</li>
@@ -382,7 +382,7 @@ sudo systemctl enable turbo</pre>
 			</div>
 			<details id="Upgrade" class="accordion">
 				<summary><span>Actualizar desde una versión anterior</span></summary>
-				<p>Esta página describe v2.5.6, aún no publicada. Los últimos ejecutables son los de v2.5.3; una versión posterior se compila desde el código fuente, y tiene correcciones de seguridad de Go que v2.5.3 no tiene. Actualice cuanto antes.</p>
+				<p>La última versión es v2.5.6, la que describe esta página. La anterior con ejecutables es v2.5.3: v2.5.6 tiene además los cambios de v2.5.4 y v2.5.5, con correcciones de seguridad de Go que v2.5.3 no tiene. Actualice cuanto antes.</p>
 				<p>Haga una copia de la carpeta de sitios, <code>turbo.config</code> incluido, y lea en el <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.es.md">registro de cambios</a> la sección <i>Al actualizar</i> de cada versión posterior a la suya, de la más antigua a la más nueva: lo configurado sigue haciendo lo mismo, salvo lo que dicen, cuyos cambios principales están abajo. Después pare Turbo, sustituya el ejecutable, arránquelo y lea su registro. <code>dx-lua</code>, si lo usa, se compila y se sustituye aparte.</p>
 				<h5 id="Upgrade-changes">Cambios principales de cada versión</h5>
 				<details class="more">
