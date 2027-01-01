@@ -111,7 +111,7 @@
 		<div id="docs">
 			<nav id="toc-box" aria-label="Documentation index"></nav>
 			<div id="docs-body">
-				<p class="hint">Each option starts with what it does and the values it takes; the rest is in <i>Details</i>. This page describes <b>v2.5.6</b>, the latest version: see <a href="/#Upgrade">what changes from an earlier one</a>.</p>
+				<p class="hint">Each option starts with what it does and the values it takes; the rest is in <i>Details</i>. This page describes <b>v2.7.0</b>, the latest version: see <a href="/#Upgrade">what changes from an earlier one</a>.</p>
 				<section>
 					<h2 id="tasks">Common tasks</h2>
 					<ul class="cards">
@@ -124,6 +124,7 @@
 								<li><a href="#oss-0">Give it more addresses</a></li>
 								<li><a href="#ossr">Choose between www and the root</a></li>
 								<li><a href="#so-3">Run PHP, Lua or another language</a></li>
+								<li><a href="#so-5">Pass a path to another server</a></li>
 							</ul>
 						</li>
 						<li class="ic-certificate">
@@ -153,6 +154,7 @@
 								<li><a href="#tp">Limit the time of each request</a></li>
 								<li><a href="#lp">Limit its size</a></li>
 								<li><a href="#aid">Block an IP address</a></li>
+								<li><a href="#users">Keep the sites apart</a></li>
 							</ul>
 						</li>
 						<li class="ic-panel">
@@ -218,7 +220,7 @@
 							<details class="more">
 								<summary><b>Details</b><small>Content-Security-Policy · Permissions · Zoom, texts and screen readers</small></summary>
 								<p><b class="label">Content-Security-Policy</b>The embedded pages are sent with a strict <i>Content-Security-Policy</i> that lets them run only their own script and style; a page of your own is sent only with <i>frame-ancestors 'none'</i>, so give it a policy in its <i>&lt;head&gt;</i> (for example, <code>&lt;meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'"&gt;</code>, with its scripts and styles in files of the folder).</p>
-								<p><b class="label">Permissions</b>With the Linux service, <code>turbo.dev</code> is read-only for Turbo and its preprocessors: change it as another user (with <i>sudo</i>, for example).</p>
+								<p><b class="label">Permissions</b>Where the sites have users of their own, their scripts can't write in <code>turbo.dev</code> (see <a href="#users"><i>Users of the sites</i></a>). With the Linux service, create and change it with <i>sudo</i>.</p>
 								<p><b class="label">Zoom, texts and screen readers</b>The interface can be zoomed in the browser, its messages and dialogs can be selected and copied (an error from Certbot, for example), and its dialogs and fields say what they are to a screen reader.</p>
 							</details>
 						</section>
@@ -243,7 +245,7 @@
 						</section>
 						<section>
 							<h4 id="cp-3">Sites directory</h4>
-							<p>Changes the directory (folder) the web server uses to read, save and serve the files of the websites; the directory must exist. By default, it is the working directory Turbo runs from (with the Linux service, <i>WorkingDirectory</i>) or the one in the <code>TURBO_DIR</code> environment variable.</p>
+							<p>Changes the directory (folder) the web server uses to read, save and serve the files of the websites; the directory must exist. By default, it is the working directory Turbo runs from (with the Linux service, <i>WorkingDirectory</i>; with the Windows service, <code>C:\ProgramData\Turbo\sites</code>) or the one in the <code>TURBO_DIR</code> environment variable. Where the sites have <a href="#users">users of their own</a>, it has to belong to the user of Turbo: otherwise the change is refused, and the answer has the command that gives it the folder.</p>
 							<details class="more">
 								<summary><b>Details</b><small>Relative paths · If the directory already has a configuration · At the next start · If the directory isn't there yet</small></summary>
 								<p><b class="label">Relative paths</b>The path may be relative to the working directory or use the <code>{TURBO_CURRENT_DIR}</code> variable, and it is saved as written (so the configuration can be moved to another machine). In a <code>turbo.config</code>, one that is only <code>{TURBO_CURRENT_DIR}</code> (or <code>.</code>) is the folder of that file, wherever Turbo is started from (a warning in the log says so until the configuration is saved); one with a folder after it, such as <code>{TURBO_CURRENT_DIR}/sites</code>, is that folder of the working directory. In a file that only points to a directory, with nothing else, both are of the working directory.</p>
@@ -294,7 +296,7 @@
 						<h3 id="tp">Time for each request</h3>
 						<a class="thumb" href="../data/img/request-times.webp"><img src="../data/img/request-times-sm.webp" alt="Time for each request" width="960" height="540" loading="lazy" decoding="async"></a>
 						<p>These options set the times allowed to process or answer the requests the web server receives.</p>
-						<p>They can be given in milliseconds (<i>ms</i>), seconds (<i>s</i>) or minutes (<i>m</i>), and in hours (<i>h</i>) for <i>File write (downloads)</i>, and ask for the current password. A disabled limit (<code>0s</code>) lets a client hold a connection, or keep a preprocessor running, as long as it wants: Turbo warns about it at startup and when it is saved from the interface.</p>
+						<p>They can be given in milliseconds (<i>ms</i>), seconds (<i>s</i>) or minutes (<i>m</i>), and in hours (<i>h</i>) for <i>File write (downloads)</i> and <i>Silence of a proxy</i>, and ask for the current password. A disabled limit (<code>0s</code>) lets a client hold a connection, or keep a preprocessor running, as long as it wants: Turbo warns about it at startup and when it is saved from the interface.</p>
 						<section>
 							<h4 id="tp-0">Header read</h4>
 							<p>Time limit to read the first structural data, the headers, of each incoming request. Past the limit, the connection with the client is closed. With <code>0s</code>, the value of <i>Total request read</i> is used.</p>
@@ -308,7 +310,7 @@
 						<section>
 							<h4 id="tp-2">Response write</h4>
 							<p>Time limit to answer each request. Past the limit, the response is cut and the connection is closed.</p>
-							<p>It also limits how long preprocessors run, and it applies to the files of the sites too: a download that a client takes longer than this to receive (10 s by default) is cut, unless <a href="#tp-3"><i>File write (downloads)</i></a> gives the files their own time.</p>
+							<p>It also limits how long preprocessors run, and it applies to the files of the sites too: a download that a client takes longer than this to receive (10 s by default) is cut, unless <a href="#tp-3"><i>File write (downloads)</i></a> gives the files their own time. It doesn't limit the answers of a <a href="#so-5">proxy</a>: see <a href="#tp-5"><i>Silence of a proxy</i></a>.</p>
 							<p class="values">To disable it, enter <code>0s</code>. Allowed values: from <b>100 ms</b> to <b>30 minutes</b> (default 10 s).</p>
 							<details class="more">
 								<summary><b>Details</b><small>What it counts · Preprocessors that go past it · HTTP/2</small></summary>
@@ -328,6 +330,11 @@
 							<p>Time limit to wait for the next request on an open connection. Past the limit, the connection is closed. With <code>0s</code>, the value of <i>Total request read</i> is used.</p>
 							<p class="values">Allowed values: from <b>100 ms</b> to <b>5 minutes</b> (default 2 s).</p>
 						</section>
+				<section>
+					<h4 id="tp-5">Silence of a proxy</h4>
+					<p>How long a request of a <a href="#so-5">proxy</a> may go without a byte in either direction. Past it, before the answer the client gets status <code>504</code>; halfway through it, the connection is cut. A program that is silent for longer has to send something now and then: a WebSocket, a ping.</p>
+					<p class="values">To disable it, enter <code>0s</code>. Allowed values: from <b>1 s</b> to <b>24 hours</b> (default 1 minute).</p>
+				</section>
 					</section>
 					<section class="group">
 						<h3 id="fp">Request rate</h3>
@@ -362,7 +369,7 @@
 					<section class="group">
 						<h3 id="lp">Limits for each request</h3>
 						<a class="thumb" href="../data/img/request-limits.webp"><img src="../data/img/request-limits-sm.webp" alt="Limits for each request" width="960" height="540" loading="lazy" decoding="async"></a>
-						<p>These options set how many bytes of the incoming requests the server processes, and how many preprocessors can run at once. They ask for the current password.</p>
+						<p>These options set how many bytes of the incoming requests the server processes, how many preprocessors can run at once, and how many requests a proxy sends to each backend. They ask for the current password.</p>
 						<section>
 							<h4 id="lp-0">Max. size of <i>URIs</i></h4>
 							<p>Maximum length of the path of the file, directory (folder) or resource each request asks for. Past the limit, the request is refused with status <code>414</code> (over HTTP/2, with a 431 if its headers go past their own limit too).</p>
@@ -377,7 +384,7 @@
 						<section>
 							<h4 id="lp-2">Max. body size</h4>
 							<p>Maximum bytes of what each request carries, such as file uploads or the bodies of POST requests.</p>
-							<p>Past the limit, a request to a preprocessor and a file upload of the interface are refused with status <code>413</code>.</p>
+							<p>Past the limit, a request to a preprocessor or to a <a href="#so-5">proxy</a>, and a file upload of the interface, are refused with status <code>413</code>.</p>
 							<p class="values">Allowed values: from <b>1024</b> to <b>104857600</b> bytes, 100 MB (default 1048576, 1 MB).</p>
 							<details class="more">
 								<summary><b>Details</b><small>How bodies are read · Temporary files · Uploads from the interface</small></summary>
@@ -392,9 +399,14 @@
 							<p class="values">With <code>0</code> (the default), the value is automatic: 4 per CPU, and at least 16. Allowed values: 0, or from <b>1</b> to <b>100000</b>.</p>
 							<details class="more">
 								<summary><b>Details</b><small>How the slots are shared</small></summary>
-								<p><b class="label">How the slots are shared</b>A preprocessor frees its slot when it ends, even if its client hasn't received the whole response yet (see <a href="#so-3"><i>Add preprocessor</i></a>); at most a quarter of the slots (at least one; half for an IPv6 /48) may wait for responses of one client that are over their limits. When the slots are full, one that is freed goes to the request that has waited longest whose client (an IPv4 address or an IPv6 /64) holds less than a quarter of the slots, and its IPv6 /48 less than half; only when there is none, to the one that has waited longest. A request whose client goes away stops waiting.</p>
+								<p><b class="label">How the slots are shared</b>A preprocessor frees its slot when it ends, even if its client hasn't received the whole response yet (see <a href="#so-3"><i>Add preprocessor</i></a>); at most a quarter of the slots (at least one; half for an IPv6 /48) may wait for responses of one client that are over their limits. When the slots are full, one that is freed goes to the request that has waited longest whose client (an IPv4 address or an IPv6 /64) holds less than a quarter of the slots, and its IPv6 /48 less than half; only when there is none, to the one that has waited longest. A request whose client goes away stops waiting. The idle workers of the <a href="#preprocessor-modes-1">mode DX</a> have a limit in common, this same number.</p>
 							</details>
 						</section>
+				<section>
+					<h4 id="lp-4">Concurrent requests to a backend</h4>
+					<p>Maximum number of requests that the <a href="#so-5">proxies</a> send at once to each backend (a host and a port, from whatever sites). A client may hold a quarter of them, and an IPv6 /48 half. One more waits up to 2 seconds for its place, and then gets status <code>503</code> with <i>Retry-After: 2</i>. A WebSocket and an open answer (events, a long wait) hold their place until they end: raise it if many visitors keep one open.</p>
+					<p class="values">Allowed values: from <b>16</b> to <b>10000</b> (default 1024).</p>
+				</section>
 					</section>
 				</section>
 				<section>
@@ -436,7 +448,7 @@
 							<p>When a site has a file, a folder or an index that can't be read, because of its permissions or of a disk that fails, the answer is status <code>503</code> with <i>Retry-After: 2</i>, not 404, so that caches and search engines don't take it for deleted, and the log names it.</p>
 							<details class="more">
 								<summary><b>Details</b><small>Permissions · If the disk is away</small></summary>
-								<p><b class="label">Permissions</b>On Linux and macOS, Turbo's user has to be able to list the folders of a site, not only to enter them: <code>0755</code>, or <code>0750</code> with its group (with <code>0711</code>, its pages answer 503). Permissions don't hide that a file exists: take what isn't to be served out of <code>@</code>.</p>
+								<p><b class="label">Permissions</b>On Linux and macOS, Turbo's user has to be able to list the folders of a site, not only to enter them: <code>0755</code>, or <code>0750</code> with its group (with <code>0711</code>, its pages answer 503). Where the sites have <a href="#users">users of their own</a>, Turbo sets these permissions itself. Permissions don't hide that a file exists: take what isn't to be served out of <code>@</code>.</p>
 								<p><b class="label">If the disk is away</b>While the disk of the <i>Sites directory</i> is away (it can't be listed, or an empty mount point is in its place), the interface refuses to add and delete sites and subdomains, to create certificates and to save the configuration, as that would be lost when it comes back. For a new, empty sites directory in the place of the one in use, leave the folder of a site in it.</p>
 							</details>
 						</section>
@@ -467,12 +479,12 @@
 						</section>
 						<section>
 							<h4 id="oss-1">Create SSL</h4>
-							<p>Runs Certbot, if it is installed, to request the SSL certificate of the site or subdomain, only when clicked. It needs an e-mail (for Certbot's notices) and takes an optional adapter, which can only be a Certbot DNS plugin (<code>dns-&lt;provider&gt;</code>, such as <i>dns-route53</i>); without an adapter, Certbot validates the domain through the <code>@</code> folder of the site or subdomain (a request to <code>/.well-known/acme-challenge/</code> whose file is in <code>@</code> is served as it is, without rewrites or redirections to www, root or HTTPS).</p>
+							<p>Runs Certbot, if it is installed, to request the SSL certificate of the site or subdomain, only when clicked. It needs an e-mail (for Certbot's notices) and takes an optional adapter, which can only be a Certbot DNS plugin (<code>dns-&lt;provider&gt;</code>, such as <i>dns-route53</i>); without an adapter, Certbot validates the domain over HTTP: Turbo keeps its challenges in <code>turbo.certificates/.webroot</code> and serves them under <code>/.well-known/acme-challenge/</code> as they are, without rewrites, preprocessors or redirections to www, root or HTTPS. So it does with the one that another program leaves in that folder of the <code>@</code>.</p>
 							<p>For a wildcard site or subdomain, the certificate needs a DNS adapter (and the matching Certbot plugin installed).</p>
 							<p>Every day (and at startup) Turbo checks the certificates it issued with this option and <b>renews them automatically</b> when they are due: with 30 days left, or a third of their life if that is less (half, for one that lasts less than ten days); with <i>R. HTTPS</i> on, the renewed certificate is used without a restart.</p>
 							<details class="more">
 								<summary><b>Details</b><small>How it runs · Accounts and environment · Certificates placed by hand · What the log says · Which certificate a name gets</small></summary>
-								<p><b class="label">How it runs</b>Certbot runs in the background, in the <code>turbo.certificates</code> folder of the <i>Sites directory</i> (it has 3 minutes, and 10 with a DNS adapter, which may wait for the records to propagate), and a click on <i>SSL response</i> shows the result or the state of the process (in progress while Certbot works; the interface asks for it for up to 11 minutes). Turbo first checks that it can write in the folder of the site. If the site has a certificate that loads and isn't due for its renewal, Certbot isn't run; for one that is due, also one placed by hand, the interface shows <i>Create SSL</i> in the place of <i>Delete SSL</i>. Changing the adapter asks for the current password: another adapter changes how the certificate is renewed.</p>
+								<p><b class="label">How it runs</b>Certbot runs in the background, in the <code>turbo.certificates</code> folder of the <i>Sites directory</i> (on Windows as administrator, in <code>C:\ProgramData\Turbo\certificates</code>, and not at all while users who aren't administrators can change <code>C:\Certbot</code>). It has 3 minutes, and 10 with a DNS adapter, which may wait for the records to propagate, and a click on <i>SSL response</i> shows the result or the state of the process (in progress while Certbot works; the interface asks for it for up to 11 minutes). Turbo first checks that it can write in the folder of the site. If the site has a certificate that loads and isn't due for its renewal, Certbot isn't run; for one that is due, also one placed by hand, the interface shows <i>Create SSL</i> in the place of <i>Delete SSL</i>. Changing the adapter asks for the current password: another adapter changes how the certificate is renewed.</p>
 								<p><b class="label">Accounts and environment</b>The sites' Certbot folders share the ACME account of their e-mail, kept in <code>turbo.certificates/_acme-accounts/</code>: issuing certificates for many sites doesn't run into Let's Encrypt's limit of 10 new accounts per IP every 3 hours. Certbot and its hooks get Turbo's environment without the <i>TURBO_*</i> variables. A subdomain whose certificate an earlier version of Turbo issued in the folder of its domain gets a folder of its own, so a renewal of the domain doesn't leave it out. When Turbo stops, the Certbot in progress is stopped, with what it started (a hook, for example), and waited for, with the certificate it may be putting in place; after a change of the sites directory, an attempt of the directory left puts nothing in use.</p>
 								<p><b class="label">Certificates placed by hand</b>Certificates placed by hand aren't renewed, but Turbo reads the files of a certificate again within 30 s of a change (renewed by another program, for example); a pair that doesn't load yet (a new chain whose key hasn't come) leaves the one in use, and is read again at every check until it loads, with a single warning in the log.</p>
 								<p><b class="label">What the log says</b>A renewal that fails, with the reason and the days left (Turbo tries again the next day, and the next <i>Create SSL</i> answers that error once); a certificate that Turbo isn't renewing, 14 days before it expires, or a quarter of its life if that is less; and, as an error, one in use that has expired. With the Linux service: <code>journalctl -u turbo | grep -iE 'level=(WARN|ERROR).*certificate'</code>.</p>
@@ -547,7 +559,7 @@
 							<p>SSL certificates aren't affected, as they are kept apart from the public files. The <code>@</code> folder is replaced at once at the end: if anything fails, or every file is dropped, it stays as it was, and the new <code>@</code> keeps the permissions of the one it replaces.</p>
 							<details class="more">
 								<summary><b>Details</b><small>Files that are dropped · Size, time and password · If something goes wrong</small></summary>
-								<p><b class="label">Files that are dropped</b>The response lists the files dropped: those that would leave <code>@</code> and, on every system, the names Windows treats specially (ending in a dot or a space, such as <code>CON</code>, <code>NUL</code> or <code>COM1</code>, with <code>~</code> followed by a digit, such as the short names <code>INDEX~1.PHP</code>, or with a character Windows doesn't allow: <code>&lt; &gt; " | ? *</code> or control characters), those too long for file systems (a name of more than 255 bytes or a path of more than 1024), and, of two files with the same name (on Windows and macOS, also when only their capitals differ), or of a file and a folder (<code>a</code> and <code>a/b</code>), the second.</p>
+								<p><b class="label">Files that are dropped</b>The response lists the files dropped: those that would leave <code>@</code> and, on every system, the names Windows treats specially (<code>CON</code>, <code>NUL</code> or <code>COM1</code>, for example, or ending in a dot or a space, with <code>~</code> followed by a digit, such as the short names <code>INDEX~1.PHP</code>, or with a character Windows doesn't allow: <code>&lt; &gt; " | ? *</code> or control characters), those too long for file systems (a name of more than 255 bytes or a path of more than 1024), and, of two files with the same name (on Windows and macOS, also when only their capitals differ), or of a file and a folder (<code>a</code> and <code>a/b</code>), the second.</p>
 								<p><b class="label">Size, time and password</b>The upload is subject to <i>Max. body size</i> and, for the time it takes to arrive, to <i>Total request read</i> (the answer says which one it went past: raise both options for a large site), and takes up to 10000 parts (each file is one, and the password another); the whole body counts, including a part without a name or one that isn't <i>form-data</i>, and it may add to that limit the 64 KiB of the fields before the files and 16 KiB more for the end of the form. The upload is given up after 30 seconds without a byte going out (not 30 seconds after it starts, so a long one keeps going while it moves). It asks for the current password, which the interface sends before the files, so that a wrong one is refused before they are read (an API client has to do the same).</p>
 								<p><b class="label">If something goes wrong</b>On Windows, Turbo waits up to some 10 seconds for the files of <code>@</code> that are open, and replaces nothing if they still are. If the disk fails halfway and <code>@</code> can't be left as it was, the answer (status <code>500</code>) names the folder that has what is missing (<code>@.previous-…</code>). If the <i>Sites directory</i> changes during the upload, nothing is replaced (status <code>400</code>). If Turbo stops in the middle of a replacement, at its next start, before serving, it puts back the <code>@</code> that was set aside, if it is the only one there, and deletes the leftovers of uploads and deletions older than an hour; it only warns about the rest.</p>
 							</details>
@@ -558,7 +570,7 @@
 							<p>In any case, the configuration file doesn't change until <i>Save configuration</i> is used.</p>
 							<details class="more">
 								<summary><b>Details</b><small>During the deletion</small></summary>
-								<p><b class="label">During the deletion</b>While a site is being deleted, it and its subdomains answer status <code>503</code>. On Windows, Turbo waits up to some 10 seconds for its files that are open; if the folder can't be deleted, the answer says why, and if some files couldn't be, which folder has them. It is refused if another site would then serve the host of the interface, or while the disk of the sites is away.</p>
+								<p><b class="label">During the deletion</b>While a site is being deleted, it and its subdomains answer status <code>503</code>. On Windows, Turbo waits up to some 10 seconds for its files that are open; if the folder can't be deleted, the answer says why, and if some files couldn't be, which folder has them. It is refused if another site would then serve the host of the interface, or while the disk of the sites is away. Where sites have users, whatever its scripts have running is ended.</p>
 							</details>
 						</section>
 					</section>
@@ -585,6 +597,36 @@
 							</section>
 						</section>
 					</section>
+			<section class="group">
+				<h3 id="users">Users of the sites</h3>
+				<p>On Linux as root, and on Windows as administrator, Turbo gives each site a system user (<code>tb-</code> and 16 characters) and runs its scripts with it: a script reads its own site and no other, writes only in its temporary folder and in the folders you choose, and can't read <code>turbo.config</code> nor the keys of the certificates. There is nothing to turn on. The three options below are in each site and subdomain, and ask for the current password.</p>
+				<blockquote>Without privileges, on macOS or on a disk without permissions (FAT, some network folders), sites have no users: <b>their scripts answer <code>500</code></b>, and the log and the panel say why. <code>TURBO_SCRIPTS_WITHOUT_ISOLATION=1</code> runs them with the user that started Turbo, which can change <code>turbo.config</code> and every site: only for a machine of yours alone. On macOS as root they never run.</blockquote>
+				<details class="more">
+					<summary><b>Details</b><small>Two processes · Programs and PHP · Files copied by hand · What it doesn't limit · The data folder</small></summary>
+					<p><b class="label">Two processes</b>As root or as administrator, Turbo is two processes: a small one with privileges, which reads nothing from the network, and the one that answers the requests, without them. On Linux, that one runs as the user that owns the sites folder; if that is root, as a new one, <code>turbo</code>.</p>
+					<p><b class="label">Programs and PHP</b>The programs of the scripts (<code>php-cgi</code>, <code>dx-lua</code>) must be in folders that every user can go through: if one isn't, the panel or the log says which, and the order that solves it. In <i>php.ini</i>, <code>session.save_path = "${TMPDIR}"</code> (<code>"${TEMP}"</code> on Windows) gives each site a folder of its own for its sessions. A script can't sign in to the panel with the default password.</p>
+					<p><b class="label">Files copied by hand</b>On Linux, <code>sudo chown -R turbo:turbo /home/server</code> (your sites folder, and the user that owns it): Turbo sets the permissions of each site again within 30 s, or at once if a script is asked for before (that request gets status <code>503</code>). A file that a script creates with <code>0600</code> isn't served: Turbo can't read it, and its answer is <code>503</code>.</p>
+					<p><b class="label">What it doesn't limit</b>The network, the memory, the processor or the disk that a script uses; and <code>/tmp</code> is shared: what a script leaves there open to all, the others can read.</p>
+					<p><b class="label">The data folder</b>The list of those users and their home folders is in <code>/var/lib/turbo</code>, or <code>C:\ProgramData\Turbo</code> (<a href="#environment"><code>STATE_DIRECTORY</code></a>). Keep it in a container: without it, the sites get new accounts.</p>
+				</details>
+				<section>
+					<h4 id="users-0">User</h4>
+					<p>Shows the user that runs the scripts of the site, and renames it: <code>tb-</code> and 1 to 17 lower-case letters, digits, <code>-</code> or <code>_</code>; empty, the one Turbo gave it. A subdomain uses the user of its site, so they can read each other, until you give it one of its own.</p>
+				</section>
+				<section>
+					<h4 id="users-1">User password</h4>
+					<p>The scripts don't need it. With one (12 to 64 bytes) you can use the account outside Turbo (<code>su</code>, <code>runas</code>); an empty one removes it.</p>
+					<details class="more">
+						<summary><b>Details</b><small>What it opens</small></summary>
+						<p><b class="label">What it opens</b>On Linux it gives the account a shell, and lets it sign in over SSH if the server takes passwords: <code>DenyUsers tb-*</code> in <code>sshd_config</code> prevents it. On Windows it allows a local session; if it is then changed outside Turbo, the scripts of the site don't run until it is written here too.</p>
+					</details>
+				</section>
+				<section>
+					<h4 id="users-2">Writable folders</h4>
+					<p>The folders of the <code>@</code> in which the scripts can write, separated by commas (for example <code>wp-content/uploads</code>); <code>/</code> is the whole <code>@</code>, and empty, none. A site that already had preprocessors when you upgraded writes in all of it: choose here the ones it needs, which is what keeps a script from changing the rest.</p>
+					<p>It is kept with <a href="#cp-6"><i>Save configuration</i></a>; the other two options apply at once and aren't in <code>turbo.config</code>.</p>
+				</section>
+			</section>
 					<section class="group">
 						<h3 id="so">Subdomain options</h3>
 						<a class="thumb" href="../data/img/subdomains-options.webp"><img src="../data/img/subdomains-options-sm.webp" alt="Subdomain options" width="960" height="540" loading="lazy" decoding="async"></a>
@@ -599,13 +641,13 @@
 						<section>
 							<h4 id="so-1">Add header</h4>
 							<a class="thumb" href="../data/img/add-headers.webp"><img src="../data/img/add-headers-sm.webp" alt="Add header" width="960" height="540" loading="lazy" decoding="async"></a>
-							<p>Adds the header with the given name and content to the responses of the subdomain's files and preprocessors (not to 404 responses, nor to the redirections of rewrites, HTTPS or www).</p>
+							<p>Adds the header with the given name and content to the responses of the subdomain's files, preprocessors and <a href="#so-5">proxies</a> (not to 404 responses, nor to the redirections of rewrites, HTTPS or www).</p>
 							<p>Adding and deleting one ask for the current password. The content can also be an <a href="#expressions">expression</a>, computed for each request.</p>
 							<details class="more">
 								<summary><b>Details</b><small>Name and content · Errors and Content-Security-Policy · Headers of the preprocessors</small></summary>
 								<p><b class="label">Name and content</b>The name takes letters, digits, <code>-</code> and <code>.</code>, up to 48 characters; the content, up to 512. A header with the name of one that HTTP sets for the connection and for the length of a body (<i>Content-Length</i>, <i>Transfer-Encoding</i>, <i>Connection</i>, <i>Keep-Alive</i>, <i>Proxy-Connection</i>, <i>TE</i>, <i>Trailer</i> or <i>Upgrade</i>) is refused (<i>Header reserved</i>; in <code>turbo.config</code>, dropped with a warning), as it could cut a response or join it with the next one. Deleting a header works whatever the capitals it was written with; adding one that only differs in case from an existing one replaces it.</p>
 								<p><b class="label">Errors and <i>Content-Security-Policy</i></b>Turbo's own errors for a file or a preprocessor (<code>412</code>, <code>416</code>, <code>500</code>, <code>503</code>, <code>504</code>…) carry it too, unless it is about caching or decoding a body (<i>Cache-Control</i>, <i>Content-Encoding</i>…). A <i>Content-Security-Policy</i> added here is sent next to Turbo's, never in its place.</p>
-								<p><b class="label">Headers of the preprocessors</b>A header of the site replaces, whole, the header of the same name that a preprocessor sends: with <i>Set-Cookie</i> or <i>Vary</i> among the site's headers, those of its preprocessors are lost.</p>
+								<p><b class="label">Headers of the preprocessors</b>A header of the site replaces, whole, the header of the same name that a preprocessor sends: with <i>Set-Cookie</i> or <i>Vary</i> among the site's headers, those of its preprocessors are lost. The same goes for the answers of a proxy, except for <i>Content-Security-Policy</i>: the site's goes next to the backend's.</p>
 							</details>
 						</section>
 						<section>
@@ -620,7 +662,7 @@
 								<p><b class="label">How paths are matched</b>The source URI is compared with the decoded request path (<code>/a b</code> matches <code>/a%20b</code>); a source that ends in <code>/</code> also takes the folder without it (<code>/private/</code> takes <code>/private</code>). An internal target is a URL path too (a literal <code>%</code> is written <code>%25</code>). If, once the keywords are replaced, the path leaves the <code>@</code> folder or contains <code>\</code>, the answer is status <code>404</code>. A rewrite applies to every way of writing its path that opens the same folder or file on the site's disk: in other capitals (on Windows, macOS, and a Windows volume mounted on Linux, <code>/PRIVATE/x</code> is taken by the rewrite of <code>/private/</code>), with a letter and its accent apart, or with invisible characters. If a link differs from what it leads to only in that, the rewrites of one apply to both, and a redirection between them would never end: delete the link.</p>
 								<p><b class="label">Fragments</b>A <code>#</code> in the target starts its fragment, which ends the host, the path and the query (a <code>/</code> or <code>?</code> after it belongs to the fragment); an internal target is served without it.</p>
 								<p><b class="label">Query strings and preprocessors</b>A preprocessor reached through a rewrite whose target has a query string gets the request's query without the parameters that the target's sets, and then the target's: with <code>/x</code> → <code>/app.cgi?role=user</code>, the request <code>/x?role=admin&amp;z=1</code> reaches it as <code>z=1&amp;role=user</code>, in <i>QUERY_STRING</i>, and as <code>/x?z=1</code> in <i>REQUEST_URI</i>. Other spellings that PHP takes for a parameter of the target (<code>user.role</code> for <code>user_role</code>, <code>role[]</code> for <code>role</code>) are taken out too, and the preprocessor gets 1000 parameters at most, the target's always among them.</p>
-								<p><b class="label">Redirections</b>As a redirect can send the visitors of the site to another address, adding one asks for the current password (a rewrite inside the site needs only the session). A target without a host (<code>https://</code> alone) is refused; if the host a keyword gives would be empty, start with <code>.</code> or have <code>..</code>, the answer is status <code>500</code>. If the target has a path, a query string or a fragment, the redirection goes exactly there; if it is only a domain, the original URI is added to it. A <code>?</code> right after the domain counts as a query, even with nothing after it, so nothing is added. Except to a domain alone, only a <code>{REWRITE_COMPLEMENT}</code> carries the request's query: in the path, it goes before the fragment, if there is one; in the fragment, at its end.</p>
+								<p><b class="label">Redirections</b>Inside the endpoint of a <a href="#so-5">proxy</a>, adding or deleting any rewrite asks for the current password. As a redirect can send the visitors of the site to another address, adding one asks for the current password (a rewrite inside the site needs only the session). A target without a host (<code>https://</code> alone) is refused; if the host a keyword gives would be empty, start with <code>.</code> or have <code>..</code>, the answer is status <code>500</code>. If the target has a path, a query string or a fragment, the redirection goes exactly there; if it is only a domain, the original URI is added to it. A <code>?</code> right after the domain counts as a query, even with nothing after it, so nothing is added. Except to a domain alone, only a <code>{REWRITE_COMPLEMENT}</code> carries the request's query: in the path, it goes before the fragment, if there is one; in the fragment, at its end.</p>
 							</details>
 							<section>
 								<h5 id="so-2-0">Available data</h5>
@@ -656,18 +698,36 @@
 								</details>
 							</section>
 						</section>
+				<section>
+					<h4 id="so-5">Add proxy</h4>
+					<p>Answers a path of the subdomain with what another server gives, the <b>backend</b>: a program of the same machine, or a server of another one. The visitor only sees the site. It takes an <b>endpoint</b>, such as <code>/api/</code>, and the address of the backend, such as <code>http://127.0.0.1:3000</code>: <code>http://</code> or <code>https://</code>, a host and maybe a port.</p>
+					<p><code>/api/</code> takes <code>/api</code> and everything inside, and <code>/</code>, the whole site. The path arrives whole (<code>/api/users</code>); to take the endpoint away (<code>/users</code>), end the address with <code>/{REWRITE_COMPLEMENT}</code>.</p>
+					<p>Adding and deleting one ask for the current password. The address can also be an <a href="#expressions">expression</a>, which chooses the backend or who gets in.</p>
+					<blockquote><b>Close the port of the backend</b> to the network, or make it listen only on <code>127.0.0.1</code>: whoever reaches it without Turbo skips the limits, the denied IPs and what a rewrite covers.</blockquote>
+					<details class="more">
+						<summary><b>Details</b><small>Covering a part of a backend · The Host it gets · What else it gets · Its answer · Errors · What it doesn't do</small></summary>
+						<p><b class="label">Covering a part of a backend</b>A longer <a href="#so-2">rewrite</a> source wins over the proxy: <code>/api/private/</code> → <code>/404.html</code> covers a part of it, and with <code>/static/</code> → <code>/static/{REWRITE_COMPLEMENT}</code> a proxy of <code>/</code> leaves that folder to the files of the site. It covers however the request writes the path (capitals, accents, a final <code>/</code>…), as some backends take different spellings for the same. Turbo doesn't know other names that the backend gives to the same thing: close them there too.</p>
+						<p><b class="label">The <i>Host</i> it gets</b>With an IP address, <code>localhost</code> or a name without dots (<code>app</code>) in the address, the one the visitor asked for, with its port; with a domain (<code>api.example.net</code>), that domain, with the port of the address. <i>X-Forwarded-Host</i> always has the visitor's.</p>
+						<p><b class="label">What else it gets</b><i>X-Forwarded-For</i> with the client's IP (after those that a proxy in front, on the same machine, already put) and <i>X-Forwarded-Proto</i> with <code>http</code> or <code>https</code>; <i>Forwarded</i>, <i>X-Real-IP</i>, the headers with <code>_</code> in their name and the panel's session cookies never arrive. The other headers and the body go as they come, up to <a href="#lp-2"><i>Max. body size</i></a>, always over HTTP/1.1.</p>
+						<p><b class="label">Its answer</b>It goes out as it comes, with its status, also if it is an error. The <a href="#so-1">headers of the site</a> apply; its MIME types, indexes, error pages and precompressed files don't. Events (<code>text/event-stream</code>) and <b>WebSockets</b> work. Its time is limited by <a href="#tp-5"><i>Silence of a proxy</i></a>, not by <i>Response write</i>, and how many go at once, by <a href="#lp-4"><i>Concurrent requests to a backend</i></a>.</p>
+						<p><b class="label">Errors</b>A backend that isn't there, whose certificate isn't valid or that breaks the protocol gives status <code>502</code>; one silent for too long, <code>504</code>; one that is Turbo itself, directly or through another server, <code>508</code>. The page is yours with <a href="#arc"><i>Add HTTP code response</i></a>, and the log says why.</p>
+						<p><b class="label">What it doesn't do</b>It tries only the backend it has, without sharing the requests among several nor keeping copies of the answers, and doesn't change the paths of the pages or of the cookies: a program under <code>/app/</code> has to know it. The backend talks HTTP on a port: a socket file or a FastCGI (<code>php-fpm</code>) can't be one.</p>
+					</details>
+					<p>In <code>turbo.config</code> a proxy is with the rewrites, with <code>proxy&gt;</code> before its address:</p>
+					<pre>"/api/": "proxy&gt;http://127.0.0.1:3000"</pre>
+				</section>
 						<section>
 							<h4 id="so-3">Add preprocessor</h4>
 							<a class="thumb" href="../data/img/add-preprocessors.webp"><img src="../data/img/add-preprocessors-sm.webp" alt="Add preprocessor" width="960" height="540" loading="lazy" decoding="async"></a>
-							<p>Assigns the given preprocessor to every file of the subdomain with the given extension, in any case (<code>.PHP</code> also runs as <code>.php</code>). The preprocessor must handle and answer the requests for the files with that extension, in the mode chosen (<a href="#preprocessor-modes">CGI or DX</a>).</p>
+							<p>Assigns the given preprocessor to every file of the subdomain with the given extension, in any case (<code>.PHP</code> also runs as <code>.php</code>). The preprocessor must handle and answer the requests for the files with that extension, in the mode chosen (<a href="#preprocessor-modes">CGI or DX</a>). On Linux and Windows, the scripts run with <a href="#users">the user of their site</a>; where the sites have no users, they answer status <code>500</code>.</p>
 							<p><b>PHP:</b> add a preprocessor for the <code>php</code> extension with the path of <code>php-cgi</code> (for example <code>/usr/bin/php-cgi</code>, from the <i>php-cgi</i> package).</p>
 							<blockquote>If preprocessing isn't set up on the subdomain, the files meant for dynamic use (preprocessed, usually code) are served as static files (plain text, etc., depending on the MIME type), <b>which can expose those files and their source code</b>.</blockquote>
 							<details class="more">
 								<summary><b>Details</b><small>Which programs work · The extension · Paths that answer 404 · PHP · What it gets of the request · Its response · Its path and the password · If it can't run · Limits</small></summary>
-								<p><b class="label">Which programs work</b>Turbo runs it as <i>php-cgi</i> expects: without arguments, in the folder of its own executable, and with the script in <i>SCRIPT_FILENAME</i>; an interpreter that takes the script as an argument (<i>python3</i>, <i>perl</i>) doesn't work as a preprocessor without a wrapper.</p>
+								<p><b class="label">Which programs work</b>Turbo runs it as <i>php-cgi</i> expects: without arguments, in the folder of its own executable, and with the script in <i>SCRIPT_FILENAME</i>; an interpreter that takes the script as an argument (<i>python3</i>, <i>perl</i>) doesn't work as a preprocessor without a wrapper. The user of each site has to be able to reach the program; on Windows, on a disk of the machine.</p>
 								<p><b class="label">The extension</b>The extension is what follows the last dot of a name: one with a dot inside (<code>blade.php</code>, <code>tar.gz</code>) is refused (<i>Invalid extension</i>; in <code>turbo.config</code> it is kept, with a warning, runs nothing and closes the extension after its last dot, as said below).</p>
 								<p><b class="label">Paths that answer 404</b>In a subdomain with preprocessors, a path with <code>~</code> followed by a digit, with <code>:</code>, or with an extension outside ASCII answers status <code>404</code> on every system, so that a script is never served as text under another of its names (on a Windows volume, <code>LONGNA~1.PHT</code> is <i>longname.phtml</i>). On Linux, where the sites directory doesn't tell capitals apart (a Windows volume), the names that Windows treats specially (ending in a dot or a space, <code>CON</code>, <code>NUL</code>, <code>COM1</code>…) answer status <code>404</code> in every site, not only in those with preprocessors.</p>
-								<p><b class="label">PHP</b>Turbo sets the <code>REDIRECT_STATUS</code> environment variable, so PHP scripts run without changing <i>php.ini</i>; PHP gets the URL path of the script in <i>PHP_SELF</i> and <i>SCRIPT_NAME</i>, the <i>REQUEST_URI</i> that the client asked for (through a rewrite whose target has a query, without the parameters that it sets), and Turbo's temporary folder, where it keeps uploads. Don't lower PHP's <code>max_input_vars</code> below 1000, its default: Turbo reads up to that many parameters as PHP does. Under the reference systemd unit, PHP's default sessions folder (<code>/var/lib/php/sessions</code>) is read-only: point <code>session.save_path</code> to a folder inside the sites folder.</p>
+								<p><b class="label">PHP</b>Turbo sets the <code>REDIRECT_STATUS</code> environment variable, so PHP scripts run without changing <i>php.ini</i>; PHP gets the URL path of the script in <i>PHP_SELF</i> and <i>SCRIPT_NAME</i>, the <i>REQUEST_URI</i> that the client asked for (through a rewrite whose target has a query, without the parameters that it sets), and a temporary folder, where it keeps uploads (with <a href="#users">users</a>, that of the user of the site). Don't lower PHP's <code>max_input_vars</code> below 1000, its default: Turbo reads up to that many parameters as PHP does. In <i>php.ini</i>, <code>session.save_path = "${TMPDIR}"</code> (<code>"${TEMP}"</code> on Windows) gives each site a folder of its own for its sessions.</p>
 								<p><b class="label">What it gets of the request</b>Headers with <code>_</code> in their name don't reach it, as in Apache, and <i>HTTP_HOST</i> and <i>SERVER_NAME</i> carry the host as it chose the site (in lower case, without a final dot, and with its port).</p>
 								<p><b class="label">Its response</b>Turbo frames it: from what the preprocessor writes, the connection headers (<i>Transfer-Encoding</i>, <i>Connection</i>, <i>Keep-Alive</i>, <i>Upgrade</i>…), a repeated <i>Content-Length</i> and headers with control characters are dropped. The output waits for a slow client in memory (up to 1 MiB per response and 64 MiB in all) and then in unnamed temporary files of 32 MiB (on Windows they have a name while they are open, which no other process can open), each deleted as soon as it is sent (up to 256 MiB per response and 1 GiB in all), so the preprocessor frees its slot when it ends; one client may take a quarter of those totals. Once a preprocessor that goes on has been quiet for 100 ms, what it wrote is sent, its headers alone too if they have a <i>Content-Type</i>, and from then on what it writes is sent at once: server-sent events, progress and long polling work. Redirections and responses without a body wait for its end. One that ends sooner is sent whole (with its length, if it is shorter than 2 KiB). If a script gives a <i>Content-Length</i>, no more than that is sent; with less, the connection is cut, so that the client sees that something is missing. The log names a script whose response doesn't measure what it says.</p>
 								<p><b class="label">Its path and the password</b>The preprocessor path takes up to 128 bytes and must exist when it is added; adding one that only differs in case from an existing one replaces it. As a preprocessor runs programs on the server, this option asks for the current password. Deleting one (the <code>X</code> next to it) asks for it too: without its preprocessor, the files of that extension would be served as text, their source code included.</p>
@@ -688,7 +748,7 @@
 					</section>
 					<section class="group">
 						<h3 id="expressions">Expressions in headers and rewrites</h3>
-						<p>The content of a header and the target of a rewrite can be an <b>expression</b> instead of a text: choose <code>Expression</code> in the dialog, and write it in the text area, which may span lines (<code>Ctrl+Enter</code> accepts it). It is computed for each request, from what the request names and what it sends. An expression that gives nothing sends no header, or applies no rewrite.</p>
+						<p>The content of a header, the target of a rewrite and the address of a <a href="#so-5">proxy</a> can be an <b>expression</b> instead of a text: choose <code>Expression</code> in the dialog, and write it in the text area, which may span lines (<code>Ctrl+Enter</code> accepts it). It is computed for each request, from what the request names and what it sends. An expression that gives nothing sends no header, or doesn't apply the rewrite or the proxy.</p>
 						<section>
 							<h4 id="expressions-0">Language</h4>
 							<p>Texts between quotes (<code>'…'</code> or <code>"…"</code>), joined with <code>+</code>; <code>condition ? this : that</code> chooses; <code>==</code> and <code>!=</code> compare; <code>in ['…', '…']</code> looks in a list; <code>!</code> negates a condition, and <code>&amp;&amp;</code> and <code>||</code> join them. There are no loops: every expression ends.</p>
@@ -721,7 +781,7 @@
 							<details class="more">
 								<summary><b>Details</b><small>Headers with a URL · The target of a rewrite · Checks</small></summary>
 								<p><b class="label">Headers with a URL</b><i>Refresh</i>, <i>Location</i> and <i>Content-Location</i>, whose URL a browser follows, take <code>SUBDOMAIN</code> and <code>FIRST_SUBDOMAIN</code> only through <code>oneOf</code> (redirect with a rewrite instead). In another header that names an origin or a URL, such as <i>Access-Control-Allow-Origin</i>, write a dot and a domain of yours after them: this is up to you, as Turbo doesn't check it.</p>
-								<p><b class="label">The target of a rewrite</b>A target starts with <code>/</code>, <code>http://</code> or <code>https://</code> written in the expression, and the host of a redirection is written in it, chosen with <code>oneOf</code>, or one that Turbo serves (<code>SUBDOMAIN</code>, which a wildcard lets the client choose, only followed by a dot and the rest of the host; never <code>REWRITE</code> nor a <code>\</code>; it can't be empty, start with <code>.</code> or have <code>..</code>: the answer is 500); a <code>#</code> in a target starts its fragment, which ends the host; everything else in a target, but what <code>urlencode</code> gives, is encoded for where it goes, in the path and in the fragment segment by segment, and in the query as one value.</p>
+								<p><b class="label">The target of a rewrite</b>A target starts with <code>/</code>, <code>http://</code> or <code>https://</code> written in the expression, and the host of a redirection is written in it, chosen with <code>oneOf</code>, or one that Turbo serves (<code>SUBDOMAIN</code>, which a wildcard lets the client choose, only followed by a dot and the rest of the host; never <code>REWRITE</code> nor a <code>\</code>; it can't be empty, start with <code>.</code> or have <code>..</code>: the answer is 500); a <code>#</code> in a target starts its fragment, which ends the host; everything else in a target, but what <code>urlencode</code> gives, is encoded for where it goes, in the path and in the fragment segment by segment, and in the query as one value. The host of the address of a proxy is only written, or chosen with <code>oneOf</code>.</p>
 								<p><b class="label">Checks</b>Turbo checks the rest when the expression is added and for each request: an expression that fails answers 500. The headers an expression reads are added to <i>Vary</i>, and a rewrite with an expression needs the current password.</p>
 							</details>
 							<pre>HEADER('Accept-Language').startsWith('es') ? '/es' + FIRST_REQUEST : ''</pre>
@@ -740,14 +800,14 @@
 							<p>In <code>turbo.config</code>, the value is the path with <code>dx&gt;</code> before it.</p>
 							<details class="more">
 								<summary><b>Details</b><small>The workers</small></summary>
-								<p><b class="label">The workers</b>There are as many workers of a program as requests of it being served at once; one idle for 60 s ends within the next minute. A worker that fails, runs out of time or loses its client is killed and replaced, never used again, and a program whose worker doesn't start isn't started again for a while (1 s, and up to 30 s while it keeps failing): meanwhile its files answer status <code>500</code>. The workers of a program are shared by every site that names it.</p>
+								<p><b class="label">The workers</b>There are as many workers of a program as requests of it being served at once; one idle for 60 s ends within the next minute. A worker that fails, runs out of time or loses its client is killed and replaced, never used again, and a program whose worker doesn't start isn't started again for a while (1 s, and up to 30 s while it keeps failing): meanwhile its files answer status <code>500</code>. The workers of a program are shared by the sites that name it and have the same <a href="#users">user</a>.</p>
 							</details>
 							<pre>"lua": "dx&gt;/opt/turbo-dx/dx-lua"</pre>
 						</section>
 						<section>
 							<h4 id="preprocessor-modes-2">Lua with dx-lua</h4>
 							<p><code>dx-lua</code>, of the folder <a href="https://github.com/okzgn/turbo-go/tree/main/dx">dx</a> of Turbo's repository, is a worker that runs Lua scripts (LuaJIT) in a sandbox: a script has the language and its request, and can't read files, the network or the system. It returns its answer: a text (<code>return "&lt;h1&gt;Hello&lt;/h1&gt;"</code>), a status (<code>return 404</code>, with the site's template), or a table with <code>status</code>, <code>headers</code> and <code>body</code>; it reads its request in <code>REQUEST</code> (<code>params</code>, <code>headers</code>, <code>cookies</code>, <code>form</code>, <code>files</code>, <code>body</code>…).</p>
-							<p>It isn't among the downloads: build it from that folder (<code>cargo build --locked --release</code>, with Rust 1.88 or later and a C compiler) and install it where Turbo's user can't change it.</p>
+							<p>It isn't among the downloads: build it from that folder (<code>cargo build --locked --release</code>, with Rust 1.88 or later and a C compiler) and install it where only root or an administrator can change it, in folders that every user can go through.</p>
 							<details class="more">
 								<summary><b>Details</b><small>Limits and memory</small></summary>
 								<p><b class="label">Limits and memory</b>Each request, with a body of up to 8 MiB (status <code>413</code> beyond it), gets a new Lua state, with 16 MiB of memory, and is stopped when <a href="#tp-2"><i>Response write</i></a> is over; an error answers status <code>500</code>, and its text goes only to the log. Each worker reserves 256 MiB of stack, which is memory only as far as a script reaches into it (some 116 MiB on Linux after the deepest recursion, which ends as an error of the script): where the system counts what is reserved (Linux with <i>vm.overcommit_memory=2</i>), it counts that for each worker.</p>
@@ -781,7 +841,7 @@
 						<details class="more">
 							<summary><b>Details</b><small>Format · Turbo's other messages · What turbo.visits leaves out · Privacy</small></summary>
 							<p><b class="label">Format</b>Fields with spaces or control characters are written quoted and escaped, and an empty one as <code>""</code>. The logs are regular files: a pipe with one of those names isn't opened.</p>
-							<p><b class="label">Turbo's other messages</b>Turbo's other messages (startup, configuration, sites, certificates, errors) go to standard output (<i>stdout</i>) or the console, with a level (<i>INFO</i>, <i>WARN</i>, <i>ERROR</i>) and the date and time; with the Linux service, to the journal (<code>journalctl -u turbo</code>). What needs your attention is there: a certificate that isn't being renewed or has expired, a file of a site that can't be read, a site whose folder is gone, or what a script writes to its error output (up to 4 KiB of each line). The errors of the connections (failed TLS handshakes, clients without SNI, malformed HTTP/2 frames…) those of the preprocessors whose client goes away and what the scripts write to their error output are grouped by kind: the first of each kind is logged at once, and then at most one line a minute with the count and the last one, so that they can't fill the log.</p>
+							<p><b class="label">Turbo's other messages</b>Turbo's other messages (startup, configuration, sites, certificates, errors) go to standard output (<i>stdout</i>) or the console, with a level (<i>INFO</i>, <i>WARN</i>, <i>ERROR</i>) and the date and time; with the Linux service, to the journal (<code>journalctl -u turbo</code>); with the Windows service, to the Event Viewer (Application, source <code>OKZGN Turbo</code>). What needs your attention is there: a certificate that isn't being renewed or has expired, a file of a site that can't be read, a site whose folder is gone, or what a script writes to its error output (up to 4 KiB of each line). The errors of the connections (failed TLS handshakes, clients without SNI, malformed HTTP/2 frames…), those of the preprocessors whose client goes away and what the scripts write to their error output are grouped by kind: the first of each kind is logged at once, and then at most one line a minute with the count and the last one, so that they can't fill the log.</p>
 							<p><b class="label">What <code>turbo.visits</code> leaves out</b><code>turbo.visits</code> doesn't log the requests refused by the limiters (<code>429</code>, <code>503</code>), the connections closed on arrival from a blocked IP, nor the malformed or too large requests refused before they are processed (<code>400</code>, <code>414</code>, <code>431</code>; one whose <i>Host</i> isn't a host, or a <i>CONNECT</i>, is logged); the blocks, those of failed sign-in attempts included, are in <code>turbo.denials</code>, each line with who (the IP, the network of a lockout or of a count of the limiter that a client shares, or <code>*</code> for the new clients that share one once there are too many), when (UNIX timestamp) and what.</p>
 							<p><b class="label">Privacy</b>For every request it processes, <code>turbo.visits</code> logs the client IP, the date (UNIX timestamp), the method, the host and the full URI with its query string, the requests to the interface included (the interface sends its data, such as the current password, in the request body, which isn't logged). An API client that put the password or other sensitive data in the URL would leave them in this file: send them in the body, as the interface does. The interface session doesn't appear in it, as it travels in a cookie. Treat this file as personal and sensitive information: restrict its access, and delete or rotate it as you need.</p>
 						</details>
@@ -820,7 +880,7 @@
 					<p>Tables to look things up.</p>
 					<section class="group">
 						<h3 id="troubleshooting">If something isn't working</h3>
-						<p>Turbo's messages say most of it: read them in its console or, with the Linux service, with <code>journalctl -u turbo</code> (<a href="#al"><i>Log files</i></a>).</p>
+						<p>Turbo's messages say most of it: read them in its console, with the Linux service with <code>journalctl -u turbo</code>, or with the Windows service in the Event Viewer (<a href="#al"><i>Log files</i></a>).</p>
 						<table class="ref">
 							<thead><tr><th scope="col">What happens</th><th scope="col">Why, and what to do</th></tr></thead>
 							<tbody>
@@ -831,7 +891,9 @@
 								<tr><th scope="row">A site answers <code>404</code></th><td>Its files go in its <code>@</code>, its folder is in lower case, and it answers only to its own name, to those that its wildcard covers and to its aliases: <a href="#as-0"><i>Validity of each site</i></a>.</td></tr>
 								<tr><th scope="row">A site answers <code>503</code></th><td>Turbo can't read something of it, for example because of its permissions: <a href="#as-1"><i>Files that can't be read</i></a>. The other causes are in <a href="#status-codes"><i>Status codes</i></a>.</td></tr>
 								<tr><th scope="row">The code of a script shows as text</th><td>Its extension has no preprocessor in that site or subdomain: <a href="#so-3"><i>Add preprocessor</i></a>.</td></tr>
-								<tr><th scope="row">The scripts answer <code>500</code></th><td>Their preprocessor is gone, or can't be used. The log says why: <a href="#so-3"><i>Add preprocessor</i></a>.</td></tr>
+								<tr><th scope="row">The scripts answer <code>500</code></th><td>Their preprocessor is gone or can't be used (<a href="#so-3"><i>Add preprocessor</i></a>), or the sites have no users, as Turbo runs without root or administrator (<a href="#users"><i>Users of the sites</i></a>). The log says which.</td></tr>
+								<tr><th scope="row">A script can't write a file</th><td>It writes only in its temporary folder and in the <a href="#users-2"><i>Writable folders</i></a> of its site.</td></tr>
+								<tr><th scope="row">A proxy answers <code>502</code> or <code>504</code></th><td>The backend isn't there, or is silent for longer than <a href="#tp-5"><i>Silence of a proxy</i></a>: <a href="#so-5"><i>Add proxy</i></a>.</td></tr>
 								<tr><th scope="row">The scripts answer <code>504</code></th><td>They take longer than <a href="#tp-2"><i>Response write</i></a>, 10 s by default.</td></tr>
 								<tr><th scope="row">A long download is cut</th><td>It takes longer than <a href="#tp-2"><i>Response write</i></a>, 10 s by default. Give only the files more time with <a href="#tp-3"><i>File write (downloads)</i></a>.</td></tr>
 								<tr><th scope="row">A large upload is refused</th><td>It goes past <a href="#lp-2"><i>Max. body size</i></a>, 1 MB by default, or <a href="#tp-1"><i>Total request read</i></a>, 5 s by default. The answer says which one: raise both for a large site.</td></tr>
@@ -854,6 +916,7 @@
 								<tr><th scope="row"><a href="#tp-2">Response write</a></th><td data-label="Default"><code>10s</code></td><td>100 ms to 30 minutes. With <code>0s</code>, no limit.</td></tr>
 								<tr><th scope="row"><a href="#tp-3">File write (downloads)</a></th><td data-label="Default"><code>0s</code></td><td>100 ms to 24 hours. With <code>0s</code>, the value of <i>Response write</i>.</td></tr>
 								<tr><th scope="row"><a href="#tp-4">Idle connection close</a></th><td data-label="Default"><code>2s</code></td><td>100 ms to 5 minutes. With <code>0s</code>, the value of <i>Total request read</i>.</td></tr>
+								<tr><th scope="row"><a href="#tp-5">Silence of a proxy</a></th><td data-label="Default"><code>1m</code></td><td>1 s to 24 hours. With <code>0s</code>, no limit.</td></tr>
 							</tbody>
 							<tbody>
 								<tr class="ref-group"><th scope="rowgroup" colspan="3">Request rate</th></tr>
@@ -868,6 +931,7 @@
 								<tr><th scope="row"><a href="#lp-1">Max. size of headers</a></th><td data-label="Default"><code>5000</code></td><td>600 to 20480 bytes, and 500 headers at most.</td></tr>
 								<tr><th scope="row"><a href="#lp-2">Max. body size</a></th><td data-label="Default"><code>1048576</code></td><td>1024 to 104857600 bytes (100 MB). The default is 1 MB.</td></tr>
 								<tr><th scope="row"><a href="#lp-3">Concurrent CGI processes</a></th><td data-label="Default"><code>0</code></td><td>1 to 100000. With <code>0</code>, 4 per CPU, and at least 16.</td></tr>
+								<tr><th scope="row"><a href="#lp-4">Concurrent requests to a backend</a></th><td data-label="Default"><code>1024</code></td><td>16 to 10000; a client, a quarter.</td></tr>
 							</tbody>
 							<tbody>
 								<tr class="ref-group"><th scope="rowgroup" colspan="3">Names and texts</th></tr>
@@ -880,6 +944,9 @@
 								<tr><th scope="row"><a href="#so-2">Rewrite</a></th><td data-label="Default">–</td><td>Up to 128 bytes in the source, and 512 in the target.</td></tr>
 								<tr><th scope="row"><a href="#so-3">Path of a preprocessor</a></th><td data-label="Default">–</td><td>Up to 128 bytes.</td></tr>
 								<tr><th scope="row"><a href="#so-4">Index</a></th><td data-label="Default"><code>index.html</code></td><td>One or more, in the order they are tried.</td></tr>
+								<tr><th scope="row"><a href="#users-0">User of a site</a></th><td data-label="Default"><code>tb-…</code></td><td><code>tb-</code> and 1 to 17 lower-case letters, digits, <code>-</code> or <code>_</code>.</td></tr>
+								<tr><th scope="row"><a href="#users-1">Password of that user</a></th><td data-label="Default">none</td><td>12 to 64 bytes.</td></tr>
+								<tr><th scope="row"><a href="#users-2">Writable folders</a></th><td data-label="Default">none</td><td>Folders of the <code>@</code>, separated by commas; <code>/</code> for all of it.</td></tr>
 								<tr><th scope="row"><a href="#arc">Response to an error code</a></th><td data-label="Default">–</td><td>Up to 2048 bytes.</td></tr>
 							</tbody>
 						</table>
@@ -898,17 +965,19 @@
 								<tr class="ref-group"><th scope="rowgroup" colspan="2">Errors of the request</th></tr>
 								<tr><th scope="row"><code>400</code></th><td>The <i>Host</i> header isn't a host, or the method is CONNECT: <a href="#as-0"><i>Validity of each site</i></a>. In the panel, what was asked for can't be done, and the message says why.</td></tr>
 								<tr><th scope="row"><code>403</code></th><td>Only in the panel: a failed sign-in, or a request sent from another page: <a href="#sign-in-attempts"><i>Sign-in attempts</i></a>.</td></tr>
-								<tr><th scope="row"><code>404</code></th><td><ul class="list"><li>There is no such file, or no site has that name: <a href="#as-0"><i>Validity of each site</i></a>.</li><li>The site has lost its <code>@</code>: <a href="#sf"><i>Sites without their folder</i></a>.</li><li>The panel doesn't answer on that host or that network: <a href="#cp-4"><i>Where the panel answers</i></a>.</li><li>A rewrite leaves the <code>@</code>: <a href="#so-2"><i>Add rewrite</i></a>.</li><li>The path is one of those that a subdomain with preprocessors doesn't serve: <a href="#so-3"><i>Add preprocessor</i></a>.</li></ul></td></tr>
-								<tr><th scope="row"><code>413</code></th><td>The body of a request to a preprocessor, or an upload of the panel, goes past <a href="#lp-2"><i>Max. body size</i></a>. For <a href="#preprocessor-modes-2"><i>dx-lua</i></a>, also past 8 MiB.</td></tr>
+								<tr><th scope="row"><code>404</code></th><td><ul class="list"><li>There is no such file, or no site has that name: <a href="#as-0"><i>Validity of each site</i></a>.</li><li>The site has lost its <code>@</code>: <a href="#sf"><i>Sites without their folder</i></a>.</li><li>The panel doesn't answer on that host or that network: <a href="#cp-4"><i>Where the panel answers</i></a>.</li><li>A rewrite leaves the <code>@</code>: <a href="#so-2"><i>Add rewrite</i></a>.</li><li>The path is one of those that a subdomain with preprocessors doesn't serve: <a href="#so-3"><i>Add preprocessor</i></a>.</li><li>A request to a proxy goes above its folder, or writes in another way what a rewrite covers: <a href="#so-5"><i>Add proxy</i></a>.</li></ul></td></tr>
+								<tr><th scope="row"><code>413</code></th><td>The body of a request to a preprocessor or to a proxy, or an upload of the panel, goes past <a href="#lp-2"><i>Max. body size</i></a>. For <a href="#preprocessor-modes-2"><i>dx-lua</i></a>, also past 8 MiB.</td></tr>
 								<tr><th scope="row"><code>414</code></th><td>The path goes past <a href="#lp-0"><i>Max. size of URIs</i></a>.</td></tr>
 								<tr><th scope="row"><code>429</code></th><td>The client went past <a href="#fp"><i>Request rate</i></a>, is a <a href="#aid"><i>denied IP</i></a>, or failed to sign in too many times (<a href="#sign-in-attempts"><i>Sign-in attempts</i></a>). <i>Retry-After</i> has the seconds left.</td></tr>
 								<tr><th scope="row"><code>431</code></th><td>The headers go past <a href="#lp-1"><i>Max. size of headers</i></a>, or are more than 500.</td></tr>
 							</tbody>
 							<tbody>
 								<tr class="ref-group"><th scope="rowgroup" colspan="2">Errors of the server</th></tr>
-								<tr><th scope="row"><code>500</code></th><td><ul class="list"><li>A preprocessor can't run (<a href="#so-3"><i>Add preprocessor</i></a>), or its worker doesn't start (<a href="#preprocessor-modes"><i>Modes of the preprocessors</i></a>).</li><li>An expression fails: <a href="#expressions-3"><i>Rules</i></a>.</li><li>The host of a redirection is left empty, or can't be one: <a href="#so-2"><i>Add rewrite</i></a>.</li></ul></td></tr>
-								<tr><th scope="row"><code>503</code></th><td><ul class="list"><li>Something of the site can't be read: <a href="#as-1"><i>Files that can't be read</i></a>.</li><li>The folder of the site has just gone (<a href="#sf"><i>Sites without their folder</i></a>), or is being deleted (<a href="#oss-5"><i>Delete site</i></a>).</li><li>All the slots of the preprocessors are taken (<a href="#lp-3"><i>Concurrent CGI processes</i></a>), or there is no room for the body of the request (<a href="#lp-2"><i>Max. body size</i></a>).</li><li>The whole server went past <a href="#fp-3"><i>Global request limit</i></a>.</li></ul></td></tr>
-								<tr><th scope="row"><code>504</code></th><td>A preprocessor took longer than <a href="#tp-2"><i>Response write</i></a>.</td></tr>
+								<tr><th scope="row"><code>500</code></th><td><ul class="list"><li>A preprocessor can't run (<a href="#so-3"><i>Add preprocessor</i></a>), or its worker doesn't start (<a href="#preprocessor-modes"><i>Modes of the preprocessors</i></a>).</li><li>The sites have no users, and their scripts don't run: <a href="#users"><i>Users of the sites</i></a>.</li><li>An expression fails: <a href="#expressions-3"><i>Rules</i></a>.</li><li>The host of a redirection is left empty, or can't be one: <a href="#so-2"><i>Add rewrite</i></a>.</li></ul></td></tr>
+								<tr><th scope="row"><code>502</code></th><td>The backend of a proxy can't be reached, or doesn't answer as it should: <a href="#so-5"><i>Add proxy</i></a>.</td></tr>
+								<tr><th scope="row"><code>503</code></th><td><ul class="list"><li>Something of the site can't be read: <a href="#as-1"><i>Files that can't be read</i></a>.</li><li>The folder of the site has just gone (<a href="#sf"><i>Sites without their folder</i></a>), or is being deleted (<a href="#oss-5"><i>Delete site</i></a>).</li><li>All the slots of the preprocessors are taken (<a href="#lp-3"><i>Concurrent CGI processes</i></a>), or there is no room for the body of the request (<a href="#lp-2"><i>Max. body size</i></a>).</li><li>The whole server went past <a href="#fp-3"><i>Global request limit</i></a>.</li><li>A backend has all the requests that <a href="#lp-4"><i>Concurrent requests to a backend</i></a> allows.</li><li>Turbo is still setting the permissions of the site: <a href="#users"><i>Users of the sites</i></a>.</li></ul></td></tr>
+								<tr><th scope="row"><code>504</code></th><td>A preprocessor took longer than <a href="#tp-2"><i>Response write</i></a>, or a backend was silent for longer than <a href="#tp-5"><i>Silence of a proxy</i></a>.</td></tr>
+								<tr><th scope="row"><code>508</code></th><td>A proxy leads back to Turbo: <a href="#so-5"><i>Add proxy</i></a>.</td></tr>
 							</tbody>
 						</table>
 					</section>
@@ -922,6 +991,7 @@
 								<tr><th scope="row"><code>@/</code></th><td>Its public files: <a href="#as"><i>Add site</i></a>, <a href="#aso"><i>Add subdomain</i></a>.</td></tr>
 								<tr><th scope="row"><code>fullchain.pem</code> <code>privkey.pem</code></th><td>Its certificate: <a href="#oss-2-1"><i>Where to put the SSL certificate files</i></a>.</td></tr>
 								<tr><th scope="row"><code>@.previous-*</code></th><td>What its <code>@</code> had, set aside while an upload replaces it: <a href="#oss-4"><i>Upload files</i></a>.</td></tr>
+								<tr><th scope="row"><code>@/turbo.keep</code></th><td>On Windows, an empty file in an <code>@</code> whose scripts can write all of it: <a href="#users-2"><i>Writable folders</i></a>.</td></tr>
 							</tbody>
 							<tbody>
 								<tr class="ref-group"><th scope="rowgroup" colspan="2">In the sites directory</th></tr>
@@ -937,6 +1007,11 @@
 								<tr><th scope="row"><code>/usr/local/bin/turbo</code></th><td>Turbo itself.</td></tr>
 								<tr><th scope="row"><code>/etc/turbo/credentials</code></th><td>The user and the password of the panel.</td></tr>
 								<tr><th scope="row"><code>/etc/systemd/system/turbo.service</code></th><td>The service, with the other environment variables.</td></tr>
+								<tr><th scope="row"><code>/var/lib/turbo/</code></th><td>The list of the users of the sites, and their home folders: <a href="#users"><i>Users of the sites</i></a>.</td></tr>
+							</tbody>
+							<tbody>
+								<tr class="ref-group"><th scope="rowgroup" colspan="2">On Windows as administrator</th></tr>
+								<tr><th scope="row"><code>C:\ProgramData\Turbo\</code></th><td>The users of the sites, Certbot's folder (<code>certificates</code>) and, with the service, the sites (<code>sites</code>).</td></tr>
 							</tbody>
 						</table>
 					</section>
@@ -948,9 +1023,11 @@
 							<tbody>
 								<tr><th scope="row"><code>TURBO_USER</code></th><td>User of the panel</td><td>The one saved in the configuration, or the default one</td></tr>
 								<tr><th scope="row"><code>TURBO_PASSWORD</code></th><td>Password of the panel</td><td>The one saved in the configuration, or the default one</td></tr>
-								<tr><th scope="row"><code>TURBO_DIR</code></th><td><a href="#cp-3"><i>Sites directory</i></a></td><td>The folder Turbo runs from</td></tr>
+								<tr><th scope="row"><code>TURBO_DIR</code></th><td><a href="#cp-3"><i>Sites directory</i></a></td><td>The folder Turbo runs from (with the Windows service, <code>C:\ProgramData\Turbo\sites</code>)</td></tr>
 								<tr><th scope="row"><code>TURBO_HTTP_ADDR</code></th><td>Address for HTTP</td><td><code>:80</code></td></tr>
 								<tr><th scope="row"><code>TURBO_HTTPS_ADDR</code></th><td>Address for HTTPS</td><td><code>:443</code></td></tr>
+								<tr><th scope="row"><code>TURBO_SCRIPTS_WITHOUT_ISOLATION</code></th><td><code>1</code> runs the scripts also where the sites can't have <a href="#users">users of their own</a></td><td>There, they answer <code>500</code></td></tr>
+								<tr><th scope="row"><code>STATE_DIRECTORY</code></th><td>Folder of Turbo's data: the users of the sites and their home folders. Two Turbos on a machine need one each</td><td><code>/var/lib/turbo</code>, or <code>C:\ProgramData\Turbo</code></td></tr>
 							</tbody>
 						</table>
 						<details class="more">

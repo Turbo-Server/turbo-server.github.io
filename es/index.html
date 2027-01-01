@@ -53,7 +53,7 @@
 		"name": "Turbo",
 		"applicationCategory": "DeveloperApplication",
 		"operatingSystem": "Linux, Windows",
-		"softwareVersion": "2.5.6",
+		"softwareVersion": "2.7.0",
 		"url": "https://turbo.okzgn.com/es/",
 		"inLanguage": "es",
 		"image": "https://turbo.okzgn.com/turbo.icon.png",
@@ -101,7 +101,7 @@
 			<h2>Servidor web de alto rendimiento<b> con interfaz visual para configuración en tiempo real.</b></h2>
 			<p>Sitios, certificados SSL, reescrituras, cabeceras y límites de peticiones, todo desde su navegador.</p>
 			<ul>
-				<li><a href="/es/#Downloads" class="cta"><span>Descargar gratis<sub>Versión: 2.5.6</sub></span></a></li>
+				<li><a href="/es/#Downloads" class="cta"><span>Descargar gratis<sub>Versión: 2.7.0</sub></span></a></li>
 				<li><a href="/es/#Install"><span>Guía de instalación</span></a></li>
 			</ul>
 			<ul class="facts">
@@ -121,7 +121,9 @@
 				<li class="ic-domains"><h4>Dominios y subdominios</h4><p>Uno o más sitios web, con subdominios multinivel y comodines (<i>wildcards</i>).</p></li>
 				<li class="ic-certificate"><h4>Certificados SSL</h4><p>Instale los suyos, o créelos y renuévelos con Certbot.</p></li>
 				<li class="ic-code"><h4>Lenguajes de programación</h4><p>Un preprocesador para cada extensión de archivo: PHP, Lua o cualquier programa CGI.</p></li>
+				<li class="ic-lock"><h4>Un usuario para cada sitio</h4><p>En Linux y Windows, los scripts de cada sitio se ejecutan con un usuario del sistema propio: no pueden leer los demás sitios.</p></li>
 				<li class="ic-rewrites"><h4>Alias, redirecciones y reescrituras</h4><p>En cada sitio y subdominio.</p></li>
+				<li class="ic-rewrites"><h4>Proxies inversos</h4><p>A cualquier ruta de un sitio puede responder otro servidor o un puerto interno, WebSockets incluidos.</p></li>
 				<li class="ic-headers"><h4>Cabeceras y tipos MIME</h4><p>Agregue cabeceras (<i>headers</i>), o cambie el tipo de contenido de una extensión.</p></li>
 				<li class="ic-compress"><h4>Archivos precomprimidos</h4><p>Sirve las copias <i>.br</i> y <i>.gz</i> que se dejan junto a los archivos.</p></li>
 				<li class="ic-limits"><h4>Límites de peticiones</h4><p>Frecuencia, cantidad, tiempo de proceso y tamaño de las peticiones.</p></li>
@@ -146,25 +148,25 @@
 		</article>
 		<article id="Downloads">
 			<h3>Descargas</h3>
-			<blockquote>La última versión es <b>v2.5.6</b>, la que describe esta página. Es la primera con ejecutables desde v2.5.3, y tiene las correcciones de seguridad de Go de v2.5.4: si la suya es anterior, <a href="/es/#Upgrade">actualice</a> cuanto antes. El <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.es.md">registro de cambios</a> dice qué ha cambiado.</blockquote>
+			<blockquote>La última versión es <b>v2.7.0</b>, la que describe esta página. Da a cada sitio un usuario propio para sus scripts, y añade proxies inversos. Antes de <a href="/es/#Upgrade">actualizar</a>, lea qué cambia: Turbo arranca ahora como <i>root</i> o como administrador. Si la suya es anterior a v2.5.4, le faltan correcciones de seguridad de Go: actualice cuanto antes. El <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.es.md">registro de cambios</a> dice qué ha cambiado.</blockquote>
 			<ul class="dl">
 				<li>
 					<div class="dl-os"><b>Linux</b><span>64 <i>bits</i>: x64, x86-64, AMD64</span></div>
-					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-linux-amd64">turbo-v2.5.6-linux-amd64</a>
-					<span class="dl-size">8,89 MB</span>
-					<div class="dl-sum"><span>SHA256</span><code>835dbd35d7a94383e0fa9b8d3bcf94cb27409d9d2a658b39f902e2d92a6ac59b</code></div>
+					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.7.0/turbo-v2.7.0-linux-amd64">turbo-v2.7.0-linux-amd64</a>
+					<span class="dl-size">9,82 MB</span>
+					<div class="dl-sum"><span>SHA256</span><code>eb3712820ebeb51d87d556cc399a94934b720969f0aa85906c62a2242c324fae</code></div>
 				</li>
 				<li>
 					<div class="dl-os"><b>Linux</b><span>64 <i>bits</i>: ARM64, AArch64</span></div>
-					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-linux-arm64">turbo-v2.5.6-linux-arm64</a>
-					<span class="dl-size">8,25 MB</span>
-					<div class="dl-sum"><span>SHA256</span><code>754a4b6d3f837797d1e68e0a10d36cff2b2a93b3a32fd1cc8919468afc2fecff</code></div>
+					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.7.0/turbo-v2.7.0-linux-arm64">turbo-v2.7.0-linux-arm64</a>
+					<span class="dl-size">9,06 MB</span>
+					<div class="dl-sum"><span>SHA256</span><code>b3ef709e2c7890683c340d877a2f8a2b08a5a9b4317c5e756d8e283f2d5c361a</code></div>
 				</li>
 				<li>
 					<div class="dl-os"><b>Windows</b><span>64 <i>bits</i>: x64, x86-64, AMD64</span></div>
-					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-windows-x64.exe">turbo-v2.5.6-windows-x64.exe</a>
-					<span class="dl-size">9,16 MB</span>
-					<div class="dl-sum"><span>SHA256</span><code>368e1edf67a16166530ad07a61a497ae0d977c88f05f649bf7302c193e063b5f</code></div>
+					<a class="dl-file" href="https://github.com/okzgn/turbo-go/releases/download/v2.7.0/turbo-v2.7.0-windows-x64.exe">turbo-v2.7.0-windows-x64.exe</a>
+					<span class="dl-size">10,25 MB</span>
+					<div class="dl-sum"><span>SHA256</span><code>69f8175c3e0046cf0b9f25c773ea9a28d042f0a0bd1cfcb8c05ba5fe5f4d4afe</code></div>
 				</li>
 			</ul>
 			<p class="hint">La versión gratuita se distribuye bajo la licencia <a href="/es/#License">GNU Affero General Public License (AGPL v3)</a>. Al descargarla, acepta sus términos.</p>
@@ -182,10 +184,10 @@
 					<p>Ejecútelo desde una carpeta propia, sin instalar nada ni usar <i>sudo</i>:</p>
 					<pre class="sh">mkdir turbo-test
 cd turbo-test
-wget -O turbo https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-linux<b>-amd64</b>
+wget -O turbo https://github.com/okzgn/turbo-go/releases/download/v2.7.0/turbo-v2.7.0-linux<b>-amd64</b>
 chmod +x turbo
 TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 ./turbo</pre>
-					<p>En ARM64, use <code>-arm64</code>. Después abra <code>http://localhost:8080/admin:</code> en el mismo equipo y continúe en <a href="/es/#Get-started-on-interface">iniciar sesión</a>.</p>
+					<p>En ARM64, use <code>-arm64</code>. Después abra <code>http://localhost:8080/admin:</code> en el mismo equipo y continúe en <a href="/es/#Get-started-on-interface">iniciar sesión</a>. Sin <i>sudo</i> los sitios no tienen usuarios propios, así que sus scripts no se ejecutan: para probarlos, escriba <code>TURBO_SCRIPTS_WITHOUT_ISOLATION=1</code> delante de <code>./turbo</code>.</p>
 				</div>
 				<h4 id="Install-requirements" class="part">Requisitos</h4>
 				<ul class="list">
@@ -220,9 +222,9 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 ./turbo</pre>
 						<h4>Descargar el ejecutable</h4>
 						<p>En una carpeta temporal. En ARM64, use <code>-arm64</code> aquí y en el paso siguiente.</p>
 						<pre class="sh">cd $(mktemp -d)
-wget https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-linux<b>-amd64</b></pre>
+wget https://github.com/okzgn/turbo-go/releases/download/v2.7.0/turbo-v2.7.0-linux<b>-amd64</b></pre>
 						<p>Compruébelo con las sumas de la versión:</p>
-						<pre class="sh">wget https://github.com/okzgn/turbo-go/releases/download/v2.5.6/SHA256SUMS
+						<pre class="sh">wget https://github.com/okzgn/turbo-go/releases/download/v2.7.0/SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS</pre>
 						<details class="more">
 							<summary><b>Detalles</b><small>Qué se comprueba · Firma</small></summary>
@@ -232,19 +234,15 @@ sha256sum -c --ignore-missing SHA256SUMS</pre>
 					</li>
 					<li id="Install-binary">
 						<h4>Instalarlo</h4>
-						<pre class="sh">sudo install -o root -g root -m 0755 turbo-v2.5.6-linux<b>-amd64</b> /usr/local/bin/turbo</pre>
-						<p>Queda como propiedad de <i>root</i> y fuera del directorio de sitios, donde los preprocesadores pueden escribir, así que no pueden sustituirlo.</p>
+						<pre class="sh">sudo install -o root -g root -m 0755 turbo-v2.7.0-linux<b>-amd64</b> /usr/local/bin/turbo</pre>
+						<p>Queda como propiedad de <i>root</i> y fuera del directorio de sitios, así que los scripts de los sitios no pueden sustituirlo.</p>
 						<p class="hint"><b>Para pruebas</b>, pase de aquí a <a href="/es/#Get-started">Primeros pasos</a>.</p>
 					</li>
 					<li id="Install-service">
 						<h4>Configurarlo como servicio</h4>
-						<p>El servicio ejecuta Turbo con un usuario sin privilegios (<i>turbo</i>), que también ejecuta los preprocesadores y Certbot.</p>
-						<h5 id="Install-user">Crear el usuario y sus carpetas</h5>
-						<pre class="sh">sudo useradd --system --home-dir /home/server --shell /usr/sbin/nologin turbo
-sudo mkdir -p /home/server
-sudo chown -R turbo:turbo /home/server
-sudo chmod 0750 /home/server
-sudo install -d -o root -g root -m 0755 /home/server/turbo.dev</pre>
+						<p>El servicio arranca Turbo como <i>root</i>, y Turbo se convierte en dos procesos: uno pequeño conserva los privilegios para abrir los puertos y para ejecutar los scripts de cada sitio con <a href="/es/docs/#users">un usuario propio</a>, y el otro responde las peticiones sin ellos.</p>
+						<h5 id="Install-user">Usuarios y permisos</h5>
+						<p>No hay que crear nada: al arrancar, Turbo crea el usuario <i>turbo</i>, que responde las peticiones, y uno para cada sitio, y pone los permisos de las carpetas. Si después copia archivos allí a mano, devuélvaselos con <code>sudo chown -R turbo:turbo /home/server</code>.</p>
 						<h5 id="Install-credentials">Definir los datos de acceso del panel</h5>
 						<pre class="sh">sudo install -d -o root -g root -m 0755 /etc/turbo
 sudo install -o root -g root -m 0600 /dev/null /etc/turbo/credentials
@@ -257,7 +255,7 @@ TURBO_PASSWORD=<b>contraseña</b></pre>
 							<p><b class="label">Datos por defecto</b>Con este archivo, el panel nunca responde con las credenciales por defecto (<i>Turbo</i>/<i>Admin</i>), tampoco antes del primer acceso; sin él, la contraseña por defecto solo inicia sesión desde el propio equipo (por ejemplo, con un túnel SSH).</p>
 							<p><b class="label">Cambiarlos</b>Esas variables mandan sobre <i>turbo.config</i> en cada arranque: para cambiarlas, edite el archivo y reinicie el servicio: mientras estén definidas, el panel no puede cambiar la contraseña ni el usuario (responde con un error).</p>
 							<p><b class="label">Gestionarlos desde el panel</b>Para gestionarlas desde el panel, quítelas del archivo y reinicie el servicio: valen entonces el usuario y la contraseña guardados en <i>turbo.config</i> (cada <i>Guardar configuración</i> guarda los que están en uso, así que son los que tenían las variables en el último guardado); si la configuración nunca se guardó, los de por defecto, que solo inician sesión desde el propio equipo.</p>
-							<p><b class="label">La carpeta <code>turbo.dev</code></b>La carpeta <code>turbo.dev</code> (de <i>root</i>) tiene que existir: el servicio no arranca sin ella, y así ningún preprocesador puede crearla para cambiar el panel (uno que reescriba <code>turbo.config</code>, que el servicio puede escribir, aún podría llevar el directorio de sitios a otra carpeta con una <i>turbo.dev</i> propia: vea <i>Modelo de confianza</i> más abajo).</p>
+							<p><b class="label">La carpeta <code>turbo.dev</code></b>El servicio no la necesita. Para <a href="/es/docs/#customize">personalizar el panel</a>, créela con <i>sudo</i>: los scripts de los sitios no pueden escribir en ella.</p>
 						</details>
 						<h5 id="Install-unit">Crear el archivo del servicio</h5>
 						<pre class="sh">sudo nano /etc/systemd/system/turbo.service</pre>
@@ -269,19 +267,18 @@ Wants=network-online.target
 
 [Service]
 Type=simple
-User=turbo
-Group=turbo
 WorkingDirectory=/home/server/
 ExecStart=/usr/local/bin/turbo
 EnvironmentFile=-/etc/turbo/credentials
-AmbientCapabilities=CAP_NET_BIND_SERVICE
-CapabilityBoundingSet=CAP_NET_BIND_SERVICE
+CapabilityBoundingSet=CAP_CHOWN CAP_DAC_OVERRIDE CAP_KILL CAP_NET_BIND_SERVICE CAP_SETGID CAP_SETUID
 NoNewPrivileges=true
 ProtectSystem=strict
-ReadWritePaths=/home/server/
-ReadOnlyPaths=/home/server/turbo.dev
+ReadWritePaths=/home/server/ /etc
+ReadOnlyPaths=-/etc/turbo
+StateDirectory=turbo
+StateDirectoryMode=0711
 PrivateTmp=true
-UMask=0027
+UMask=0022
 ProtectHome=tmpfs
 BindPaths=/home/server
 PrivateDevices=true
@@ -302,6 +299,7 @@ SystemCallFilter=@system-service
 SystemCallFilter=capget capset prctl
 SystemCallErrorNumber=EPERM
 KillMode=mixed
+OOMPolicy=continue
 Restart=on-failure
 RestartSec=5
 
@@ -309,15 +307,15 @@ RestartSec=5
 WantedBy=multi-user.target</pre>
 						<details class="more">
 							<summary><b>Detalles</b><small>Permisos · Endurecimiento · Certbot · PHP · Modelo de confianza · Detrás de un proxy · Al parar · Otro directorio · Al actualizar</small></summary>
-							<p><b class="label">Permisos</b>CAP_NET_BIND_SERVICE permite abrir los puertos 80 y 443 sin ser <i>root</i>, y Turbo la quita de lo que ejecuta (preprocesadores y Certbot no la heredan). Con <i>ProtectSystem=strict</i>, Turbo solo puede escribir en <i>ReadWritePaths</i>; la personalización de la interfaz (<code>turbo.dev</code>) es de solo lectura para el servicio, y <i>PrivateTmp</i> le da un <i>/tmp</i> propio (las subidas de archivos de PHP funcionan).</p>
-							<p><b class="label">Endurecimiento</b>El resto de líneas limita lo que puede hacer en el equipo un preprocesador comprometido: no ve más carpeta personal que <i>/home/server</i> (<i>ProtectHome</i> con <i>BindPaths</i>) ni más dispositivos que los virtuales, no puede crear <i>namespaces</i>, cargar módulos, cambiar la hora, el nombre del equipo o los ajustes del núcleo, usar archivos <i>set-user-ID</i> ni más <i>sockets</i> que Unix, IPv4, IPv6 y <i>netlink</i>, ni hacer llamadas al sistema fuera de las de un servicio (<i>@system-service</i>, más <i>capget</i>, <i>capset</i> y <i>prctl</i>, que Turbo usa para quitar las capacidades de lo que ejecuta). Los archivos se crean sin permisos para otros usuarios (<i>UMask=0027</i>). Si una extensión de PHP necesita algo más (una llamada al sistema, una familia de direcciones), añádalo con un <i>drop-in</i> (<code>systemctl edit turbo</code>) en lugar de borrar la línea entera.</p>
-							<p><b class="label">Certbot</b>Certbot trabaja en <code>turbo.certificates</code>, dentro del directorio de sitios. Con <i>NoNewPrivileges</i>, el Certbot de <i>snap</i> no funciona: instálelo con <i>apt</i> o con <i>pip</i>, también sus complementos DNS (<i>python3-certbot-dns-*</i>). Si usa una configuración de Certbot que escriba en otro directorio (como <i>/etc/letsencrypt</i>), añádalo a <i>ReadWritePaths</i>.</p>
-							<p><b class="label">PHP</b>Guarde las sesiones dentro del directorio de sitios (<i>session.save_path</i> en <i>php.ini</i>), o añada su carpeta a <i>ReadWritePaths</i>.</p>
-							<p><b class="label">Modelo de confianza</b>Los preprocesadores (PHP, etc.) y Certbot se ejecutan como el usuario <i>turbo</i>, así que un preprocesador puede modificar los sitios, <code>turbo.config</code> y los certificados (no el ejecutable, que es de <i>root</i>, ni <code>turbo.dev</code>, aunque reescribiendo <code>turbo.config</code> podría llevar el directorio de sitios a otra carpeta con una <i>turbo.dev</i> propia), y leer el entorno de Turbo, con las credenciales de <i>/etc/turbo/credentials</i> (Certbot y sus <i>hooks</i> lo reciben sin las variables <i>TURBO_*</i>). Si un sitio no es de confianza, dele otro servidor, o un usuario propio detrás de un proxy.</p>
-							<p><b class="label">Detrás de un proxy</b>Detrás de un proxy, Turbo puede escuchar en otras direcciones añadiendo, en la sección <i>[Service]</i>, líneas como <code>Environment=TURBO_HTTP_ADDR=127.0.0.1:8080</code> y <code>Environment=TURBO_HTTPS_ADDR=127.0.0.1:8443</code>. Solo si las dos usan puertos por encima de 1023 deja de necesitar <i>CAP_NET_BIND_SERVICE</i> (sin <i>TURBO_HTTPS_ADDR</i>, HTTPS sigue en <code>:443</code>). Un proxy en el mismo equipo debe enviar <i>X-Forwarded-For</i>, <i>Forwarded</i> o <i>X-Real-IP</i>: si no, Turbo toma a sus clientes por el propio equipo (vea <a href="/es/docs/#proxy">la documentación</a>).</p>
+							<p><b class="label">Permisos</b><i>CapabilityBoundingSet</i> deja al proceso que sigue como <i>root</i> solo lo que necesita: abrir los puertos 80 y 443, dar los archivos de un sitio a su usuario y llegar a ellos, cambiar a ese usuario y terminar lo que este ejecuta. El proceso que responde las peticiones, y los scripts, no tienen nada de eso. Con <i>ProtectSystem=strict</i>, Turbo solo puede escribir en <i>ReadWritePaths</i> (los sitios, y <i>/etc</i>, donde están las cuentas del sistema) y en <i>/var/lib/turbo</i> (<i>StateDirectory</i>); <i>PrivateTmp</i> le da un <i>/tmp</i> propio (las subidas de archivos de PHP funcionan).</p>
+							<p><b class="label">Endurecimiento</b>El resto de líneas limita lo que puede hacer en el equipo un script comprometido: no ve más carpeta personal que <i>/home/server</i> (<i>ProtectHome</i> con <i>BindPaths</i>) ni más dispositivos que los virtuales, no puede crear <i>namespaces</i>, cargar módulos, cambiar la hora, el nombre del equipo o los ajustes del núcleo, usar archivos <i>set-user-ID</i> ni más <i>sockets</i> que Unix, IPv4, IPv6 y <i>netlink</i>, ni hacer llamadas al sistema fuera de las de un servicio (<i>@system-service</i>, más <i>capget</i>, <i>capset</i> y <i>prctl</i>, que Turbo usa para quitar las capacidades de lo que ejecuta). Con <i>OOMPolicy=continue</i>, un script que el sistema termina por falta de memoria es solo ese script. Si una extensión de PHP necesita algo más (una llamada al sistema, una familia de direcciones), añádalo con un <i>drop-in</i> (<code>systemctl edit turbo</code>) en lugar de borrar la línea entera.</p>
+							<p><b class="label">Certbot</b>Certbot trabaja en <code>turbo.certificates</code>, dentro del directorio de sitios, con la cuenta del proceso que responde las peticiones. Con <i>NoNewPrivileges</i>, el Certbot de <i>snap</i> no funciona: instálelo con <i>apt</i> o con <i>pip</i>, también sus complementos DNS (<i>python3-certbot-dns-*</i>). Si usa una configuración de Certbot que escriba en otro directorio (como <i>/etc/letsencrypt</i>), añádalo a <i>ReadWritePaths</i>.</p>
+							<p><b class="label">PHP</b>En <i>php.ini</i>, <code>session.save_path = "${TMPDIR}"</code> da a cada sitio una carpeta propia para sus sesiones. El programa de un preprocesador tiene que estar en una carpeta por la que pueda pasar cualquier usuario, y no en <i>/home</i>, que la unidad oculta.</p>
+							<p><b class="label">Modelo de confianza</b>Los scripts de cada sitio se ejecutan con una cuenta propia (<i>tb-…</i>), que lee su sitio y ningún otro, y escribe solo en su carpeta temporal y en sus <a href="/es/docs/#users-2"><i>Carpetas con escritura</i></a>: ninguno puede cambiar <code>turbo.config</code>, leer las credenciales ni ganar privilegios. El proceso que responde las peticiones, y Certbot, se ejecutan como el dueño de <i>/home/server</i> (el usuario <i>turbo</i>). Con <i>User=</i> en la unidad, los sitios no tienen usuarios y sus scripts no se ejecutan.</p>
+							<p><b class="label">Detrás de un proxy</b>Detrás de un proxy, Turbo puede escuchar en otras direcciones añadiendo, en la sección <i>[Service]</i>, líneas como <code>Environment=TURBO_HTTP_ADDR=127.0.0.1:8080</code> y <code>Environment=TURBO_HTTPS_ADDR=127.0.0.1:8443</code>. Solo si las dos usan puertos por encima de 1023 se puede quitar <i>CAP_NET_BIND_SERVICE</i> (sin <i>TURBO_HTTPS_ADDR</i>, HTTPS sigue en <code>:443</code>). Un proxy en el mismo equipo debe enviar <i>X-Forwarded-For</i>, <i>Forwarded</i> o <i>X-Real-IP</i>: si no, Turbo toma a sus clientes por el propio equipo (vea <a href="/es/docs/#proxy">la documentación</a>).</p>
 							<p><b class="label">Al parar el servicio</b>Al parar el servicio (<i>KillMode=mixed</i>), systemd envía la señal solo a Turbo, que deja terminar hasta 10 s las peticiones en curso, también las de los preprocesadores (una segunda señal de parada termina esa espera).</p>
-							<p><b class="label">Otro directorio de sitios</b>Si cambia el directorio de sitios a una carpeta fuera de <i>/home/server</i>, cambie también <i>WorkingDirectory</i>, <i>BindPaths</i>, <i>ReadWritePaths</i> y <i>ReadOnlyPaths</i> (la carpeta <code>turbo.dev</code> de ese directorio, de <i>root</i>).</p>
-							<p><b class="label">Al actualizar una instalación anterior</b>Si actualiza una instalación anterior, instale el ejecutable como en el paso 6, cree <code>turbo.dev</code> y <i>/etc/turbo/credentials</i> como arriba si no los tiene, ponga <i>/home/server</i> en <code>0750</code>, sustituya el contenido de <code>turbo.service</code> por este y ejecute <code>sudo systemctl daemon-reload</code> y <code>sudo systemctl restart turbo</code>; después compruebe que sus preprocesadores siguen funcionando y, si el ejecutable anterior estaba en el directorio de sitios, bórrelo de allí.</p>
+							<p><b class="label">Otro directorio de sitios</b>Si cambia el directorio de sitios a una carpeta fuera de <i>/home/server</i>, cambie también <i>WorkingDirectory</i>, <i>BindPaths</i> y el primero de <i>ReadWritePaths</i>.</p>
+							<p><b class="label">Al actualizar una instalación anterior</b>Desde v2.5.6 o anterior, copie la carpeta de sitios, instale el ejecutable como en el paso 6, sustituya todo el contenido de <code>turbo.service</code> por este y ejecute <code>sudo systemctl daemon-reload</code> y <code>sudo systemctl restart turbo</code>: la unidad anterior no arranca Turbo como <i>root</i>. Después compruebe sus scripts (vea <a href="/es/#Upgrade">Actualizar desde una versión anterior</a>) y, si el ejecutable anterior estaba en el directorio de sitios, bórrelo de allí.</p>
 						</details>
 						<h5 id="Install-enable">Habilitarlo</h5>
 						<pre class="sh">sudo systemctl daemon-reload
@@ -332,7 +330,7 @@ sudo systemctl enable turbo</pre>
 								<tr><th scope="row"><code>sudo systemctl stop turbo</code></th><td>Detiene momentáneamente el servicio.</td></tr>
 								<tr><th scope="row"><code>sudo systemctl disable --now turbo</code></th><td>Lo detiene completamente e impide que se inicie con el sistema.</td></tr>
 								<tr><th scope="row"><code>journalctl -u turbo -f</code></th><td>Muestra los mensajes de Turbo (con nivel y hora) en el registro del sistema (<i>journal</i>); <code>-f</code> los sigue en tiempo real.</td></tr>
-								<tr><th scope="row"><code>journalctl -u turbo | grep msg=Starting</code></th><td>La primera línea de cada arranque (<i>msg=Starting</i>) dice la versión de Turbo, el commit del que se compiló y la versión de Go, por ejemplo <i>version=v2.5.6 commit=… go=go1.27.5</i>: compárela con las versiones afectadas de un aviso de seguridad. Un ejecutable compilado desde el código fuente dice <i>version=development</i>: lo que lo identifica es su commit.</td></tr>
+								<tr><th scope="row"><code>journalctl -u turbo | grep msg=Starting</code></th><td>La primera línea de cada arranque (<i>msg=Starting</i>) dice la versión de Turbo, el commit del que se compiló y la versión de Go, por ejemplo <i>version=v2.7.0 commit=… go=go1.27.5</i>: compárela con las versiones afectadas de un aviso de seguridad. Un ejecutable compilado desde el código fuente dice <i>version=development</i>: lo que lo identifica es su commit.</td></tr>
 							</tbody>
 						</table>
 					</li>
@@ -344,20 +342,22 @@ sudo systemctl enable turbo</pre>
 				<ul class="list">
 					<li>Sistema operativo Windows 10 / Server 2016 o superior.</li>
 					<li>Equipo o servidor con arquitectura de 64 <i>bits</i> (x64, AMD64).</li>
-					<li>Privilegios de Administrador, solo para crear la regla del <i>firewall</i> de Windows. Ejecutar Turbo y abrir los puertos 80 y 443 no los requiere (Windows no tiene puertos privilegiados), siempre que ningún otro programa, como IIS, los use.</li>
+					<li>Privilegios de Administrador: para que los sitios tengan usuarios propios, que sus scripts necesitan, y para crear la regla del <i>firewall</i> de Windows. Abrir los puertos 80 y 443 no los requiere (Windows no tiene puertos privilegiados), siempre que ningún otro programa, como IIS, los use.</li>
 					<li>PowerShell instalado y actualizado, para ejecutar los siguientes comandos (ejemplos).</li>
 				</ul>
 				<h4 class="part">Pasos</h4>
 				<ol class="steps">
 					<li id="Install-windows-folder">
 						<h4>Crear una carpeta para el servidor</h4>
-						<pre class="sh">mkdir C:\server\</pre>
+						<p>En una PowerShell abierta como Administrador, que el paso siguiente también necesita:</p>
+						<pre class="sh">mkdir C:\server\
+mkdir "C:\Program Files\Turbo"</pre>
 					</li>
 					<li id="Install-windows-download">
 						<h4>Descargar el ejecutable</h4>
-						<pre class="sh">Invoke-WebRequest https://github.com/okzgn/turbo-go/releases/download/v2.5.6/turbo-v2.5.6-windows-x64.exe -OutFile C:\server\turbo.exe</pre>
+						<pre class="sh">Invoke-WebRequest https://github.com/okzgn/turbo-go/releases/download/v2.7.0/turbo-v2.7.0-windows-x64.exe -OutFile "C:\Program Files\Turbo\turbo.exe"</pre>
 						<p>Compare su suma con la de <a href="/es/#Downloads">Descargas</a>:</p>
-						<pre class="sh">Get-FileHash C:\server\turbo.exe</pre>
+						<pre class="sh">Get-FileHash "C:\Program Files\Turbo\turbo.exe"</pre>
 					</li>
 					<li id="Install-windows-ports">
 						<h4>Abrir los puertos 80 y 443</h4>
@@ -368,23 +368,43 @@ sudo systemctl enable turbo</pre>
 					</li>
 					<li id="Install-windows-run">
 						<h4>Ejecutarlo</h4>
-						<p>No requiere Administrador. Escucha en los puertos 80 y 443.</p>
+						<p>En una PowerShell abierta como Administrador, desde la carpeta de los sitios. Escucha en los puertos 80 y 443.</p>
 						<pre class="sh">cd C:\server\
-.\turbo.exe</pre>
+&amp; "C:\Program Files\Turbo\turbo.exe"</pre>
 						<p>Si cierra la ventana de la terminal, el servidor se detiene. Con ella abierta, continúe en <a href="/es/#Get-started-on-interface">abrir el panel</a>.</p>
 						<details class="more">
-							<summary><b>Detalles</b><small>Mantenerlo en segundo plano · Permisos de los archivos</small></summary>
-							<p><b class="label">Mantenerlo en segundo plano</b>Para mantenerlo activo en segundo plano de forma permanente, puede configurar <i>turbo.exe</i> como un servicio de Windows utilizando herramientas gratuitas como <b>WinSW</b> (recomendado), <b>NSSM</b> o mediante el <b>Programador de tareas</b>.</p>
-							<p><b class="label">Permisos de los archivos</b>En Windows, los permisos <i>0600</i> con que Turbo escribe <code>turbo.config</code>, sus copias y las claves de los certificados no tienen efecto: los archivos toman los permisos (ACL) de su carpeta, así que restrinja quién puede leer el directorio de sitios.</p>
+							<summary><b>Detalles</b><small>Mantenerlo como servicio · Sin ser Administrador · Permisos de los archivos</small></summary>
+							<p><b class="label">Mantenerlo como servicio</b>Turbo es por sí solo un servicio de Windows, sin otros programas. En una PowerShell abierta como Administrador:</p>
+							<pre class="sh">New-Service -Name Turbo -BinaryPathName '"C:\Program Files\Turbo\turbo.exe"' -StartupType Automatic
+Start-Service Turbo</pre>
+							<p>Como servicio, los sitios están en <code>C:\ProgramData\Turbo\sites</code>, salvo que <code>TURBO_DIR</code> o un <code>turbo.config</code> junto al programa indiquen otra carpeta; sus mensajes están en el Visor de eventos (Aplicación, origen <i>OKZGN Turbo</i>), y Windows lo vuelve a arrancar si falla. Para quitarlo: <code>Stop-Service Turbo</code> y <code>sc.exe delete Turbo</code>.</p>
+							<p><b class="label">Sin ser Administrador</b>Turbo sirve los sitios, pero no ejecuta sus scripts salvo que <code>TURBO_SCRIPTS_WITHOUT_ISOLATION</code> valga <code>1</code> (en PowerShell, <code>$env:TURBO_SCRIPTS_WITHOUT_ISOLATION = 1</code>, antes de arrancarlo).</p>
+							<p><b class="label">Permisos de los archivos</b>En Windows sin ser Administrador, los permisos <i>0600</i> con que Turbo escribe <code>turbo.config</code>, sus copias y las claves de los certificados no tienen efecto: los archivos toman los permisos (ACL) de su carpeta, así que restrinja quién puede leer el directorio de sitios.</p>
 						</details>
 					</li>
 				</ol>
 			</div>
 			<details id="Upgrade" class="accordion">
 				<summary><span>Actualizar desde una versión anterior</span></summary>
-				<p>La última versión es v2.5.6, la que describe esta página. La anterior con ejecutables es v2.5.3: v2.5.6 tiene además los cambios de v2.5.4 y v2.5.5, con correcciones de seguridad de Go que v2.5.3 no tiene. Actualice cuanto antes.</p>
-				<p>Haga una copia de la carpeta de sitios, <code>turbo.config</code> incluido, y lea en el <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.es.md">registro de cambios</a> la sección <i>Al actualizar</i> de cada versión posterior a la suya, de la más antigua a la más nueva: lo configurado sigue haciendo lo mismo, salvo lo que dicen, cuyos cambios principales están abajo. Después pare Turbo, sustituya el ejecutable, arránquelo y lea su registro. <code>dx-lua</code>, si lo usa, se compila y se sustituye aparte.</p>
+				<p>La última versión es v2.7.0, la que describe esta página. No hubo v2.6: lo que iba a llevar está aquí. Si la suya es anterior a v2.5.4, le faltan correcciones de seguridad de Go: actualice cuanto antes.</p>
+				<p>Haga una copia de la carpeta de sitios, <code>turbo.config</code> incluido, y lea en el <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.es.md">registro de cambios</a> la sección <i>Al actualizar</i> de cada versión posterior a la suya, de la más antigua a la más nueva: lo configurado sigue haciendo lo mismo, salvo lo que dicen, cuyos cambios principales están abajo. Después pare Turbo, sustituya el ejecutable (en Linux con la unidad de referencia, también la unidad), arránquelo y lea su registro. <code>dx-lua</code>, si lo usa, se compila y se sustituye aparte.</p>
 				<h5 id="Upgrade-changes">Cambios principales de cada versión</h5>
+				<details class="more">
+					<summary><b>v2.7.0</b></summary>
+					<ul class="list">
+						<li>En Linux y Windows, los scripts de cada sitio se ejecutan con un <a href="/es/docs/#users">usuario propio</a>, así que Turbo tiene que arrancar como <i>root</i> o como administrador. Si no, <b>los scripts no se ejecutan</b> salvo con <code>TURBO_SCRIPTS_WITHOUT_ISOLATION=1</code>.</li>
+						<li>En Linux con la unidad de referencia, sustituya el ejecutable <b>y la unidad</b> (<a href="/es/#Install-unit">esta</a>). Con la anterior, o con un <i>User=</i> suyo, los sitios se sirven, pero sus scripts responden <code>500</code>.</li>
+						<li>En Windows, arránquelo desde una consola abierta con "Ejecutar como administrador", o <a href="/es/#Install-windows-run">como servicio</a>, sin WinSW ni NSSM. Tenga el programa donde solo los administradores puedan cambiarlo.</li>
+						<li>En macOS los sitios no tienen usuarios: arranque Turbo sin <i>sudo</i>, con esa variable si tiene scripts. Como root ya no ejecuta ninguno.</li>
+						<li>En Linux los permisos cambian en el primer arranque: la carpeta de sitios y la de cada sitio pasan a <code>0711</code>, y cada <code>@</code>, a <code>0750</code> con el grupo del usuario de su sitio. Quien edite los sitios por estar en el grupo <i>turbo</i> copie los archivos como root y devuélvalos con <code>sudo chown -R turbo:turbo /home/server</code>.</li>
+						<li>Los sitios que ya tenían preprocesadores siguen escribiendo en toda su <code>@</code>; uno nuevo, solo en sus <a href="/es/docs/#users-2"><i>Carpetas con escritura</i></a>. Elija las de cada sitio antiguo: eso impide que un script cambie las demás.</li>
+						<li>PHP: en <i>php.ini</i>, <code>session.save_path = "${TMPDIR}"</code> (<code>"${TEMP}"</code> en Windows); las sesiones abiertas se pierden. Los programas de los scripts tienen que estar en carpetas por las que pueda pasar cualquier usuario.</li>
+						<li>Lo que contaba con el usuario de Turbo deja de funcionar: carpetas de fuera de los sitios en las que escribía un script, tareas de cron, o una base de datos que deja entrar sin contraseña a un usuario del sistema. Un archivo que un script crea con <code>0600</code> responde <code>503</code>.</li>
+						<li>Los proxies inversos son nuevos (<a href="/es/docs/#so-5"><i>Agregar proxy</i></a>). Agregar o borrar una reescritura en el <i>endpoint</i> de uno pide la contraseña actual.</li>
+						<li>En Windows como administrador, la carpeta de Certbot es <code>C:\ProgramData\Turbo\certificates</code>, con una cuenta nueva de Let's Encrypt, y no se ejecuta mientras usuarios que no son administradores puedan cambiar <code>C:\Certbot</code>.</li>
+						<li>Para volver a v2.5.6, guarde una copia de <code>turbo.config</code> y siga el <a target="_blank" rel="noopener" href="https://github.com/okzgn/turbo-go/blob/main/CHANGELOG.es.md#v270">registro de cambios</a>: v2.5.6 descarta los proxies y las carpetas con escritura al guardar.</li>
+					</ul>
+				</details>
 				<details class="more">
 					<summary><b>v2.5.6</b></summary>
 					<ul class="list">
@@ -498,15 +518,17 @@ sudo systemctl enable turbo</pre>
 						<p>Complete la instalación, como mínimo, <a href="/es/#Install-binary">hasta el paso 6</a>.</p>
 						<pre class="sh">cd /home/server/
 sudo /usr/local/bin/turbo</pre>
-						<p>O sin <i>sudo</i>, en puertos por encima de 1023:</p>
-						<pre class="sh">cd /home/server/
+						<p>O sin <i>sudo</i>, en una carpeta suya y en puertos por encima de 1023. Así los sitios no tienen usuarios propios: para ejecutar sus scripts, escriba <code>TURBO_SCRIPTS_WITHOUT_ISOLATION=1</code> delante de <code>TURBO_HTTP_ADDR</code>.</p>
+						<pre class="sh">mkdir -p ~/server
+cd ~/server
 TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 /usr/local/bin/turbo</pre>
 						<p class="hint">Si Turbo no puede abrir el puerto 80 (o la dirección indicada en <code>TURBO_HTTP_ADDR</code>), termina con un error.</p>
 					</div>
 					<div class="os-panel" data-os="windows">
 						<h4 class="os-title">Windows</h4>
+						<p>En una PowerShell abierta como Administrador, para que se ejecuten los scripts de los sitios.</p>
 						<pre class="sh">cd C:\server\
-.\turbo.exe</pre>
+&amp; "C:\Program Files\Turbo\turbo.exe"</pre>
 					</div>
 				</li>
 				<li id="Get-started-on-interface">
@@ -541,6 +563,7 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 /usr/local/bin/turbo</pre>
 					<p>En <a href="/es/docs/#as"><i>Agregar sitio</i></a> <span lang="en">(Add site)</span>, escriba <code>localhost</code> para probarlo en este equipo, o su dominio, que tiene que apuntar a la IP del servidor. Turbo crea su carpeta, con una subcarpeta <code>@</code> para los archivos públicos. Ponga ahí su <code>index.html</code>, o envíelo con <a href="/es/docs/#oss-4"><i>Subir archivos</i></a> <span lang="en">(Upload files)</span>:</p>
 					<div class="os-panel" data-os="linux">
 						<pre class="file">/home/server/localhost/@/index.html</pre>
+						<p class="hint">Si ejecuta Turbo sin <i>sudo</i>, el sitio está en la carpeta desde la que lo arrancó, y su página, en <code>http://localhost:8080/</code>.</p>
 					</div>
 					<div class="os-panel" data-os="windows">
 						<pre class="file">C:\server\localhost\@\index.html</pre>
@@ -554,6 +577,8 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 /usr/local/bin/turbo</pre>
 						<li>Obtenga un certificado para él: <a href="/es/docs/#cp-5"><i>Certificado del panel</i></a> <span lang="en">(Panel certificate)</span>.</li>
 						<li>Obtenga uno para cada sitio, y rediríjalo a HTTPS: <a href="/es/docs/#oss-1"><i>Crear SSL</i></a> <span lang="en">(Create SSL)</span> y <a href="/es/docs/#oss-2"><i>Redirección a HTTPS</i></a> <span lang="en">(R. HTTPS)</span>.</li>
 						<li>¿Hay un proxy delante de Turbo? Vea qué cambia: <a href="/es/docs/#proxy"><i>Detrás de un proxy</i></a>.</li>
+						<li>¿Sus sitios tienen scripts? Elija sus <a href="/es/docs/#users-2"><i>Carpetas con escritura</i></a> <span lang="en">(Writable folders)</span>.</li>
+						<li>¿Usa <a href="/es/docs/#so-5"><i>Agregar proxy</i></a> <span lang="en">(Add proxy)</span>? Cierre a la red el puerto de cada <i>backend</i>.</li>
 					</ul>
 				</li>
 			</ol>
@@ -565,7 +590,7 @@ TURBO_HTTP_ADDR=:8080 TURBO_HTTPS_ADDR=:8443 /usr/local/bin/turbo</pre>
 				<li class="ic-tasks"><h4><a href="/es/docs/#tasks">Tareas frecuentes</a></h4><p>Lo que quiere hacer, y la opción que lo hace.</p></li>
 				<li class="ic-panel"><h4><a href="/es/docs/#panel">El panel</a></h4><p>Acceso, sesiones y certificado del panel, y los ajustes del propio Turbo.</p></li>
 				<li class="ic-limits"><h4><a href="/es/docs/#requests">Peticiones y límites</a></h4><p>Tiempo, frecuencia y tamaño de las peticiones, y los <i>scripts</i> que se ejecutan a la vez.</p></li>
-				<li class="ic-domains"><h4><a href="/es/docs/#sites">Sitios y subdominios</a></h4><p>Alias, SSL, redirecciones, reescrituras, cabeceras, preprocesadores y expresiones.</p></li>
+				<li class="ic-domains"><h4><a href="/es/docs/#sites">Sitios y subdominios</a></h4><p>Alias, SSL, redirecciones, reescrituras, proxies, cabeceras, preprocesadores, expresiones y usuarios de los sitios.</p></li>
 				<li class="ic-headers"><h4><a href="/es/docs/#logs">Registros y respuestas</a></h4><p>Visitas, bloqueos, IP denegadas y sus propias páginas de error.</p></li>
 				<li class="ic-reference"><h4><a href="/es/docs/#reference">Referencia</a></h4><p>Problemas y su solución, valores admitidos y por defecto, códigos de estado, archivos y variables de entorno.</p></li>
 			</ul>
