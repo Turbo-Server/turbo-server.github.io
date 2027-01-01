@@ -700,6 +700,7 @@
 						</section>
 				<section>
 					<h4 id="so-5">Agregar proxy <i lang="en">(Add proxy)</i></h4>
+					<a class="thumb" href="../../data/img/add-proxies.webp"><img src="../../data/img/add-proxies-sm.webp" alt="Imagen de Agregar proxy" width="960" height="540" loading="lazy" decoding="async"></a>
 					<p>Responde una ruta del subdominio con lo que entrega otro servidor, el <b><i>backend</i></b>: un programa de la misma máquina, o un servidor de otra. El visitante solo ve el sitio. Pide un <b><i>endpoint</i></b>, como <code>/api/</code>, y la dirección del <i>backend</i>, como <code>http://127.0.0.1:3000</code>: <code>http://</code> o <code>https://</code>, un <i>host</i> y quizá un puerto.</p>
 					<p><code>/api/</code> toma <code>/api</code> y todo lo de dentro, y <code>/</code>, el sitio entero. La ruta llega completa (<code>/api/users</code>); para quitarle el <i>endpoint</i> (<code>/users</code>), termine la dirección con <code>/{REWRITE_COMPLEMENT}</code>.</p>
 					<p>Agregarlo y borrarlo piden la contraseña actual. La dirección también puede ser una <a href="#expressions">expresión</a>, que elige el <i>backend</i> o quién entra.</p>
